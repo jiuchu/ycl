@@ -394,6 +394,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(25
           <button class="tab on" data-d="0">今天</button>
           <button class="tab" data-d="-1">昨天</button>
           <button class="tab" data-d="peak">逐日峰值</button>
+          <button class="tab" data-d="first">首日</button>
         </div>
       </div>
       <div class="p-note" id="heatNote">—</div>
@@ -841,11 +842,11 @@ function cadence(kLive, kIdle) { return inLiveWindow() ? kLive : kIdle; }
 /* ============================================================
    档案：Actions 落进仓库的那几份 JSON
    ============================================================ */
-const FILES = ['iqiyi.json', 'detawen.json', 'yunhe.json', 'baidu-index.json', 'wxindex.json', 'qimai.json', 'cloud-party.json', 'douyin.json', 'doudou.json', 'maoyan.json'];
+const FILES = ['iqiyi.json', 'detawen.json', 'yunhe.json', 'baidu-index.json', 'wxindex.json', 'qimai.json', 'cloud-party.json', 'douyin.json', 'doudou.json', 'maoyan.json', 'heat-day.json'];
 const FILE_CN = { 'iqiyi.json': '爱奇艺档案', 'detawen.json': '德塔文档案', 'yunhe.json': '云合档案',
   'baidu-index.json': '百度指数档案', 'wxindex.json': '微信指数档案', 'qimai.json': '七麦档案',
   'cloud-party.json': '云包场档案', 'douyin.json': '抖音指数档案', 'doudou.json': '剧集榜档案',
-  'maoyan.json': '猫眼档案' };
+  'maoyan.json': '猫眼档案', 'heat-day.json': '首日分时档案' };
 async function loadFile(name) {
   try {
     const r = await fetch(name + '?cb=' + bjYmd(), { cache: 'no-store' });
@@ -999,19 +1000,40 @@ async function loadHeat() {
 function renderHeat() {
   const note = document.getElementById('heatNote'), empty = document.getElementById('heatEmpty');
   const mode = S.tab.heat;
-  let labels = [], vals = [], title = '';
+  let labels = [], vals = [], title = '', extra = '';
   if (mode === 'peak') {
     const p = S.heat.peak || [];
     labels = p.map(x => x.d.slice(5)); vals = p.map(x => x.v);
     title = p.length ? `近 ${p.length} 天逐日峰值` : '';
+  } else if (mode === 'first') {
+    /* 今天/昨天那两个页签吃的是实时回包，跨过 12-09 就再也调不出开播首日那条形状；
+       这一格只读档案，为的就是把首播当晚的逐分钟永远留住。 */
+    const fd = F('heat-day'), key = fd && fd.premiere;
+    const rec = (fd && fd.days && fd.days[key]) || [];
+    labels = rec.map(x => x.t); vals = rec.map(x => x.v);
+    title = rec.length
+      ? `开播首日 ${key} · ${rec.length} 个点 · ${rec[0].t} ${rec[0].v} → ${rec.at(-1).t} ${rec.at(-1).v}` : '';
+    if (rec.length > 1) {
+      let bi = 1, bv = 0;
+      for (let i = 1; i < rec.length; i++) if (rec[i].v - rec[i - 1].v > bv) { bv = rec[i].v - rec[i - 1].v; bi = i; }
+      const top = rec.reduce((a, x) => (x.v > a.v ? x : a), rec[0]);
+      /* 上面那行「建档以来峰值」是实时源的全历史，这里算的是这一天的档案，
+         两个数天生可以不一样；都写「峰值」就会被读成互相打脸，所以标明「当日」。 */
+      extra = ` · 当日峰值 <b style="color:var(--gold)">${top.v.toLocaleString('zh-CN')}</b>@${esc(top.t)}`
+        + ` · 最大单格跳升 +${bv.toLocaleString('zh-CN')}@${esc(rec[bi].t)}`
+        + ` · 档案那一拍 ${esc(fd.at || '—')}`;
+    }
   } else {
     const day = mode === '-1' ? bjShiftDay(bjDay(), -1) : bjDay();
     const rec = S.heat[day] || [];
     labels = rec.map(x => x.hhmm); vals = rec.map(x => x.v);
     title = rec.length ? `${day} 分时 · ${rec.length} 个点 · 首点 ${rec[0].hhmm} ${rec[0].v}` : '';
   }
-  if (!vals.length) { empty.style.display = 'grid'; empty.textContent = mode === 'peak' ? '峰值序列还没攒出来' : '这一天没有分时点'; }
-  else empty.style.display = 'none';
+  if (!vals.length) {
+    empty.style.display = 'grid';
+    empty.textContent = mode === 'peak' ? '峰值序列还没攒出来'
+      : mode === 'first' ? '首日档案还没进仓库' : '这一天没有分时点';
+  } else empty.style.display = 'none';
   const last = vals.length ? vals[vals.length - 1] : null;
   const prevVal = vals.length > 1 ? vals[vals.length - 2] : null;
   const dMinute = mode === '0' && S.jy.curAt ? (bjNow().f - (+S.jy.curAt.slice(11, 13) + +S.jy.curAt.slice(14, 16) / 60)) : null;
@@ -1019,7 +1041,7 @@ function renderHeat() {
     ? `${esc(title)} · 现值 <b style="color:var(--gold)">${S.jy.cur == null ? '—' : S.jy.cur}</b>（${esc(S.jy.curAt || '')}）`
       + (S.jy.max != null ? ` · 建档以来峰值 ${S.jy.max} · ${esc(S.jy.maxDay || '')}${S.jy.maxTime ? ' ' + esc(S.jy.maxTime) : ''}` : '')
       + (dMinute != null && dMinute > (S.jy.src === 'jfx' ? 10 : 1.5)
-        ? ` <span class="warn">· 上游回话在 ${dMinute.toFixed(0)} 分钟前</span>` : '')
+        ? ` <span class="warn">· 上游回话在 ${dMinute.toFixed(0)} 分钟前</span>` : '') + extra
     : '—';
   lineChart('heatChart', 'heat', labels, [{ label: '热度', data: vals, color: '#00d98a' }], { yTitle: '热度' });
 }
@@ -2163,7 +2185,8 @@ function renderStatus() {
    36 小时才转琥珀而不是 24：lj-fetch 一天两拍（09:30/21:30），漏一拍不该报警。 */
 const ARCHIVE_OF = { '爱奇艺档案': 'iqiyi', '德塔文档案': 'detawen', '云合档案': 'yunhe',
   '百度指数档案': 'baidu-index', '微信指数档案': 'wxindex', '七麦档案': 'qimai',
-  '云包场档案': 'cloud-party', '抖音指数档案': 'douyin', '剧集榜档案': 'doudou', '猫眼档案': 'maoyan' };
+  '云包场档案': 'cloud-party', '抖音指数档案': 'douyin', '剧集榜档案': 'doudou',
+  '猫眼档案': 'maoyan', '首日分时档案': 'heat-day' };
 function fileBeat(j) {
   if (!j) return null;
   /* `at` 各家写的是北京墙上钟、没带时区，得显式补 +08:00，不然跟着访客机器时区跑；
