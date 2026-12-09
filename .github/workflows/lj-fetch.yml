@@ -34,7 +34,7 @@
 #     「回的是页面」（后者多半是被跳去登录或人机）。钥匙表若被换，日志印
 #     「x-encrypted=N，这把钥匙表里没有」，那时才需要回去看那份公开实现更新没更新。
 
-name: lj-fetch
+name: 云初令 · 五源档案 + 首日分时
 
 on:
   schedule:
@@ -45,7 +45,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: lj-fetch
+  group: ycl-lj-fetch
   # 这里不能写 cancel-in-progress: true：闹钟延迟和手点撞在同一分钟时，
   # 后一发会把正在跑的前一发掐掉，而前一发往往已经取了数、只差提交。
   cancel-in-progress: false
