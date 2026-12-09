@@ -2240,12 +2240,20 @@ function mkChart(id, cfg) {
   CH[id] = new Chart(el, cfg);
 }
 function lineChart(id, key, labels, sets, opt = {}) {
-  const ds = sets.filter(s => s.data && s.data.length).map(s => ({
-    label: s.label, data: s.data, borderColor: s.color,
-    backgroundColor: s.color + '22', borderWidth: 2, tension: .28,
-    pointRadius: 0, pointHoverRadius: 4, fill: s.fill !== false, spanGaps: !!opt.gaps,
-    yAxisID: s.axis || 'y'
-  }));
+  /* 折线的点半径本来是 0（点太密会糊成一片），但只有一个点的序列画不出线段——
+     两点才成一条线，于是开播首日「本剧」在这两张图上等于根本没出现
+     （德塔文 1 个点、同期对比里云初令也只有 1 个点，图上只剩基线那条）。
+     非空点数不足 2 时把点本身画出来，攒够第二天就自动回到细线。 */
+  const ds = sets.filter(s => s.data && s.data.length).map(s => {
+    const solo = s.data.filter(v => v != null).length < 2;
+    return {
+      label: s.label, data: s.data, borderColor: s.color,
+      backgroundColor: s.color + '22', borderWidth: 2, tension: .28,
+      pointRadius: solo ? 4 : 0, pointBackgroundColor: s.color,
+      pointHoverRadius: 4, fill: s.fill !== false, spanGaps: !!opt.gaps,
+      yAxisID: s.axis || 'y'
+    };
+  });
   const scales = {
     x: { ticks: { color: '#8e97b0', maxTicksLimit: opt.ticks || 10 }, grid: { color: 'rgba(255,255,255,.05)' } },
     y: { ticks: { color: '#adb6cd' }, grid: { color: 'rgba(255,255,255,.06)' }, title: { display: !!opt.yTitle, text: opt.yTitle, color: '#8e97b0' } }
