@@ -803,24 +803,30 @@ function mark(name, ok, msg) {
   src[name] = { ok: !!ok, msg: msg || '', at: ok ? Date.now() : (src[name] && src[name].at || 0) };
   renderStatus();
 }
-/* 上一次同键读数存本机，用来算「较上一拍」——只有本机看得见的差值，不冒充平台口径。
-   实时那趟改成 3 秒一轮后，「较上一拍」只剩几千、每轮都闪；传 gap 就让基准至少攒够这么久再挪，
-   差值就变成「近 gap 涨了多少」，chip 一分钟才换一次。
-   ⚠ 这个键名必须一块板一个：localStorage 认的是 origin，两块板同在 jiuchu.github.io 下
-   就是同一个桶，而下面那个键是 `dtd.<同一日期>`，两京和云初令逐字节撞在一起。12-09 实测：
-   先开两京（存进去 18,147,767 / 差 540,913），再开云初令，60 秒的 gap 让它不去覆盖、
-   直接把两京的差值读回来当自己的红号——卡片现值 2138.7 万，旁边印的却是 +54.1万。 */
-const PREV_KEY = 'ycl_prev_v1';
-function pulse(key, v, gap) {
-  if (v == null || !isFinite(v)) return null;
-  let o = {};
-  try { o = JSON.parse(localStorage.getItem(PREV_KEY) || '{}'); } catch (e) {}
-  const p = o[key], now = Date.now();
-  if (!p || now - p.at > 6 * 3600e3 || !gap || now - p.at >= gap) {
-    o[key] = { v, at: now, d: p && p.v !== v ? v - p.v : null };
-    try { localStorage.setItem(PREV_KEY, JSON.stringify(o)); } catch (e) {}
-  }
-  return o[key].d == null ? null : o[key].d;
+/* 增量号：只拿本页自己攒的分时点做减法，一个字节都不写进 localStorage。
+   ⚠ 原来那套 pulse 的基线是「上一次有人开着页面时存的那一拍」，跨刷新还留着，量出来的
+      根本不是「近一分钟」：12-09 22:47 实测刚重开的页面第一拍印 +90.5万（那是 12 分钟的量），
+      而 gap 之内（60 秒）的重复渲染又原样把旧差值返回去（`return o[key].d`），
+      看着就像数字钉死不动。
+   ⚠ 顺带一块板一个桶这事也不用再操心：不写存储，就没有两京和云初令同在 jiuchu.github.io
+      这一个 origin 下互相读数的余地（12-09 那个 +54.1万 串号就是这么来的）。
+   算法：队列留最近 span×3，基准取队列里最旧那个已攒够 span×0.6 的点，差值按**实际时长**
+   折算成一个 span。这样灯塔那种台阶式给数（上游几分钟才跳一回）不会被印成「一分钟涨了
+   一大截」，也不会因为这一拍没跳就整枚号消失；够不着基准（刚重开、或那一档节拍断供）
+   就宁可不印。span 由源自己的节拍传进来：剧云录一分钟一个点、剧风向约三分钟一个点。 */
+const RATE_AGE = 0.6, RATE_KEEP = 3;
+const RATE = { day: {}, hist: {} };
+function perSpan(key, dayKey, v, span) {
+  if (v == null || !isFinite(v) || !span) return null;
+  if (RATE.day[key] !== dayKey) { RATE.day[key] = dayKey; RATE.hist[key] = []; }
+  const h = RATE.hist[key], now = Date.now();
+  h.push({ t: now, v });
+  /* 超出窗口的一律先扔，包括整段断供留下的那个旧点：30 分钟才回一拍的基准除出来的
+     「每分钟」是假的，宁可这一拍不印（12-09 那发 +90.5万 就是没扔旧点造成的）。 */
+  while (h.length > 1 && now - h[0].t > span * RATE_KEEP) h.shift();
+  const ref = h[0];
+  if (h.length < 2 || now - ref.t < span * RATE_AGE || ref.v === v) return null;
+  return (v - ref.v) / (now - ref.t) * span;
 }
 function deltaTag(d, unit, digits) {
   if (d == null || Math.abs(d) < 1e-9) return '';
@@ -1984,10 +1990,9 @@ function renderKPI() {
   const items = [];
   const yPeak = (S.heat.peak || []).filter(x => x.d === bjShiftDay(bjDay(), -1)).map(x => x.v)[0];
   if (S.jy.cur != null) {
-    /* 红号和「今日实时播放量」那张同一口径：相邻两拍之差。gap 用**当前这个源**的节拍，
-       因为「上一拍」有多长天生由源定（剧云录一分钟一个点、剧风向约三分钟一个点），
-       写死 60 秒的话一旦降级到剧风向，基准永远挪不动、这枚号就长期不出现。 */
-    const jyTag = deltaTag(pulse('jy.' + bjDay(), S.jy.cur,
+    /* 红号和「今日实时播放量」那张同一口径：本页自己攒的分时点折算的涨速，
+       窗口长度按当前这个源的节拍取（降级到剧风向时是三分钟那一档）。 */
+    const jyTag = deltaTag(perSpan('jy', bjDay(), S.jy.cur,
       S.jy.src === 'jfx' ? CONFIG.refresh.heatJfx : CONFIG.refresh.heatJyl), '', 0);
     const yTag = yPeak == null ? '' : deltaTag(S.jy.cur - yPeak, '', 0);
     items.push(kpiItem('flame', '爱奇艺 · 实时热度', S.jy.cur, '',
@@ -1995,11 +2000,9 @@ function renderKPI() {
         + (S.jy.max != null
           ? ` · 历史最高 ${num(S.jy.max)} · ${esc(S.jy.maxDay || '')}${S.jy.maxTime ? ' ' + esc(S.jy.maxTime) : ''}`
           : '')
-        /* 「对昨日峰值」从数字那一行挪到副行：c-val 是一条不换行的 flex，卡片最窄 232px，
-           两枚 chip 各带一句说明塞进去会顶出卡片；c-sub 本来就会折行。 */
+        /* 「对昨日峰值」留在副行：数字那一行现在有两枚号，不带说明挨在一起会读成同一个基准。 */
         + (yTag ? ` · 对昨日峰值 ${yTag}` : ''),
-      '#00d98a',
-      jyTag + (jyTag ? '<span class="u cap">较上一拍</span>' : '')));
+      '#00d98a', jyTag));
   }
 
   const lastDay = S.dtDay[S.dtDay.length - 1];
@@ -2018,9 +2021,11 @@ function renderKPI() {
     const shNow = (live ? live.share : lastDay.share) || '';
     const rkNow = live ? live.rank : lastDay.rank;
     const sh = (parseFloat(String(shNow)) || 0).toFixed(2);
+    /* 基准窗口写死 60 秒，不跟 vvLive 的节拍：切到 30 分钟那一档（窗口外）时够不着 60 秒内
+       的点，这枚号自己就该消失，而不是印一个「半小时涨了多少」冒充一分钟。 */
     items.push(kpiItem('film', '灯塔 · 今日实时播放量', dtTrunc(vvNow).t, dtTrunc(vvNow).u,
       `实时市占 ${sh}%` + (rkNow ? ` · 网剧榜第 ${rkNow}` : ''),
-      '#ff5f43', deltaTag(pulse('dtd.' + dayKey, vvNow, 60e3), '', 0)));
+      '#ff5f43', deltaTag(perSpan('dtd', dayKey, vvNow, 60e3), '', 0)));
   }
   if (lastDay && lastDay.total != null) {
     items.push(kpiItem('dl', '灯塔 · 累计正片播放量', yi(lastDay.total).t, yi(lastDay.total).u,
