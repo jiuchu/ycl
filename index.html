@@ -152,12 +152,12 @@ h1{font-size:clamp(2.3rem,5.4vw,3.6rem);font-weight:800;letter-spacing:.06em;lin
 /* 国内习惯：红涨绿跌 */
 .delta.up{color:#ff9d9d;background:rgba(255,92,92,.13)}
 .delta.down{color:#79f2c0;background:rgba(61,220,151,.13)}
-/* 方向由三角表意，数字前不再挂 +/−（`+11` 那个加号会被读成数字的一位）。
-   三角是 border 画的、跟着 currentColor 走，所以红涨绿跌那一档改颜色时不用另管它。 */
-.delta.up::before,.delta.down::before{content:"";display:inline-block;width:0;height:0;
+/* 只有 .tri 这一档把方向交给三角、数字前不挂 +/−；其余号（播放量、云包场、逐日差）
+   照旧是 `+9.41万`。三角用 border 画的、跟着 currentColor 走，改红涨绿跌时不用另管它。 */
+.delta.tri.up::before,.delta.tri.down::before{content:"";display:inline-block;width:0;height:0;
   border:3.6px solid transparent;vertical-align:2px}
-.delta.up::before{border-top:0;border-bottom-color:currentColor}
-.delta.down::before{border-bottom:0;border-top-color:currentColor;vertical-align:-1px}
+.delta.tri.up::before{border-top:0;border-bottom-color:currentColor}
+.delta.tri.down::before{border-bottom:0;border-top-color:currentColor;vertical-align:-1px}
 .delta.flat{color:var(--dim);background:rgba(255,255,255,.06)}
 
 /* ---------- panels ---------- */
@@ -841,18 +841,20 @@ function perSpan(key, dayKey, v, span, t) {
   if (!last || last.t !== at || last.v !== v) h.push({ t: at, v });
   while (h.length > 1 && now - h[0].t > span * RATE_KEEP) h.shift();
   const ref = h[0];
-  if (h.length < 2 || now - ref.t < span * RATE_AGE || ref.v === v) return null;
+  /* 分母用**两次读数之间**的真实时长，不用渲染时长；且不足 0.6 个 span 就外推是噪声——
+     23:16 实测那一发：灯塔 7 秒里跳了 4,050，折算出来「每分钟 3.47万」，纯粹是撞上缓存边界。 */
+  if (h.length < 2 || at - ref.t < span * RATE_AGE || ref.v === v) return null;
   return (v - ref.v) / (at - ref.t) * span;
 }
-function deltaTag(d, unit, digits) {
+function deltaTag(d, unit, digits, tri) {
   if (d == null || Math.abs(d) < 1e-9) return '';
-  const cls = d > 0 ? 'up' : 'down';
+  const cls = (d > 0 ? 'up' : 'down') + (tri ? ' tri' : '');
   const t = Math.abs(d) >= 1e4 ? yi(Math.abs(d)).t + yi(Math.abs(d)).u
                                : Math.abs(d).toFixed(digits == null ? 0 : digits);
-  /* 方向交给三角，数字前不再挂 +/−：热度这种一分钟才涨十几的量，`+11` 那个加号会被读成
-     数字的一位（他自己就把这枚号看成「一直是 7.53万」不动的东西）。三角用 CSS 画的，
-     不用 ▲ 字符——那个字形在 tabular-nums 的数字旁边基线浮高，窄屏 .66rem 下更歪。 */
-  return `<span class="delta ${cls}">${t}${unit || ''}</span>`;
+  /* 默认还是 `+9.41万` 那一套。tri 那一档把方向交给 CSS 画的三角、数字前不再挂 +/−：
+     热度一分钟才涨十几，`+11` 那个加号会被读成数字的一位。三角不拿 ▲ 字符——
+     那个字形在 tabular-nums 旁边基线浮高，窄屏 .66rem 下更歪。 */
+  return `<span class="delta ${cls}">${tri ? '' : d > 0 ? '+' : '−'}${t}${unit || ''}</span>`;
 }
 function inLiveWindow() { const f = bjNow().f; const [a, b] = CONFIG.liveWindow; return f >= a && f <= b; }
 /* 距下一次会员更新还剩多少：从墙上时钟算，不碰档案，所以一秒一跳不需要任何请求。
@@ -2010,10 +2012,11 @@ function renderKPI() {
   const yPeak = (S.heat.peak || []).filter(x => x.d === bjShiftDay(bjDay(), -1)).map(x => x.v)[0];
   if (S.jy.cur != null) {
     /* 红号和「今日实时播放量」那张同一口径：本页自己攒的分时点折算的涨速，
-       窗口长度按当前这个源的节拍取（降级到剧风向时是三分钟那一档）。 */
+       窗口长度按当前这个源的节拍取（降级到剧风向时是三分钟那一档）。
+       只有数字行这一枚用三角；副行「对昨日峰值」前面有文字说方向，照旧留 +/−。 */
     const jyTag = deltaTag(perSpan('jy', bjDay(), S.jy.cur,
       S.jy.src === 'jfx' ? CONFIG.refresh.heatJfx : CONFIG.refresh.heatJyl,
-      stampMs(S.jy.curAt)), '', 0);
+      stampMs(S.jy.curAt)), '', 0, true);
     const yTag = yPeak == null ? '' : deltaTag(S.jy.cur - yPeak, '', 0);
     items.push(kpiItem('flame', '爱奇艺 · 实时热度', S.jy.cur, '',
       (S.jy.curAt ? `采样于 ${esc(String(S.jy.curAt).slice(11, 16))}` : '热度读取中')
