@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="《云初令》数据看板：爱奇艺实时热度与分时曲线、云包场座位与贡献榜、爱奇艺更新时间表、德塔文景气指数与付费力、灯塔正片播放量、云合市占与评级、百度指数、微信指数、抖音指数、七麦下载量预估">
+<title>云初令 · 数据看板</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>:root{
+  --ink:#05060b;
+  --ink-2:#0a0c15;
+  --glass:rgba(255,255,255,.045);
+  --glass-hi:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.09);
+  --txt:#f4f6fc;
+  --dim:#adb6cd;
+  --dimmer:#8e97b0;
+  --gold:#ffc861;
+  --ember:#ff5f43;
+  --iqiyi:#00d98a;
+  --tencent:#4f9dff;
+  --ok:#3ddc97;
+  --warn:#ffb020;
+  --bad:#ff5c5c;
+  --r:18px;
+  --shadow:0 18px 50px -18px rgba(0,0,0,.85);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink);color:var(--txt);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  min-height:100vh;overflow-x:hidden;line-height:1.5;
+}
+.serif{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif}
+
+/* ---------- backdrop ---------- */
+.bg{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(1100px 620px at 12% -8%,rgba(0,217,138,.16),transparent 62%),
+  radial-gradient(900px 560px at 88% 4%,rgba(255,200,97,.14),transparent 60%),
+  radial-gradient(1000px 700px at 50% 108%,rgba(79,157,255,.11),transparent 65%),
+  linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 60%,var(--ink) 100%);}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;
+  box-shadow:0 0 6px rgba(255,255,255,.8);animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:.85;transform:scale(1.25)}}
+.wrap{max-width:1320px;margin:0 auto;padding:26px 20px 60px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;display:flex;gap:30px;align-items:flex-end;flex-wrap:wrap;
+  padding:34px 34px 30px;margin-bottom:26px;border-radius:24px;
+  background:linear-gradient(135deg,rgba(0,217,138,.10),rgba(255,200,97,.07) 45%,rgba(255,255,255,.02));
+  border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.018) 22px 44px);pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--iqiyi),var(--gold),transparent)}
+.poster-box{position:relative;flex:0 0 auto}
+.poster{width:172px;height:242px;object-fit:cover;border-radius:14px;display:block;
+  border:1px solid rgba(255,200,97,.35);box-shadow:0 22px 45px -14px rgba(0,0,0,.9);
+  background:#111;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.poster:hover{transform:translateY(-6px) scale(1.02)}
+.poster-badge{position:absolute;top:-9px;right:-9px;padding:5px 11px;border-radius:999px;
+  background:linear-gradient(135deg,var(--ember),#ff8a3c);font-size:.72rem;font-weight:700;
+  letter-spacing:.5px;box-shadow:0 6px 18px -4px rgba(255,95,67,.7)}
+.hero-main{flex:1 1 420px;min-width:300px;position:relative;z-index:1}
+.hero-kicker{font-size:.78rem;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(2.3rem,5.4vw,3.6rem);font-weight:800;letter-spacing:.06em;line-height:1.12;
+  background:linear-gradient(120deg,#fff 15%,var(--gold) 55%,var(--iqiyi) 95%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chip{padding:5px 12px;border-radius:999px;font-size:.8rem;color:#dfe4f2;
+  background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.chip b{color:var(--gold);font-weight:600}
+.byline{margin-top:14px;font-size:.86rem;color:var(--dim)}
+.byline a{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(255,200,97,.4)}
+
+/* ---------- 更新进度 ---------- */
+.march{flex:1 1 100%;margin-top:8px;position:relative;z-index:1}
+.march-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.march-label{font-size:.82rem;color:var(--dim);letter-spacing:.16em}
+.march-label b{color:var(--txt);font-weight:600;letter-spacing:0}
+.countdown{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--gold);font-weight:600}
+.march-sub{margin-top:9px;font-size:.75rem;line-height:1.6;color:var(--dim)}
+.track{position:relative;height:9px;border-radius:99px;background:rgba(255,255,255,.07)}
+.track-fill{position:absolute;inset:0 auto 0 0;border-radius:99px;width:0;
+  background:linear-gradient(90deg,var(--iqiyi),var(--gold));
+  transition:width 1.1s cubic-bezier(.2,.9,.25,1);box-shadow:0 0 18px rgba(0,217,138,.45)}
+.track-head{position:absolute;top:50%;left:0;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;
+  background:#fff;box-shadow:0 0 0 3px rgba(255,200,97,.35),0 0 18px 4px rgba(0,217,138,.6);
+  transition:left 1.1s cubic-bezier(.2,.9,.25,1)}
+.track-head::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,200,97,.5);
+  animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2);opacity:0}}
+.mile{position:absolute;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
+  background:rgba(255,255,255,.28)}
+
+/* ---------- KPI ---------- */
+.sec-title{display:flex;align-items:center;gap:11px;margin:34px 0 16px;font-size:1.02rem;
+  letter-spacing:.2em;color:var(--dim);font-weight:600}
+.sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.sec-title span{color:var(--txt)}
+.src-tag{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;letter-spacing:.06em;
+  padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.src-tag i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.src-tag.live{color:#5ff0b5;background:rgba(60,220,150,.1);border:1px solid rgba(60,220,150,.32)}
+.src-tag.live i{animation:blip 1.6s ease-in-out infinite}
+.src-tag.lag{color:#ffbe6a;background:rgba(255,176,32,.09);border:1px solid rgba(255,176,32,.28)}
+@keyframes blip{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(95,240,181,.6)}50%{opacity:.55;box-shadow:0 0 0 5px rgba(95,240,181,0)}}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:16px}
+.card{position:relative;padding:20px 20px 18px;border-radius:var(--r);
+  background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s;
+  opacity:0;transform:translateY(16px)}
+.card.in{opacity:1;transform:none}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2);background:var(--glass-hi)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--c,var(--gold));opacity:.85}
+.card::after{content:"";position:absolute;top:-60%;right:-30%;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,var(--c,var(--gold)),transparent 68%);opacity:.11;pointer-events:none;
+  transition:opacity .4s}
+.card:hover::after{opacity:.24}
+.c-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.c-ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+  background:color-mix(in srgb,var(--c,var(--gold)) 18%,transparent);
+  border:1px solid color-mix(in srgb,var(--c,var(--gold)) 34%,transparent)}
+.c-ico svg{width:16px;height:16px;fill:var(--c,var(--gold))}
+.c-name{font-size:.83rem;color:var(--dim);letter-spacing:.05em}
+.c-val{font-size:2.15rem;font-weight:800;letter-spacing:-.5px;line-height:1.1;
+  font-variant-numeric:tabular-nums;color:var(--txt);display:flex;align-items:baseline;gap:5px}
+.c-val .u{font-size:.85rem;font-weight:500;color:var(--dim);letter-spacing:0}
+/* 差值后面那句说明是 flex item，中文能逐字断行、又被压窄，会竖着排；这里锁成一行不缩 */
+.c-val .cap{font-size:.72rem;white-space:nowrap;flex-shrink:0}
+.c-sub{margin-top:9px;font-size:.78rem;color:var(--dimmer);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* 数据滞后提示用琥珀，别用红——红在这页面上是"涨" */
+.c-sub .warn,.p-note .warn{color:#ffbe6a}
+/* 星级五条杠只在下方「豆瓣侧」画，卡片里不放（一放就把卡片撑高五行） */
+.stbar{display:grid;grid-template-columns:32px 1fr 46px;gap:8px;align-items:center;font-size:.74rem;padding:2.5px 0}
+.stbk{color:var(--dim)}
+.stbt{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.stbf{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffc861,#ff8a3d)}
+.stbp{text-align:right;font-variant-numeric:tabular-nums;color:var(--txt)}
+.delta{font-weight:700;font-variant-numeric:tabular-nums;padding:2px 7px;border-radius:6px;font-size:.75rem}
+/* 国内习惯：红涨绿跌 */
+.delta.up{color:#ff9d9d;background:rgba(255,92,92,.13)}
+.delta.down{color:#79f2c0;background:rgba(61,220,151,.13)}
+.delta.flat{color:var(--dim);background:rgba(255,255,255,.06)}
+
+/* ---------- panels ---------- */
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.grid2 .wide{grid-column:1 / -1}
+@media(max-width:1024px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.grid3 .wide{grid-column:1 / -1}
+@media(max-width:1240px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:1024px){.grid3{grid-template-columns:1fr}}
+.panel{padding:22px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);
+  backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.p-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.p-title{font-size:1.02rem;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+.p-title i{width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--gold),var(--iqiyi))}
+.p-note{font-size:.8rem;color:var(--dimmer)}
+.sub-label{margin:18px 0 8px;font-size:.78rem;letter-spacing:.22em;color:var(--gold);
+  display:flex;align-items:center;gap:9px}
+.sub-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,200,97,.4),transparent)}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.05);padding:4px;border-radius:11px;border:1px solid var(--line)}
+.tab{padding:5px 13px;border-radius:8px;font-size:.79rem;color:var(--dim);cursor:pointer;
+  border:none;background:transparent;font-family:inherit;transition:.25s;white-space:nowrap}
+.tab:hover{color:var(--txt)}
+.tab.on{background:linear-gradient(135deg,rgba(255,200,97,.9),rgba(0,217,138,.8));color:#0c1a12;font-weight:700}
+.chart-box{position:relative;height:326px;margin-top:12px}
+.chart-box.short{height:262px}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--dimmer);font-size:.86rem;text-align:center;padding:20px}
+
+/* ---------- 云包场 ---------- */
+.cp-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:12px;
+  background:rgba(255,255,255,.05)}
+.cp-seg{height:100%}
+.cp-legend{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:12px;font-size:.78rem;color:var(--dim)}
+.cp-legend span{display:inline-flex;align-items:center;gap:6px}
+.cp-legend i{width:9px;height:9px;border-radius:3px;flex:none}
+.cp-legend b{color:var(--txt);font-weight:700;font-variant-numeric:tabular-nums}
+.cp-top{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.cp-row{display:flex;align-items:baseline;gap:10px;font-size:.86rem;padding-bottom:7px;
+  border-bottom:1px dashed rgba(255,255,255,.07)}
+.cp-row:last-child{border-bottom:none;padding-bottom:0}
+.cp-no{flex:none;color:var(--dimmer);font-variant-numeric:tabular-nums}
+.cp-nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt)}
+.cp-v{flex:none;font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold)}
+.cp-x{flex:none;font-size:.74rem;color:var(--dimmer)}
+
+/* ---------- 行表 ---------- */
+.rows{margin-top:12px;display:flex;flex-direction:column}
+/* 整屏宽的那格用两列排，不然四五行「键—值」被拉成一条很长的横线 */
+.rows.two{display:block;columns:2;column-gap:26px}
+.rows.two .row{break-inside:avoid}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 2px;
+  border-bottom:1px dashed rgba(255,255,255,.07);font-size:.86rem}
+.row:last-child{border-bottom:none}
+.row .k{color:var(--dim)}
+.row .v{font-weight:700;font-variant-numeric:tabular-nums;color:var(--txt)}
+.row .sm{font-size:.72rem;color:var(--dimmer);font-weight:400;margin-left:7px}
+.board{margin-top:12px;display:flex;flex-direction:column;gap:5px}
+.bd-row{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;
+  padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.035);font-size:.85rem}
+.bd-row.me{background:linear-gradient(90deg,rgba(255,200,97,.16),rgba(255,200,97,.02));
+  border:1px solid rgba(255,200,97,.4)}
+.bd-row .no{color:var(--dimmer);font-variant-numeric:tabular-nums;text-align:right}
+.bd-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd-row .ix{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold)}
+.bd-row .pl{font-size:.7rem;color:var(--dimmer);margin-left:6px}
+/* 角色贡献度：横条用 .hbar，别叫 .bar */
+.hbar{display:grid;grid-template-columns:96px 1fr 54px;gap:10px;align-items:center;padding:6px 0;font-size:.82rem}
+.hbar .hb-nm{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .hb-tr{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.hbar .hb-tr>i{display:block;height:100%;border-radius:99px;width:0;
+  background:linear-gradient(90deg,var(--iqiyi),var(--gold));transition:width .9s cubic-bezier(.2,.9,.25,1)}
+.hbar .hb-v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--txt)}
+.sg-big{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}
+.sg-big b{font-size:2.9rem;font-weight:800;line-height:1;letter-spacing:-1px;
+  font-variant-numeric:tabular-nums;color:var(--ember)}
+.sg-big span{font-size:.86rem;color:var(--dim)}
+.sg-tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.sg-tags em{font-style:normal;font-size:.74rem;padding:4px 10px;border-radius:999px;
+  color:#ffd79a;background:rgba(255,200,97,.1);border:1px solid rgba(255,200,97,.26)}
+/* 付费力四档：列名和配色照抄德塔文自己那页的定义 */
+.pp-tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:.82rem}
+.pp-tbl th,.pp-tbl td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;
+  font-variant-numeric:tabular-nums}
+.pp-tbl th{color:var(--dim);font-weight:600;font-size:.7rem;letter-spacing:.1em}
+.pp-tbl td.nm{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-tbl tr.me td{background:rgba(255,200,97,.1)}
+.pp-lv{display:inline-block;min-width:52px;color:var(--txt);font-weight:700}
+.pp-blocks{display:flex;gap:2px}
+.pp-blocks i{width:9px;height:14px;border-radius:2px;background:rgba(255,255,255,.12)}
+
+/* ---------- 里程碑 ---------- */
+.honor{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:14px}
+.honor-item{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:12px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-left:3px solid var(--gold)}
+.honor-item .hg{font-size:1.05rem;line-height:1.3}
+.honor-item .tx{font-size:.87rem;color:#dbe1f0}
+.honor-item .dt{font-size:.72rem;color:var(--dimmer);margin-top:3px}
+
+/* ---------- 排播表 ---------- */
+.sch-tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:.85rem}
+.sch-tbl th,.sch-tbl td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);
+  font-variant-numeric:tabular-nums}
+.sch-tbl th{color:var(--dim);font-weight:600;font-size:.72rem;letter-spacing:.14em}
+.sch-tbl td.dow{color:var(--dim);font-weight:500}
+.sch-tbl td.vip{color:var(--gold);font-weight:700}
+.sch-tbl td.free{color:var(--iqiyi);font-weight:600}
+.sch-tbl tr.now td{background:linear-gradient(90deg,rgba(0,217,138,.14),transparent 78%)}
+.sch-tag{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:999px;font-size:.62rem;
+  letter-spacing:.06em;color:var(--ember);border:1px solid rgba(255,95,67,.45);vertical-align:2px}
+.sch-note{margin-top:10px;font-size:.74rem;line-height:1.65;color:var(--dim)}
+/* 电视节目单 */
+.tv-list{margin-top:12px;display:flex;flex-direction:column;gap:4px;max-height:342px;overflow:auto}
+.tv-row{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:7px 9px;border-radius:9px;
+  font-size:.82rem;background:rgba(255,255,255,.03)}
+.tv-row.me{background:linear-gradient(90deg,rgba(255,200,97,.15),transparent);
+  border-left:3px solid var(--gold)}
+.tv-row.past{opacity:.45}
+.tv-row .tm{color:var(--dimmer);font-variant-numeric:tabular-nums}
+.tv-row .pg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- status ---------- */
+.status{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:10px}
+.st-row{padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.035);
+  border:1px solid var(--line);font-size:.78rem}
+.st-row .n{display:flex;align-items:center;gap:7px;color:#d7dcea;margin-bottom:5px;font-weight:600}
+.st-row .m{color:var(--dimmer);font-variant-numeric:tabular-nums}
+.st-row .x{margin-top:5px;color:var(--dim);font-size:.72rem;line-height:1.45}
+.st-row.ok{border-left:3px solid var(--ok)}
+.st-row.bad{border-left:3px solid var(--bad)}
+.st-row.wait{border-left:3px solid var(--warn)}
+
+/* ---------- toolbar / footer ---------- */
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 4px;justify-content:center}
+.btn{padding:11px 24px;border-radius:999px;border:1px solid rgba(255,200,97,.4);cursor:pointer;
+  font-family:inherit;font-size:.87rem;font-weight:600;letter-spacing:.05em;transition:.3s;
+  background:linear-gradient(135deg,rgba(0,217,138,.2),rgba(255,200,97,.15));color:var(--txt)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(0,200,130,.5);border-color:var(--gold)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--dim)}
+.btn.ghost:hover{color:var(--txt);border-color:rgba(255,255,255,.28);box-shadow:none}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.28);
+  border-top-color:var(--gold);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.stamp{text-align:center;font-size:.78rem;color:var(--dimmer);margin-top:10px;font-variant-numeric:tabular-nums}
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+  text-align:center;font-size:.77rem;color:var(--dimmer);line-height:2}
+footer b{color:var(--dim);font-weight:600}
+footer a{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(255,200,97,.4)}
+
+/* ---------- 打赏 ---------- */
+.donate-fab{position:fixed;right:18px;bottom:20px;z-index:60;display:flex;align-items:center;gap:7px;
+  padding:12px 20px;border-radius:999px;text-decoration:none;font-size:.85rem;font-weight:700;
+  letter-spacing:.04em;color:#2a1a04;font-family:inherit;
+  background:linear-gradient(135deg,#ffe9b8,#ffc861 55%,#ff9f43);
+  box-shadow:0 14px 34px -12px rgba(255,170,70,.75),0 0 0 1px rgba(255,220,150,.35) inset;
+  transition:transform .3s,box-shadow .3s;animation:bpulse 2.8s ease-in-out infinite}
+.donate-fab:hover{transform:translateY(-3px) scale(1.04);animation-play-state:paused}
+.donate-fab .df-ico{font-size:1.05rem;line-height:1}
+@keyframes bpulse{0%,100%{box-shadow:0 14px 34px -12px rgba(255,170,70,.75),0 0 0 0 rgba(255,200,97,.5)}
+  55%{box-shadow:0 14px 34px -12px rgba(255,170,70,.75),0 0 0 14px rgba(255,200,97,0)}}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
+  padding:22px;background:rgba(3,4,9,.78);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.modal.open{display:flex;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.modal-card{position:relative;max-width:340px;width:100%;padding:26px 24px;border-radius:20px;text-align:center;
+  background:linear-gradient(160deg,#151b2e,#0d1120);border:1px solid rgba(255,200,97,.3);
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.85)}
+.modal-title{font-size:1.15rem;font-weight:800;color:var(--gold);letter-spacing:.06em}
+.modal-img{display:block;width:100%;max-width:250px;margin:16px auto 6px;border-radius:14px;
+  background:#fff;box-shadow:0 8px 24px -10px rgba(0,0,0,.7)}
+.modal-tip{font-size:.76rem;color:var(--dim);line-height:1.7;margin-bottom:16px}
+.modal-x{position:absolute;top:10px;right:14px;width:28px;height:28px;border:none;border-radius:50%;
+  background:rgba(255,255,255,.07);color:var(--dim);font-size:1rem;cursor:pointer;line-height:1}
+.modal-x:hover{background:rgba(255,95,67,.28);color:#fff}
+@media(max-width:640px){
+  .wrap{padding:16px 12px 40px}
+  .hero{padding:20px 16px;gap:16px;align-items:flex-start;border-radius:20px}
+  .poster{width:104px;height:148px;border-radius:10px}
+  .poster-badge{top:-7px;right:-7px;font-size:.64rem;padding:4px 8px}
+  .hero-main{flex:1 1 180px;min-width:0}
+  h1{font-size:clamp(1.7rem,8vw,2.3rem);letter-spacing:.03em}
+  .hero-kicker{font-size:.66rem;letter-spacing:.22em}
+  .chips{gap:6px;margin:12px 0 2px}
+  .chip{font-size:.72rem;padding:4px 9px}
+  .byline{font-size:.78rem;margin-top:10px}
+  .kpi{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card{padding:14px 13px}
+  .c-val{font-size:1.42rem}
+  .c-val .u{font-size:.72rem}
+  .c-name{font-size:.75rem}
+  .c-sub{font-size:.7rem;gap:6px;margin-top:7px}
+  .c-ico svg{width:15px;height:15px}
+  .delta{font-size:.66rem;padding:2px 6px}
+  .panel{padding:16px 14px}
+  .p-title{font-size:.95rem}
+  .chart-box{height:236px}.chart-box.short{height:212px}
+  .tab{padding:4px 10px;font-size:.74rem}
+  .row{font-size:.8rem;gap:8px}
+  .sec-title{font-size:.9rem;margin:26px 0 14px}
+  .src-tag{font-size:.6rem;padding:3px 8px}
+  .btn{font-size:.82rem;padding:9px 16px}
+  footer{font-size:.72rem;padding-bottom:20px}
+  .hbar{grid-template-columns:74px 1fr 48px;font-size:.76rem}
+  .stbar{grid-template-columns:30px 1fr 42px;gap:7px;font-size:.7rem}
+  .tv-list{max-height:none}
+  .donate-fab{right:12px;bottom:12px;padding:10px 15px;font-size:.78rem}
+  .modal-card{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="stars" id="stars"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="poster-box">
+      <img class="poster" referrerpolicy="no-referrer"
+           src="https://pic9.iqiyipic.com/image/20261118/ea/9d/a_100693385_m_601_m8_344_480.jpg"
+           alt="《两京十五日》海报">
+      <span class="poster-badge" id="posterBadge">爱奇艺独播</span>
+    </div>
+    <div class="hero-main">
+      <div class="hero-kicker">两 京 十 五 日 · 数 据 看 板</div>
+      <h1 class="serif">两京十五日</h1>
+      <div class="chips" id="chips"></div>
+      <div class="byline" id="byline"></div>
+      <div class="march">
+        <div class="march-top">
+          <div class="march-label">十五日进度 · <b id="marchTxt">—</b></div>
+          <div class="countdown" id="marchCdown">—</div>
+        </div>
+        <div class="track"><div class="track-fill" id="marchFill"></div><div class="track-head" id="marchHead"></div></div>
+        <div class="march-sub" id="marchSub"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sec-title">核心指标<span class="src-tag live" id="tagTop"><i></i><span>实时</span></span></div>
+  <section class="kpi" id="kpi"></section>
+
+  <div class="sec-title">热度 <span>· 爱奇艺</span></div>
+  <section class="grid2">
+    <div class="panel">
+      <div class="p-head">
+        <div class="p-title"><i></i>分时热度</div>
+        <div class="tabs" id="heatTabs">
+          <button class="tab on" data-d="0">今天</button>
+          <button class="tab" data-d="-1">昨天</button>
+          <button class="tab" data-d="peak">逐日峰值</button>
+        </div>
+      </div>
+      <div class="p-note" id="heatNote">—</div>
+      <div class="chart-box"><canvas id="heatChart"></canvas><div class="empty" id="heatEmpty">正在取数…</div></div>
+    </div>
+    <div class="panel">
+      <div class="p-head"><div class="p-title"><i></i>爱奇艺侧</div></div>
+      <div class="p-note" id="iqyLiveNote">—</div>
+      <div class="rows" id="iqyLiveRows"></div>
+      <div class="sub-label">豆瓣侧</div>
+      <div id="dbStars"></div>
+      <div class="rows" id="dbRows"></div>
+    </div>
+  </section>
+
+  <div class="sec-title">网播端 <span id="netSub">· 爱奇艺飙升榜 / 更新时间表</span></div>
+  <section class="grid2">
+    <div class="panel wide">
+      <div class="p-head">
+        <div class="p-title"><i></i>电视剧飙升榜</div>
+        <span class="src-tag live" id="sgTag"><i></i><span>实时</span></span>
+      </div>
+      <div class="p-note" id="sgNote">—</div>
+      <div id="sgMine"></div>
+      <div class="p-note" id="sgRule">—</div>
+    </div>
+    <div class="panel wide" id="iqyCalPanel">
+      <div class="p-head">
+        <div class="p-title"><i></i>更新时间表</div>
+        <div class="p-note" id="iqyCalNote">—</div>
+      </div>
+      <div class="p-note" id="iqyRule">—</div>
+      <table class="sch-tbl">
+        <thead><tr><th>日期</th><th>星期</th><th>会员更新集数</th><th>免费转至</th><th>状态</th></tr></thead>
+        <tbody id="iqyCal"></tbody>
+      </table>
+      <div class="sch-note" id="iqyCalTail"></div>
+    </div>
+  </section>
+
+  <div class="sec-title">行业榜 <span>· 德塔文 / 云合 / 灯塔</span></div>
+  <section class="grid2">
+    <div class="panel">
+      <div class="p-head"><div class="p-title"><i></i>德塔文景气指数</div></div>
+      <div class="p-note" id="dwNote">—</div>
+      <div class="chart-box short"><canvas id="dwChart"></canvas><div class="empty" id="dwEmpty">正在读档案…</div></div>
+      <div class="sub-label">当日全榜</div>
+      <div class="tabs" id="dwTabs" style="margin-bottom:6px">
+        <button class="tab on" data-b="onair">已播</button>
+        <button class="tab" data-b="upcoming">待播</button>
+      </div>
+      <div class="board" id="dwBoard"></div>
+    </div>
+    <div class="panel">
+      <div class="p-head"><div class="p-title"><i></i>角色贡献度</div></div>
+      <div class="p-note" id="dwRoleNote">—</div>
+      <div id="dwRoles"></div>
+      <div class="sub-label">云合市占与评级</div>
+      <div class="p-note" id="yhNote">—</div>
+      <div class="rows" id="yhRows"></div>
+    </div>
+    <div class="panel wide">
+      <div class="p-head">
+        <div class="p-title"><i></i>德塔文 · 剧集付费力榜</div>
+        <div class="p-note" id="ppNote">—</div>
+      </div>
+      <table class="pp-tbl">
+        <thead><tr><th>榜位</th><th>剧名</th><th>当日等级</th><th>累计等级</th>
+          <th>观众包场</th><th>云周边</th><th>品牌广告</th><th>主创投入</th></tr></thead>
+        <tbody id="ppRows"></tbody>
+      </table>
+    </div>
+    <div class="panel wide">
+      <div class="p-head">
+        <div class="p-title"><i></i>同期对比 · 开播后第 N 天</div>
+        <span class="src-tag lag" id="vsTag"><i></i><span>—</span></span>
+      </div>
+      <div class="p-note" id="vsNote">—</div>
+      <div class="chart-box short"><canvas id="vsChart"></canvas>
+        <div class="empty" id="vsEmpty">正在读基线档案…</div></div>
+    </div>
+  </section>
+
+  <div class="sec-title">云包场 <span>· 爱奇艺</span></div>
+  <section class="kpi" id="cpKpi"></section>
+  <section class="grid2">
+    <div class="panel wide">
+      <div class="p-head">
+        <div class="p-title"><i></i>包场分区 · 座位构成</div>
+        <div class="p-note" id="cpBarNote">—</div>
+      </div>
+      <div class="cp-bar" id="cpBar"></div>
+      <div class="cp-legend" id="cpLegend"></div>
+    </div>
+    <div class="panel">
+      <div class="p-head">
+        <div class="p-title"><i></i>总座位增长</div>
+        <span class="src-tag live" id="cpTag"><i></i><span>—</span></span>
+      </div>
+      <div class="p-note" id="cpNote">—</div>
+      <div class="chart-box short"><canvas id="cpChart"></canvas>
+        <div class="empty" id="cpEmpty">曲线建立中…</div></div>
+      <div class="p-note" id="cpSeriesNote">—</div>
+    </div>
+    <div class="panel">
+      <div class="p-head">
+        <div class="p-title"><i></i>贡献 Top 包场人</div>
+        <div class="p-note" id="cpTopNote">—</div>
+      </div>
+      <div class="cp-top" id="cpTop"></div>
+    </div>
+  </section>
+
+  <div class="sec-title">正片播放量 <span>· 灯塔</span></div>
+  <section class="grid2">
+    <div class="panel wide">
+      <div class="p-head"><div class="p-title"><i></i>正片播放量 · 分时</div>
+        <div class="p-note" id="vvHourNote">灯塔全网口径 · 每半小时自动重采</div></div>
+      <div class="chart-box short"><canvas id="vvHourChart"></canvas>
+        <div class="empty" id="vvHourEmpty">分时档案建立中…</div></div>
+      <div class="rows" id="vvHourRows"></div>
+    </div>
+  </section>
+
+  <div class="sec-title">搜索与社交 <span>· 百度指数 / 微信指数 / 抖音指数</span></div>
+  <section class="grid2">
+    <div class="panel">
+      <div class="p-head"><div class="p-title"><i></i>百度指数 · 近 90 天</div></div>
+      <div class="p-note" id="bdNote">—</div>
+      <div class="chart-box short"><canvas id="bdChart"></canvas><div class="empty" id="bdEmpty">—</div></div>
+    </div>
+    <div class="panel">
+      <div class="p-head"><div class="p-title"><i></i>微信指数</div>
+        <div class="tabs" id="wxTabs">
+          <button class="tab" data-d="7">近 7 天</button>
+          <button class="tab on" data-d="30">近 30 天</button>
+          <button class="tab" data-d="all">全部</button>
+        </div>
+      </div>
+      <div class="p-note" id="wxNote">—</div>
+      <div class="chart-box short"><canvas id="wxChart"></canvas><div class="empty" id="wxEmpty">—</div></div>
+      <div class="sub-label" id="wxWin">—</div>
+    </div>
+    <div class="panel">
+      <div class="p-head"><div class="p-title"><i></i>抖音指数</div></div>
+      <div class="p-note" id="dyNote">—</div>
+      <div class="chart-box short"><canvas id="dyChart"></canvas><div class="empty" id="dyEmpty">—</div></div>
+      <div class="rows" id="dyRows"></div>
+      <div class="sub-label" id="dyWin">—</div>
+    </div>
+    <div class="panel">
+      <div class="p-head"><div class="p-title"><i></i>微信指数 · 渠道构成</div></div>
+      <div class="p-note" id="wxChanNote">—</div>
+      <div id="wxChans"></div>
+    </div>
+    <div class="panel">
+      <div class="p-head"><div class="p-title"><i></i>七麦预估 · 下载量</div></div>
+      <div class="p-note" id="qmNote">—</div>
+      <div class="chart-box short"><canvas id="qmChart"></canvas><div class="empty" id="qmEmpty">—</div></div>
+      <div class="rows" id="qmRows"></div>
+    </div>
+  </section>
+
+  <div class="sec-title">平台剧集榜 <span>· 抖音 / 小红书 / 猫眼</span></div>
+  <section class="grid3">
+    <div class="panel">
+      <div class="p-head"><div class="p-title"><i></i>抖音剧集榜</div></div>
+      <div class="p-note" id="ddbNote">—</div>
+      <div class="rows" id="ddbRows"></div>
+    </div>
+    <div class="panel">
+      <div class="p-head"><div class="p-title"><i></i>小红书剧集榜</div></div>
+      <div class="p-note" id="xhsNote">—</div>
+      <div class="rows" id="xhsRows"></div>
+    </div>
+    <div class="panel">
+      <div class="p-head"><div class="p-title"><i></i>猫眼剧集榜</div></div>
+      <div class="p-note" id="myNote">—</div>
+      <div class="rows" id="myRows"></div>
+    </div>
+    <div class="panel wide">
+      <div class="p-head"><div class="p-title"><i></i>里程碑与排名</div>
+        <div class="p-note">取各榜当前格子</div></div>
+      <div id="honor"><div class="p-note">—</div></div>
+    </div>
+  </section>
+
+  <div class="status" id="status"></div>
+
+  <div class="toolbar">
+    <button class="btn" id="refreshBtn">立即重算</button>
+    <button class="btn ghost" id="liveBtn">暂停轮询</button>
+  </div>
+  <div class="stamp" id="stamp">—</div>
+
+  <footer>
+    <div><b>《云初令》</b> 爱奇艺全网独播 · 2026-12-09 首播 · 共 24 集</div>
+    <div>© 2026 九处 · 两京十五日数据看板 · <a id="donateLink" href="https://pic.sl.al/gdrive/pic/2025-11-26/fileid_1aPF614Jn4683MxgdV3UiuvN5lKyCLsdE_%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251125182103_66_269.jpg" target="_blank" rel="noopener">请作者喝杯咖啡 ☕</a></div>
+  </footer>
+</div>
+
+<a class="donate-fab" id="donateBtn" href="https://pic.sl.al/gdrive/pic/2025-11-26/fileid_1aPF614Jn4683MxgdV3UiuvN5lKyCLsdE_%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251125182103_66_269.jpg" target="_blank" rel="noopener">
+  <span class="df-ico">🧧</span><span>打赏作者</span>
+</a>
+
+<div class="modal" id="donateModal">
+  <div class="modal-card">
+    <button class="modal-x" id="donateClose" aria-label="关闭">×</button>
+    <div class="modal-title serif">感谢支持</div>
+    <img class="modal-img" id="donateImg" alt="微信赞赏码">
+    <div class="modal-tip">扫码赞赏 · 看板会持续更新<br>长按图片也可保存二维码</div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG —— 换剧只改这里
+   ============================================================ */
+const CONFIG = {
+  title: '云初令',
+  donate: 'https://pic.sl.al/gdrive/pic/2025-11-26/fileid_1aPF614Jn4683MxgdV3UiuvN5lKyCLsdE_%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251125182103_66_269.jpg',
+  mediaId: 1540783,                  // 灯塔专业版 mediaId（rank.list typeCode=2 首行，openDay 20261209、rankTag NEW）
+  doubanId: '37069655',              // 豆瓣条目号（suggest 与 subject_search 两个公开口都 404，这个号是用 rexxar 条目回包的剧名/首播日/集数三项复核过的）
+  qipuId: '5585179985456401',        // 爱奇艺专辑号（采集侧用，页面只读档案）
+  juyunlu: { iqiyi: '1if5dqx9ksd' }, // 剧云录 video_id（主：一分钟一个点，带 18:00 开播原点）
+  /* 剧风向＝从。12-09 实测两家热度值同口径：35 个对齐分钟里 31 个逐字相等，差的 4 处
+     全落在 18:00–18:50 急涨段、≤207、是相位差不是换算差，所以顶上时不需要任何单位换算。
+     它回包带 ACAO:*，前端直连不占 Worker 额度，降级是免费的。 */
+  jfx: { base: 'https://heat.971014.xyz', id: 'd_9556bc614246455d' },
+  qimaiAppid: '393765873',           // 爱奇艺 iPhone 版，和两京同一个 app
+  /* 爱奇艺风云榜·电视剧榜。这一口是 https 且 ACAO:*，浏览器能直连，
+     不过代理、不占 Worker 额度；参数全是 H5 常量，没有 cookie 也没有签名。
+     category_id=2 是电视剧，tag=-1，同一个口靠 page_st 换榜：
+     page_st=2 是飙升榜（按涨幅排），page_st=1 是热播榜（按热度排，回包自己写 page_name=风云榜热播榜页面）。
+     两个榜的 metas 结构一模一样，所以解析函数共用。 */
+  surge: {
+    aid: '5585179985456401',
+    api: 'https://cards.iqiyi.com/views_category/3.0/rank_list?from_type=3&category_id=2&rec_tags=&page_st=2&rankNewStyle=1&tag=-1&from_category_id=8192&card_v=3.0&from_subtype=6&psp_status=1&dev_os=10&app_k=h5_8e48946f144759d86a50075555fd5862&net_sts=1&req_sn=1622181887070&req_from=h5&qyid=h5_webview&platform_id=12&secure_p=1&secure_v=1&dev_ua=h5&app_v=12.6.5&layout_v=87.9999.1622018362'
+  },
+  /* 爱奇艺没给这部剧挂剧场字标：12-09 五条路取证（base_info 全字段、PC 播放页、PC 专辑页 SSR、
+     H5 播放页、H5 专辑页）里「剧场 / brand / theatre / data-ai-entity」全 0 命中，
+     唯一那枚 lequ PNG 目视是「iQIYI 爱奇艺」台标，不是字标，不能当 logo 用。
+     版头那枚 chip 的位置改用专辑接口自己给的 isExclusive:true，文案沿用两京版海报角标那句。 */
+  exclusiveLabel: '爱奇艺独播',
+  /* 同一行里爱奇艺自己给的两枚分类标签：H5 专辑页 label 的 subType:3 那两条，和热播榜 meta6 交叉对过。
+     豆瓣那对「剧情 / 古装」不再进版头——同一个位置只留一家说法。 */
+  iqiyiTags: ['复仇', '古装'],
+  /* 领衔主演：豆瓣条目回包里 leaders/directors/actors 全空，所以这格不来自豆瓣。
+     两个独立源说同一批人——德塔文 role_contributions（云初/虞书欣 0.500、楚翊/张云龙 0.190）
+     和抖音剧集榜的 actors（虞书欣/张云龙/张天阳），取两份都出现、且角色贡献排前两位的那对。 */
+  cast: ['虞书欣', '张云龙'],
+  premiereDate: '2026-12-09',        // 首播日（ep1 firstVideoIssueTime 是 17:56:52，页上说的 18:00 是排播口径）
+  anchorDate: '2026-12-01',          // 定档日，下载量统计窗口的左端
+  episodes: 24,
+  vipTime: '18:00',                  // VIP 每日更新（updateStrategy 原话「VIP会员每日18:00更新2集」，首日更 5 集）
+  freeTime: '18:00',                 // 非会员转免
+  mtop: 'https://proxy.jiuchu.top/mtop',
+  proxies: [
+    u => 'https://proxy.jiuchu.top/proxy?url=' + encodeURIComponent(u),
+    u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
+    u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u)
+  ],
+  /* liveWindow 内/外这一对：北京 liveWindow 内按快档、窗口外降到慢档。
+     本剧纯网播，陡升段就是 18:00 会员放量之后的这一段，没有卫视那一截长尾。
+     Cloudflare 免费档 10 万请求/天是整个账号共享的，所以窗口外一律降到慢档。
+     剧风向和爱奇艺风云榜那两个口都带 ACAO:*、前端直连，不在这对管的额度里。 */
+  refresh: { live: 20e3,
+             surge: 60e3, idleSurge: 600e3, rank: 600e3, dengta: 600e3, dengtaIdle: 1800e3,
+             heatJyl: 60e3, heatJfx: 180e3, heatHist: 300e3, jylRetry: 600e3,
+             cloudParty: 600e3,
+             file: 900e3, pollGuest: 60e3, douban: 600e3,
+             vvLive: 10e3, tick: 30e3 },
+  liveWindow: [17.9, 23.5]
+};
+
+/* ============================================================
+   通用：北京时间、格式化、代理
+   ============================================================ */
+const pad2 = n => String(n).padStart(2, '0');
+function bjParts(d = new Date()) {
+  const p = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Shanghai', hour12: false,
+    year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', weekday: 'short'
+  }).formatToParts(d).reduce((a, x) => (a[x.type] = x.value, a), {});
+  if (p.hour === '24') p.hour = '0';
+  return p;
+}
+const bjDay = d => { const p = bjParts(d); return `${p.year}-${pad2(p.month)}-${pad2(p.day)}`; };
+const bjYmd = d => bjDay(d).replace(/-/g, '');
+const bjHM = d => { const p = bjParts(d); return `${pad2(p.hour)}:${pad2(p.minute)}`; };
+const bjClock = d => { const p = bjParts(d); return `${p.year}-${pad2(p.month)}-${pad2(p.day)} ${pad2(p.hour)}:${pad2(p.minute)}`; };
+const bjShiftDay = (dayStr, delta) => {
+  const [y, m, d] = dayStr.split('-').map(Number);
+  return bjDay(new Date(Date.UTC(y, m - 1, d) + delta * 864e5));
+};
+function bjNow() { const p = bjParts(); return { h: +p.hour, m: +p.minute, f: +p.hour + +p.minute / 60, day: `${p.year}-${pad2(p.month)}-${pad2(p.day)}` }; }
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function num(v, d = 0) { return v == null || !isFinite(v) ? '—' : Number(v).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+/* 量词自己切，别让「216.00 万」这种假精度上屏 */
+function yi(v) {
+  if (v == null || !isFinite(v)) return { t: '—', u: '' };
+  const n = Number(v);
+  const sig3 = x => String(Number(x.toPrecision(3)));
+  if (Math.abs(n) >= 1e8) return { t: sig3(n / 1e8), u: '亿' };
+  if (Math.abs(n) >= 1e4) return { t: sig3(n / 1e4), u: '万' };
+  return { t: num(Math.round(n)), u: '' };
+}
+/* 钱的量词：一位小数封顶，不走 yi() 那套三位有效数字的收缩。 */
+function moneyWan(v) {
+  if (v == null || !isFinite(v)) return { t: '—', u: '' };
+  const n = Number(v);
+  if (Math.abs(n) >= 1e8) return { t: (n / 1e8).toFixed(2), u: '亿' };
+  if (Math.abs(n) >= 1e4) return { t: (n / 1e4).toFixed(1), u: '万' };
+  return { t: num(Math.round(n)), u: '' };
+}
+/* 灯塔印数用的是截断、不是四舍五入：拿同一发回包里的 raw 整数和它自己那份 `*WithUnit`
+   串逐字段对过，5 发判别性样本全是截断（3860647→386.0、48561736→4856.1、1122870→112.2），
+   0 例反证。集均是灯塔的收盘快照、一整个统计日都不动，所以这张卡要跟它逐字一样、连末尾那个 0
+   也要在（`Math.floor(n/1e3)/10` 出来是 386，得靠 toFixed(1) 补回来）。
+   实时那张 11-22 也挪进来了（他要一位小数）：10 秒一拍、约 1.9 万/分钟 ⇒ 0.1 万那一格
+   三秒左右就动一次，截断抹不平；旧稿那句「一位小数看着像这页不死」是 30 分钟一跳时的账。
+   ⚠百分比不在这条规矩里：灯塔的市占是四舍五入（0.154658→15.47），市占那些 toFixed(2) 别跟着改。 */
+function dtTrunc(v) {
+  if (v == null || !isFinite(v)) return { t: '—', u: '' };
+  const n = Number(v);
+  if (Math.abs(n) >= 1e8) return { t: (Math.floor(n / 1e6) / 100).toFixed(2), u: '亿' };
+  if (Math.abs(n) >= 1e4) return { t: (Math.floor(n / 1e3) / 10).toFixed(1), u: '万' };
+  return { t: num(Math.round(n)), u: '' };
+}
+const clean = s => String(s == null ? '' : s).replace(/[　​-‏]/g, '').trim();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+let proxyIdx = 0;
+async function pfetch(url, { timeout = 14000 } = {}) {
+  const errs = [];
+  for (let n = 0; n < CONFIG.proxies.length; n++) {
+    const i = (proxyIdx + n) % CONFIG.proxies.length;
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), timeout);
+    try {
+      const r = await fetch(CONFIG.proxies[i](url), { signal: ctl.signal, cache: 'no-store' });
+      clearTimeout(t);
+      if (!r.ok) { errs.push('HTTP ' + r.status); continue; }
+      const body = await r.text();
+      proxyIdx = i;
+      return body;
+    } catch (e) { clearTimeout(t); errs.push(e.name === 'AbortError' ? 'timeout' : String(e.message).slice(0, 30)); }
+  }
+  throw new Error(errs.join(' / ') || 'all proxies failed');
+}
+const pjson = async (u, o) => JSON.parse(await pfetch(u, o));
+
+async function mtop(api, dataObj, ver = '1.0', timeout = 12000) {
+  const u = CONFIG.mtop + '?api=' + encodeURIComponent(api) + '&v=' + ver +
+            '&data=' + encodeURIComponent(JSON.stringify(dataObj));
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeout);
+  let r;
+  try { r = await fetch(u, { signal: ctl.signal, cache: 'no-store' }); } finally { clearTimeout(t); }
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return (j.data && j.data.data) || j.data || {};
+}
+
+/* 豆瓣那两个口靠 <script> 标签：浏览器天然带 Referer，不过代理、不要 cookie */
+let jsonpSeq = 0;
+function jsonp(url, timeout = 18000) {
+  return new Promise((resolve, reject) => {
+    const cb = '__lj' + (++jsonpSeq) + Date.now();
+    const s = document.createElement('script');
+    const timer = setTimeout(() => { done(new Error('timeout')); }, timeout);
+    function done(err, data) {
+      clearTimeout(timer);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      s.remove();
+      err ? reject(err) : resolve(data);
+    }
+    window[cb] = d => done(null, d);
+    s.onerror = () => done(new Error('JSONP 失败'));
+    s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb;
+    document.head.appendChild(s);
+  });
+}
+
+/* ============================================================
+   状态
+   ============================================================ */
+const S = {
+  jy: {}, heat: {}, heatAt: {},
+  douban: null, dbInterest: null, dbStats: null,
+  dtDay: [],
+  dtLive: null, dtLiveErr: '',
+  surge: null, rank: null,
+  cp: null,
+  file: {}, tab: { heat: '0', dw: 'onair', dy: 'comp' },
+  bootAt: Date.now(), live: true
+};
+const src = {};
+function mark(name, ok, msg) {
+  src[name] = { ok: !!ok, msg: msg || '', at: ok ? Date.now() : (src[name] && src[name].at || 0) };
+  renderStatus();
+}
+/* 上一次同键读数存本机，用来算「较上一拍」——只有本机看得见的差值，不冒充平台口径。
+   实时那趟改成 3 秒一轮后，「较上一拍」只剩几千、每轮都闪；传 gap 就让基准至少攒够这么久再挪，
+   差值就变成「近 gap 涨了多少」，chip 一分钟才换一次。 */
+const PREV_KEY = 'lj_prev_v1';
+function pulse(key, v, gap) {
+  if (v == null || !isFinite(v)) return null;
+  let o = {};
+  try { o = JSON.parse(localStorage.getItem(PREV_KEY) || '{}'); } catch (e) {}
+  const p = o[key], now = Date.now();
+  if (!p || now - p.at > 6 * 3600e3 || !gap || now - p.at >= gap) {
+    o[key] = { v, at: now, d: p && p.v !== v ? v - p.v : null };
+    try { localStorage.setItem(PREV_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  return o[key].d == null ? null : o[key].d;
+}
+function deltaTag(d, unit, digits) {
+  if (d == null || Math.abs(d) < 1e-9) return '';
+  const cls = d > 0 ? 'up' : 'down';
+  const t = Math.abs(d) >= 1e4 ? yi(Math.abs(d)).t + yi(Math.abs(d)).u
+                               : Math.abs(d).toFixed(digits == null ? 0 : digits);
+  return `<span class="delta ${cls}">${d > 0 ? '+' : '−'}${t}${unit || ''}</span>`;
+}
+function inLiveWindow() { const f = bjNow().f; const [a, b] = CONFIG.liveWindow; return f >= a && f <= b; }
+/* 距下一次会员更新还剩多少：从墙上时钟算，不碰档案，所以一秒一跳不需要任何请求。
+   北京时刻用「加 8 小时后读 UTC 字段」那一套，本机时区参与不进来。 */
+function cdownText() {
+  const h = +CONFIG.vipTime.slice(0, 2), mi = +CONFIG.vipTime.slice(3, 5);
+  const now = Date.now(), bj = new Date(now + 8 * 36e5);
+  let target = Date.UTC(bj.getUTCFullYear(), bj.getUTCMonth(), bj.getUTCDate(), h, mi, 0) - 8 * 36e5;
+  if (target <= now) target += 864e5;
+  const s = Math.floor((target - now) / 1000), p2 = n => String(n).padStart(2, '0');
+  const hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60);
+  return (hh ? hh + ' 小时 ' : '') + p2(mm) + ' 分 ' + p2(s % 60) + ' 秒';
+}
+function cadence(kLive, kIdle) { return inLiveWindow() ? kLive : kIdle; }
+/* 实时那趟（vvLive 10 秒）和热度那趟只看这页在不在前台：在就按档敲，切走一发不敲，
+   所以请求数＝同时开着这页的人数 × 那一档的频次，页面不在就是 0。
+   热度按当前在用哪个源分两档：剧云录一分钟一个点 ⇒ 60 秒；剧风向约 3 分钟一个点
+   （12-09 实测落盘固定在 :28/:29）⇒ 180 秒，再快只是把同一份全量回包重拿。 */
+
+/* ============================================================
+   档案：Actions 落进仓库的那几份 JSON
+   ============================================================ */
+const FILES = ['iqiyi.json', 'detawen.json', 'yunhe.json', 'baidu-index.json', 'wxindex.json', 'qimai.json', 'cloud-party.json', 'douyin.json', 'doudou.json', 'maoyan.json'];
+const FILE_CN = { 'iqiyi.json': '爱奇艺档案', 'detawen.json': '德塔文档案', 'yunhe.json': '云合档案',
+  'baidu-index.json': '百度指数档案', 'wxindex.json': '微信指数档案', 'qimai.json': '七麦档案',
+  'cloud-party.json': '云包场档案', 'douyin.json': '抖音指数档案', 'doudou.json': '剧集榜档案',
+  'maoyan.json': '猫眼档案' };
+async function loadFile(name) {
+  try {
+    const r = await fetch(name + '?cb=' + bjYmd(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    S.file[name] = JSON.parse(await r.text());
+    mark(FILE_CN[name], true);
+  } catch (e) {
+    S.file[name] = null;
+    mark(FILE_CN[name], false, e.message.slice(0, 34));
+  }
+}
+const F = n => S.file[n + '.json'] || null;
+
+/* ============================================================
+   热度 —— 剧云录首选、剧风向备选
+   ============================================================ */
+/* 每一拍先试剧云录：它一分钟一个点，当前值更新更快。判活只看 get_current_heat
+   （分时/峰值/历史最高各自兜底，坏一个不算死）。判死就冷 10 分钟不再敲剧云录，
+   这一拍交给剧风向；冷期一过就重试，剧云录恢复后最多十分钟出头切回去。
+   剧云录只经 Worker 这一条：11-22 实测直连超时、codetabs 25 秒超时、allorigins 直接
+   408，另两层纯属白等，所以给它单独的 20 秒预算（它回话能在 1 秒～40 秒间摆，
+   10 秒那档还算活着，8 秒会把它误判成死）。
+   剧风向一发 `window=7d` 带回开播以来全部点（现在 973 点约 49 KB），
+   当天/昨天/逐日峰值都从这份里切；回包 ACAO:*，直连不占额度。 */
+const JYL = a => 'https://juyunlu.top/heat?action=' + a +
+  '&video_id=' + encodeURIComponent(CONFIG.juyunlu.iqiyi) + '&platform=iqiyi';
+const JFX_URL = CONFIG.jfx.base + '/api/dramas/' + CONFIG.jfx.id + '?window=7d';
+const pickPl = (arr, pl) => { const a = Array.isArray(arr) ? arr : []; return a.find(x => x && x.platform === pl) || a[0] || null; };
+let jylRetryAt = 0;
+
+const JYL_TIMEOUT = 20000;
+async function jylJson(u, timeout = JYL_TIMEOUT) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const r = await fetch(CONFIG.proxies[0](u), { signal: ctl.signal, cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return JSON.parse(await r.text());
+  } finally { clearTimeout(t); }
+}
+async function heatHistory(dateStr) {
+  const j = await jylJson(JYL('get_history') + '&date=' + dateStr + '&max_points=288');
+  if (!j.success) throw new Error('api fail');
+  return (j.records || []).filter(r => (r.record_time || '').startsWith(dateStr))
+    .map(r => ({ hhmm: r.record_time.slice(11, 16), v: +r.heat_value }));
+}
+
+async function heatFromJyl() {
+  /* 先问主值、判活；分时放到判活之后，站点半死时不会白拉一整天的点 */
+  const [cur, mx, pk] = await Promise.all([
+    jylJson(JYL('get_current_heat')).catch(() => null),
+    S.jy.maxSrc === 'jyl' && S.jy.max != null ? null
+      : jylJson(JYL('get_max_heat')).catch(() => null),
+    S.heat.peakSrc === 'jyl' && S.heat.peak && S.heat.peak.length ? null
+      : jylJson(JYL('get_daily_peaks') + '&days=60').catch(() => null)
+  ]);
+  if (!cur || !cur.success || cur.heat_value == null) return false;
+  S.jy.cur = +cur.heat_value; S.jy.curAt = cur.record_time;
+  S.jy.src = 'jyl';
+  if (mx && mx.success && mx.heat_value != null) {
+    S.jy.max = +mx.heat_value; S.jy.maxDay = mx.record_date;
+    S.jy.maxTime = mx.record_time_only; S.jy.maxSrc = 'jyl';
+  }
+  if (pk && pk.success) {
+    const rows = (pk.items || []).map(x => ({ d: x.date, v: +x.heat, t: x.time, diff: x.diff }));
+    if (rows.length) { S.heat.peak = rows; S.heat.peakSrc = 'jyl'; }
+  }
+  /* 分时这一段坏掉不算判死：上面 current 已经回了话，页面该切回首选的
+     只看那一发，这里再怎么出错也最多让曲线晚一拍。 */
+  try {
+    const today = bjDay(), yest = bjShiftDay(today, -1);
+    const want = S.tab.heat === 'peak' ? [] : (S.tab.heat === '-1' ? [yest] : [today]);
+    for (const d of want) {
+      if (S.heat.src === 'jyl' && S.heat[d] && Date.now() - (S.heatAt[d] || 0) < CONFIG.refresh.heatHist) continue;
+      const rows = await heatHistory(d).catch(() => null);
+      if (rows) { S.heat[d] = rows; S.heatAt[d] = Date.now(); S.heat.src = 'jyl'; }
+    }
+  } catch (e) {}
+  return true;
+}
+
+async function heatFromJfx() {
+  const ctl = new AbortController();
+  const tt = setTimeout(() => ctl.abort(), 15000);
+  let j;
+  try {
+    const r = await fetch(JFX_URL, { signal: ctl.signal, cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    j = await r.json();
+  } finally { clearTimeout(tt); }
+  takeCloudParty((j.cloudParty || [])[0], 'jfx');
+
+  const ser = (j.series || []).find(x => x.platform === 'iqiyi') || (j.series || [])[0] || {};
+  const byDay = {};
+  (ser.points || []).forEach(pt => {
+    if (pt == null || pt.v == null) return;
+    const at = new Date(pt.t); if (isNaN(at)) return;
+    const d = bjDay(at);
+    (byDay[d] = byDay[d] || []).push({ hhmm: bjHM(at), v: +pt.v });
+  });
+  Object.values(byDay).forEach(a => a.sort((x, y) => x.hhmm < y.hhmm ? -1 : 1));
+  const days = Object.keys(byDay).sort();
+  const today = bjDay(), yest = bjShiftDay(today, -1);
+  if (byDay[today]) S.heat[today] = byDay[today];
+  if (byDay[yest]) S.heat[yest] = byDay[yest];
+
+  /* 逐日峰值＝每天里最大的那个点；同分取先落的那一拍 */
+  S.heat.peak = days.map(d => {
+    let best = byDay[d][0];
+    for (const r of byDay[d]) if (r.v > best.v) best = r;
+    return { d, v: best.v, t: best.hhmm };
+  });
+  S.heat.peakSrc = 'jfx';
+
+  const lastDay = days[days.length - 1], lastRec = lastDay && byDay[lastDay];
+  const last = lastRec && lastRec[lastRec.length - 1];
+  if (last) { S.jy.cur = last.v; S.jy.curAt = lastDay + ' ' + last.hhmm; }
+
+  const car = pickPl(j.careerByPlatform, 'iqiyi') || {};
+  const st = pickPl(j.statsByPlatform, 'iqiyi') || j.stats || {};
+  if (car.maxHeat != null || st.max != null) {
+    S.jy.max = car.maxHeat != null ? +car.maxHeat : +st.max;
+    S.jy.maxDay = car.maxHeatAt || '';
+    S.jy.maxTime = '';
+    const rec = S.jy.maxDay && byDay[S.jy.maxDay];
+    if (rec) for (const r of rec) if (r.v === S.jy.max) { S.jy.maxTime = r.hhmm; break; }
+    S.jy.maxSrc = 'jfx';
+  }
+  S.jy.src = 'jfx';
+  S.heat.src = 'jfx';
+  if (S.jy.cur == null && !(S.heat[today] && S.heat[today].length)) throw new Error('剧风向里还没有本剧的分时点');
+}
+
+async function loadHeat() {
+  const blank = S.jy.cur == null;
+  /* 首屏先让备选垫底：剧云录半死时探测最坏要几十秒，不能让它把第一屏拖成「—」 */
+  if (blank) {
+    await heatFromJfx().catch(() => null);
+    if (S.jy.cur != null) { renderHeat(); renderKPI(); renderStatus(); mark('爱奇艺热度', true); }
+  }
+  let ok = false;
+  if (Date.now() >= jylRetryAt) {
+    ok = await heatFromJyl().catch(() => false);
+    jylRetryAt = ok ? 0 : Date.now() + CONFIG.refresh.jylRetry;
+  }
+  if (!ok && !blank) await heatFromJfx();
+  if (S.jy.cur == null) throw new Error('两个热度源都没回话');
+  renderHeat(); renderKPI(); renderStatus();
+  mark('爱奇艺热度', true);
+}
+function renderHeat() {
+  const note = document.getElementById('heatNote'), empty = document.getElementById('heatEmpty');
+  const mode = S.tab.heat;
+  let labels = [], vals = [], title = '';
+  if (mode === 'peak') {
+    const p = S.heat.peak || [];
+    labels = p.map(x => x.d.slice(5)); vals = p.map(x => x.v);
+    title = p.length ? `近 ${p.length} 天逐日峰值` : '';
+  } else {
+    const day = mode === '-1' ? bjShiftDay(bjDay(), -1) : bjDay();
+    const rec = S.heat[day] || [];
+    labels = rec.map(x => x.hhmm); vals = rec.map(x => x.v);
+    title = rec.length ? `${day} 分时 · ${rec.length} 个点 · 首点 ${rec[0].hhmm} ${rec[0].v}` : '';
+  }
+  if (!vals.length) { empty.style.display = 'grid'; empty.textContent = mode === 'peak' ? '峰值序列还没攒出来' : '这一天没有分时点'; }
+  else empty.style.display = 'none';
+  const last = vals.length ? vals[vals.length - 1] : null;
+  const prevVal = vals.length > 1 ? vals[vals.length - 2] : null;
+  const dMinute = mode === '0' && S.jy.curAt ? (bjNow().f - (+S.jy.curAt.slice(11, 13) + +S.jy.curAt.slice(14, 16) / 60)) : null;
+  note.innerHTML = title
+    ? `${esc(title)} · 现值 <b style="color:var(--gold)">${S.jy.cur == null ? '—' : S.jy.cur}</b>（${esc(S.jy.curAt || '')}）`
+      + (S.jy.max != null ? ` · 建档以来峰值 ${S.jy.max} · ${esc(S.jy.maxDay || '')}${S.jy.maxTime ? ' ' + esc(S.jy.maxTime) : ''}` : '')
+      + (dMinute != null && dMinute > (S.jy.src === 'jfx' ? 10 : 1.5)
+        ? ` <span class="warn">· 上游回话在 ${dMinute.toFixed(0)} 分钟前</span>` : '')
+    : '—';
+  lineChart('heatChart', 'heat', labels, [{ label: '热度', data: vals, color: '#00d98a' }], { yTitle: '热度' });
+}
+
+/* ============================================================
+   云包场 —— 现值直连剧风向，曲线优先吃档案
+   ============================================================ */
+/* /api/dramas/{id} 那一发就把 cloudParty 挂在回包里，所以热度落到剧风向时顺手摘走、
+   不另外请求；热度正走剧云录时摘不到，才单独敲一次（10 分钟一档，一发 31–53 KB）。
+   单价是回包直接给的 unitPrice，estimatedAmount 逐字等于它乘 totalSeats
+   （12-09 对过 30×400878=12026340），所以「按 ¥30/座折算」抄的是它自己的口径，不是我们替他估的。
+   曲线优先吃 Actions 那份档案：series 留 3 天、days 永久，没人开着页面时历史也在攒。 */
+const JFX_CP_URL = CONFIG.jfx.base + '/api/dramas/' + CONFIG.jfx.id + '?window=24h';
+const CP_COLORS = ['#ff5f43', '#ffc861', '#00d98a', '#4f9dff', '#b46bff', '#ff8ac1'];
+const cpNum = v => (v == null || !Number.isFinite(Number(v)) ? null : Number(v));
+/* 上游那份 topBookers 是「一场一条」，不是按人合计：12-09 那发里同一个
+   「虞书欣云家军1号」出现 5 次（45086／45001／20010／15000／10000）。照原样印像脏数据，
+   按人合并后 12 条才是 6 个人，场数单独放一列。 */
+function cpPeople(list) {
+  const m = new Map();
+  (list || []).forEach(b => {
+    if (!b || !b.name) return;
+    const c = m.get(b.name) || { name: String(b.name), area: String(b.area || ''),
+                                 seats: 0, addon: 0, avail: 0, shows: 0 };
+    c.seats += cpNum(b.seats) || 0; c.addon += cpNum(b.addonSeats) || 0;
+    c.avail += cpNum(b.available) || 0; c.shows += 1;
+    m.set(b.name, c);
+  });
+  return [...m.values()].sort((a, b) => b.seats - a.seats);
+}
+function takeCloudParty(cp, via) {
+  if (!cp) return false;
+  S.cp = {
+    via,
+    totalSeats: cpNum(cp.totalSeats), availableSeats: cpNum(cp.availableSeats),
+    bookerCount: cpNum(cp.bookerCount), addonSeats: cpNum(cp.addonSeats),
+    estimatedAmount: cpNum(cp.estimatedAmount), unitPrice: cpNum(cp.unitPrice),
+    delta1h: cpNum(cp.delta1h), delta24h: cpNum(cp.delta24h),
+    conditionSummary: String(cp.conditionSummary || ''), sourceUrl: String(cp.sourceUrl || ''),
+    capturedAt: cp.capturedAt || null,
+    areas: (cp.areas || []).filter(a => a && a.name),
+    people: cpPeople(cp.topBookers),
+    series: (cp.series || []).filter(p => p && p.t).map(p => ({ t: p.t, seats: cpNum(p.seats) }))
+  };
+  renderCloudParty(); mark('云包场', true);
+  return true;
+}
+async function loadCloudParty() {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 15000);
+  let j;
+  try {
+    const r = await fetch(JFX_CP_URL, { signal: ctl.signal, cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    j = await r.json();
+  } finally { clearTimeout(t); }
+  const cp = (j.cloudParty || [])[0];
+  if (!cp) throw new Error('回包里没有云包场那一块');
+  if (cp.lastError) throw new Error('上游报：' + String(cp.lastError).slice(0, 30));
+  takeCloudParty(cp, 'jfx');
+}
+function renderCloudParty() {
+  const kpiEl = document.getElementById('cpKpi');
+  if (!kpiEl) return;
+  const f = F('cloud-party') || {};
+  const live = S.cp;
+  /* 四格先认直连那发（分钟级），它没回话才退到档案（Actions 两拍一次） */
+  const n = (live && live.totalSeats != null) ? live
+    : (f.now && f.now.totalSeats != null ? f.now : null);
+  const note = document.getElementById('cpNote'), tagBox = document.getElementById('cpTag');
+  const st = src['云包场'];
+  if (!n) {
+    kpiEl.innerHTML = '';
+    document.getElementById('cpBar').innerHTML = '';
+    document.getElementById('cpLegend').innerHTML = '';
+    document.getElementById('cpTop').innerHTML = '';
+    note.innerHTML = `<span class="warn">${esc((st && st.msg) || '等待第一拍')}</span>`;
+    tagBox.querySelector('span').textContent = '未取到';
+    tagBox.className = 'src-tag lag';
+    return;
+  }
+  const areas = (live && live.areas && live.areas.length ? live.areas : f.areas) || [];
+  const people = (live && live.people && live.people.length ? live.people : cpPeople(f.topBookers)) || [];
+  const series = (f.series && f.series.length ? f.series : (live && live.series)) || [];
+  const at = n.capturedAt ? new Date(n.capturedAt) : null;
+  const atOK = at && !isNaN(at);
+
+  /* 那枚 chip 认的是快照多旧，不是它从哪条路来的：直连一旦断了，S.cp 里还留着最后一发，
+     按来源写「实时」就成了绿点闪着一小时前的数。上游 30 分钟才落一格，所以宽限到 40 分。 */
+  const fresh = atOK && Date.now() - at.getTime() <= 40 * 60e3;
+  tagBox.className = 'src-tag ' + (fresh ? 'live' : 'lag');
+  tagBox.querySelector('span').textContent = fresh ? '实时' : (atOK ? bjHM(at) + ' 快照' : '未取到');
+  note.innerHTML = `爱奇艺云包场活动页 · ${esc(n.conditionSummary || '领取条件未回')} · `
+    + `采于 ${atOK ? bjClock(at) : '—'}`
+    + (live ? '' : ' · <span class="warn">直连未回话，现为档案里的值</span>');
+
+  /* 金额不套 yi()：它三位有效数字会把 12,026,340 收成「1200 万」，丢的是 8000 块钱。
+     座位和单价都是精确值，这个乘积给得起一位小数。 */
+  const y = moneyWan(n.estimatedAmount);
+  kpiEl.innerHTML = kpiCards([
+    kpiItem('chart', '累计总座位', num(n.totalSeats), '',
+      `24 小时 ${deltaTag(n.delta24h) || '—'} · 1 小时 ${deltaTag(n.delta1h) || '—'}`,
+      '#ff5f43', ''),
+    kpiItem('star', '估算总金额', `¥${y.t}`, y.u,
+      `按 ¥${n.unitPrice == null ? '—' : n.unitPrice}/座折算 · 上游自己的估算口径`, '#ffc861', ''),
+    kpiItem('film', '包场场次', num(n.bookerCount), '',
+      `其中加座 ${num(n.addonSeats)} 席`, '#00d98a', ''),
+    kpiItem('share', '当前可领余座', num(n.availableSeats), '',
+      (n.totalSeats ? '占累计 ' + (n.availableSeats / n.totalSeats * 100).toFixed(1) + '%' : '')
+      + (atOK ? ' · ' + bjHM(at) + ' 快照' : ''), '#4f9dff', '')
+  ]);
+
+  const sum = areas.reduce((s, a) => s + (cpNum(a.seats) || 0), 0);
+  document.getElementById('cpBarNote').textContent = areas.length
+    ? `${areas.length} 个分区 · 合计 ${num(sum)} 席` + (sum === n.totalSeats ? '（与累计总座位闭合）' : '')
+    : '分区未回';
+  document.getElementById('cpBar').innerHTML = areas.map((a, i) => {
+    const w = sum ? (cpNum(a.seats) || 0) / sum * 100 : 100 / (areas.length || 1);
+    return `<div class="cp-seg" style="width:${w.toFixed(3)}%;background:${CP_COLORS[i % CP_COLORS.length]}"
+      title="${esc(a.name)} ${num(a.seats)} 席"></div>`;
+  }).join('');
+  document.getElementById('cpLegend').innerHTML = areas.map((a, i) =>
+    `<span><i style="background:${CP_COLORS[i % CP_COLORS.length]}"></i>${esc(a.name)} <b>${num(a.seats)}</b>`
+    + (cpNum(a.available) ? ' · 余 ' + num(a.available) : '')
+    + (cpNum(a.bookers) ? ' · ' + cpNum(a.bookers) + ' 场' : '') + '</span>').join('');
+
+  const pts = series.filter(p => p.t && p.seats != null);
+  document.getElementById('cpEmpty').style.display = pts.length ? 'none' : '';
+  const labels = pts.map(p => {
+    const q = new Date(p.t), b = isNaN(q) ? null : bjParts(q);
+    return b ? `${pad2(b.month)}/${pad2(b.day)} ${pad2(b.hour)}:${pad2(b.minute)}` : '';
+  });
+  lineChart('cpChart', 'cp', labels,
+    [{ label: '爱奇艺 · 累计总座位', data: pts.map(p => p.seats), color: '#ff5f43' }],
+    { yTitle: '累计座位', ticks: 8 });
+  document.getElementById('cpSeriesNote').textContent = pts.length
+    ? `${pts.length} 个点 · 30 分钟一格 · ${labels[0]} → ${labels[labels.length - 1]}`
+      + (f.days && f.days.length ? ` · 按天已攒 ${f.days.length} 天` : '')
+    : '曲线建立中：档案攒够才会出图';
+
+  const shown = people.slice(0, 6);
+  const psum = people.reduce((s, p) => s + p.seats, 0);
+  document.getElementById('cpTopNote').textContent = people.length
+    ? `上榜 ${people.length} 人 · 合计 ${num(psum)} 席 · 占累计 `
+      + (n.totalSeats ? (psum / n.totalSeats * 100).toFixed(1) : '—') + '%'
+    : '包场人榜未回';
+  document.getElementById('cpTop').innerHTML = shown.map((p, i) =>
+    `<div class="cp-row"><span class="cp-no">${i + 1}</span>
+      <span class="cp-nm" title="${esc(p.name)}${p.area ? ' · ' + esc(p.area) : ''}">${esc(p.name)}</span>
+      <span class="cp-v">${num(p.seats)}</span>
+      <span class="cp-x">${p.shows} 场${p.avail ? ' · 余 ' + num(p.avail) : ''}</span></div>`).join('')
+    || '<div class="p-note">上游这一发没回包场人</div>';
+}
+
+/* ============================================================
+   同期对比 —— 拿他自己那部《两京十五日》当基线
+   ============================================================
+   竞品那条机制的关键是不按日历对齐、按「开播后第 N 天」对齐：两部剧首播差十九天，
+   画在同一根时间轴上只会互相错开。基线档案走同源相对路径（两块板都在
+   jiuchu.github.io 下），所以既不要 CORS、也不过 proxy.jiuchu.top，不占 Worker 额度。 */
+const BASE_REPO = '../ljswr/';
+let LJ = null;
+function onairSeries(j) {
+  return ((j && j.series) || []).filter(x => x && x.board === 'onair' && x.d && x.idx != null)
+    .map(x => ({ d: x.d, idx: Number(x.idx), rank: x.rank }))
+    .sort((a, b) => a.d < b.d ? -1 : 1);
+}
+/* 「第 1 天」认排播表第一行那个首播日，不认「档案里最早有数的那天」：
+   一部剧晚一天进已播榜，用后者就会把第 2 天当成第 1 天跟对面比，差值整个错位。 */
+function anchor(iq, pts) {
+  const row = ((iq || {}).calendar || {}).rows || [];
+  return { first: row[0] && row[0].date ? row[0].date : (pts[0] ? pts[0].d : null),
+           eps: ((iq || {}).progress || {}).ep_total || null };
+}
+async function loadBaseline() {
+  const get = async name => {
+    const ctl = new AbortController();
+    const tt = setTimeout(() => ctl.abort(), 12000);
+    try {
+      const r = await fetch(BASE_REPO + name + '?cb=' + bjYmd(), { signal: ctl.signal, cache: 'no-store' });
+      if (!r.ok) throw new Error(name + ' HTTP ' + r.status);
+      return JSON.parse(await r.text());
+    } finally { clearTimeout(tt); }
+  };
+  const [dw, iq] = await Promise.all([get('detawen.json'), get('iqiyi.json')]);
+  const pts = onairSeries(dw);
+  if (!pts.length) throw new Error('基线档案里没有已播榜序列');
+  const an = anchor(iq, pts);
+  LJ = { title: dw.title || '两京十五日', capturedAt: dw.captured_at, pts,
+         first: an.first, eps: an.eps };
+  mark('同期基线', true);
+  renderCompare();
+}
+function renderCompare() {
+  const tag = document.getElementById('vsTag'), note = document.getElementById('vsNote');
+  const empty = document.getElementById('vsEmpty');
+  if (!tag) return;
+  const mine = onairSeries(F('detawen'));
+  if (!LJ) {
+    const st = src['同期基线'];
+    tag.className = 'src-tag lag'; tag.querySelector('span').textContent = '未取到';
+    note.innerHTML = `<span class="warn">${esc((st && st.msg) || '基线档案还没读')}</span>`;
+    empty.style.display = 'grid'; empty.textContent = '基线未取到';
+    return;
+  }
+  if (!mine.length) {
+    tag.className = 'src-tag lag'; tag.querySelector('span').textContent = '本剧未进榜';
+    note.textContent = `基线已有 ${LJ.pts.length} 天，本剧的德塔文已播榜序列还是空的`;
+    empty.style.display = 'grid'; empty.textContent = '本剧序列未建立';
+    return;
+  }
+  const d0 = s => Date.parse(s + 'T00:00:00+08:00');
+  const dayNo = (first, d) => Math.round((d0(d) - d0(first)) / 864e5) + 1;
+  const my = anchor(F('iqiyi'), mine);
+  const myFirst = my.first;
+  /* 天数取两边各自的最大序号而不是数组长度：中间漏一天时长会短于序号，格子就不够画。 */
+  const n = Math.max(1, ...mine.map(x => dayNo(myFirst, x.d)), ...LJ.pts.map(x => dayNo(LJ.first, x.d)));
+  const at = (s, first, k) => { const p = s.find(x => dayNo(first, x.d) === k); return p ? p.idx : null; };
+  const a = [], b = [];
+  for (let k = 1; k <= n; k++) { a.push(at(mine, myFirst, k)); b.push(at(LJ.pts, LJ.first, k)); }
+  const common = [];
+  for (let k = 1; k <= n; k++) if (a[k - 1] != null && b[k - 1] != null) common.push(k);
+  const last = common[common.length - 1];
+  const pct = last ? (a[last - 1] - b[last - 1]) / b[last - 1] * 100 : null;
+  tag.className = 'src-tag live'; tag.querySelector('span').textContent = '同期';
+  /* 集数两边都从各自档案读：26 集和 24 集不同-length 的剧比到后段，本剧已经收官、
+     基线还在更长的那一截上，只报「第 N 天」不报集数就会误导人。 */
+  const lag = mine[0].d !== myFirst ? ` · 本剧序列自 ${esc(mine[0].d)} 起` : '';
+  note.innerHTML = `本剧 首播 ${esc(myFirst)} · 共 ${my.eps || CONFIG.episodes} 集${lag}`
+    + ` ｜ 基线《${esc(LJ.title)}》 首播 ${esc(LJ.first)} · 共 ${LJ.eps || '—'} 集`
+    + ` ｜ 两边都有数的最后一天：第 ${last || '—'} 天`
+    + (pct == null ? '' : ` · <b style="color:${pct >= 0 ? 'var(--ok)' : 'var(--bad)'}">${pct >= 0 ? '高' : '低'} ${Math.abs(pct).toFixed(1)}%</b>`
+       + `（${a[last - 1].toFixed(3)} vs ${b[last - 1].toFixed(3)}）`)
+    + ` · 基线采于 ${esc(LJ.capturedAt ? bjClock(new Date(LJ.capturedAt)) : '—')}`;
+  empty.style.display = 'none';
+  lineChart('vsChart', 'vs', Array.from({ length: n }, (_, i) => '第' + (i + 1) + '天'), [
+    { label: CONFIG.title, data: a, color: '#00d98a' },
+    { label: LJ.title, data: b, color: '#8e97b0' }
+  ], { yTitle: '景气指数' });
+}
+
+/* ============================================================
+   爱奇艺风云榜 · 电视剧飙升榜
+   ============================================================ */
+/* 那一行不是一格文字，是 metas[] 里按 meta_class 分档的几段；飙升幅度那格
+   （RankListCarryIndexMetaHandler）把箭头图标和数字拆成两个 span，content_type=1 的是图标 URL，要丢掉。 */
+function parseSurge(j) {
+  const txt = m => (m && ((m.spans || []).filter(x => String(x.content_type) !== '1')
+                          .map(x => x.content).join('') || m.text)) || '';
+  const cards = j.cards || [];
+  const blocks = ((cards.find(c => (c.blocks || []).length > 1) || {}).blocks) || [];
+  const rows = blocks.map((b, i) => {
+    const g = cls => (b.metas || []).find(m => m.meta_class === cls) || {};
+    return { no: i + 1, aid: String((b.statistics || {}).aid || ''),
+             name: txt(g('b823_1_meta1')), rise: txt(g('b823_1_meta5')),
+             tags: (b.metas || []).map(m => txt(m)).filter(t => /弹幕|讨论|上新/.test(t)).join(' ') };
+  });
+  const rule = JSON.stringify(((cards.find(c => c.card_class === 'card_rank_rule') || {}).blocks) || []);
+  const head = rule.match(/按飙升幅度排行最近更新([\d\-: ]+)/);
+  return { rows, head: head ? head[1].trim() : '' };
+}
+async function loadSurge() {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 15000);
+  let j;
+  try {
+    const r = await fetch(CONFIG.surge.api, { signal: ctl.signal, cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    j = await r.json();
+  } finally { clearTimeout(t); }
+  if (j.code !== 0) throw new Error('接口回 code ' + j.code);
+  const p = parseSurge(j);
+  if (!p.rows.length) throw new Error('code 0 但榜内 0 行');
+  const mine = p.rows.find(x => x.aid === CONFIG.surge.aid) || null;
+  S.surge = { rows: p.rows, head: p.head, mine, at: Date.now() };
+  renderSurge(); renderKPI();
+  mark('爱奇艺飙升榜', !!mine, mine ? '' : `榜内 ${p.rows.length} 行没有本剧`);
+}
+
+/* ============================================================
+   爱奇艺风云榜 · 电视剧热播榜（海报角标用）
+   ============================================================ */
+/* 同一个口把 page_st 换成 1 就是热播榜，那一行的 meta5 是热度值不是涨幅：
+   11-21 实测回 8656，和剧云录那发同时刻的现值 8653 对得上，所以名次和热度是两根独立来源能互证。
+   榜只回前 20 行，掉出 20 名之外查不到第几名，那种情况角标退回「爱奇艺独播」，不印 NO. 后面的空号。 */
+async function loadRank() {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 15000);
+  let j;
+  try {
+    const r = await fetch(CONFIG.surge.api.replace('page_st=2', 'page_st=1'),
+      { signal: ctl.signal, cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    j = await r.json();
+  } finally { clearTimeout(t); }
+  if (j.code !== 0) throw new Error('接口回 code ' + j.code);
+  const p = parseSurge(j);
+  if (!p.rows.length) throw new Error('code 0 但榜内 0 行');
+  const i = p.rows.findIndex(x => x.aid === CONFIG.surge.aid);
+  S.rank = { no: i < 0 ? 0 : i + 1, heat: i < 0 ? null : (parseFloat(p.rows[i].rise) || null),
+             total: p.rows.length, at: Date.now() };
+  renderPosterBadge();
+  renderHonor();
+  mark('爱奇艺热播榜', i >= 0, i < 0 ? `榜内 ${p.rows.length} 行没有本剧` : '');
+}
+function renderPosterBadge() {
+  const r = S.rank;
+  document.getElementById('posterBadge').textContent =
+    r && r.no ? `爱奇艺热播榜 NO.${r.no}` : CONFIG.exclusiveLabel;
+}
+function renderSurge() {
+  const note = document.getElementById('sgNote');
+  const mineBox = document.getElementById('sgMine'), rule = document.getElementById('sgRule');
+  const st = src['爱奇艺飙升榜'];
+  if (!S.surge) {
+    mineBox.innerHTML = '';
+    note.innerHTML = `<span class="warn">${esc(st && st.msg || '等待第一拍')}</span>`;
+    rule.textContent = '—'; return;
+  }
+  note.innerHTML = `爱奇艺侧更新 ${esc(S.surge.head || '—')}`
+    + ` · 本页取数 ${bjClock(new Date(S.surge.at))} · 榜内 ${S.surge.rows.length} 行`;
+  const val = r => parseFloat(String(r.rise)) || 0;
+  const m = S.surge.mine;
+  mineBox.innerHTML = m ? `<div class="sg-big"><b>${esc(String(val(m)))}</b><span>% · 飙升幅度</span></div>
+    <div class="sg-tags"><em>本剧 · 榜内第 ${m.no} 名</em>${(m.tags || '').split(' ').filter(Boolean).map(t => `<em>${esc(t)}</em>`).join('')}</div>`
+    : `<div class="p-note"><span class="warn">此刻榜内 ${S.surge.rows.length} 行没有本剧那一行 —— 飙升榜只收当日有涨幅的条目，掉出榜不等于热度掉了。</span></div>`;
+  rule.innerHTML = '飙升幅度是爱奇艺自己算的相对涨幅，它没公布口径，这里照抄页面上那句话、不做二次换算。'
+    + (S.surge.head ? ` <b>「按飙升幅度排行 · 最近更新 ${esc(S.surge.head)}」</b>` : '');
+}
+
+/* ============================================================
+   灯塔 —— 正片播放量 / 市占 / 累计
+   ============================================================ */
+async function loadDengta() {
+  const vvDay = await mtop('mtop.alipictures.gravitywave.media.vv.detail.list',
+    { mediaId: CONFIG.mediaId, platform: 'ALL', dateType: 'DAY' }).catch(() => null);
+  const dayRows = (vvDay && vvDay.dataList) || [];
+  if (dayRows.length) S.dtDay = dayRows.map(x => ({
+    d: String(x.showDate).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'),
+    vv: x.vvCnt, total: x.totalVv, share: x.marketShare, rank: x.vvRank,
+    epAvg: x.avgEpVv == null || x.avgEpVv === '' ? null : +x.avgEpVv
+  })).sort((a, b) => a.d < b.d ? -1 : 1);
+  const ok = S.dtDay.length;
+  if (!ok) throw new Error('正片播放量那个口没回话');
+  renderKPI(); mark('灯塔', true);
+}
+/* 实时播放量单敲 DAY 这一发；同一个 DAY 口还由 dengtaTick 按窗口内 10 分钟、窗口外 30 分钟再敲一次，
+   那一趟填的是 S.dtDay——「灯塔累计 / 集均 / 昨日」那几张卡读它，所以窗口外那几张是半小时一跳。
+   11-22 之前这里还并着热度、榜单两发（`hot.newdetail`、`rank.list`），它们只喂「当日位次」那一节，
+   那节按他截图删掉之后两发一起摘了。
+   11-22 上午实测这个口每 48 秒挪 1.1~1.4 万，约 1.9 万/分钟。
+   节拍只看这页在不在前台：在就 10 秒一发（不分焦点），切走（document.hidden）一发不敲、
+   每秒空转等回来，回来 ≤1 秒补上第一拍（靠 visibilitychange 把睡下的循环叫醒，不是等那个在后台被
+   浏览器压到大约一分钟一次的定时器）；失败按 3 倍退避封顶 300 秒。
+   11-22 之前这里还套着一条时段门（19:18 → 次日 08:00），白天 30 分钟才跳一格、被当成页面死了；
+   按他的口径拆了——省额度靠"不在页面就不请求"，不靠几点钟。 */
+async function applyDengtaLive() {
+  try {
+    const d = await mtop('mtop.alipictures.gravitywave.media.vv.detail.list',
+      { mediaId: CONFIG.mediaId, platform: 'ALL', dateType: 'DAY' });
+    const rows = ((((d || {}).dataList) || []).filter(x => /^\d{8}$/.test(String(x.showDate))))
+      .sort((a, b) => String(a.showDate) < String(b.showDate) ? 1 : -1);
+    const row = rows[0];                     // 取最新那天，不写死今天：零点后当天行还没建时不会一直报错
+    if (!row || row.vvCnt == null) throw new Error('当日行没回');
+    S.dtLive = { d: String(row.showDate).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'),
+                 vv: +row.vvCnt, total: row.totalVv == null ? null : +row.totalVv,
+                 share: row.marketShare, rank: row.vvRank, at: Date.now() };
+    S.dtLiveErr = '';
+    mark('灯塔', true);
+  } catch (e) {
+    S.dtLiveErr = String(e.message || e).slice(0, 30);
+    mark('灯塔', false, S.dtLiveErr);
+  }
+  renderKPI();
+  return !S.dtLiveErr;
+}
+/* 定时器固定 30 秒醒一次、敲不敲看间隔：窗口外排的是 30 分钟那一档，
+   下午打开的页面到晚上 ≤30 秒就能补上，而不是干等到那个 30 分钟定时器到点。 */
+let dtLast = 0;
+async function dengtaTick() {
+  const gap = inLiveWindow() ? CONFIG.refresh.dengta : CONFIG.refresh.dengtaIdle;
+  if (dtLast && Date.now() - dtLast < gap) return;
+  dtLast = Date.now();
+  await loadDengta();
+}
+async function liveLoop() {
+  let dwell = CONFIG.refresh.vvLive;
+  for (;;) {
+    if (document.hidden || !S.live) { await nap(1e3); continue; }
+    const ok = await applyDengtaLive();
+    dwell = !ok ? Math.min(300e3, dwell * 3) : CONFIG.refresh.vvLive;
+    await sleep(dwell);
+  }
+}
+/* 逐日那张图和「当日位次」那节都删了（11-21、11-22）。数没丢：顶部「灯塔累计 / 集均」
+   两张卡读的还是 S.dtDay，分时那条曲线读 vv-hourly.json，在下面「正片播放量 · 分时」那一格。
+   别照旧样子把两条长度不同的序列塞进同一组横轴标签——逐日 VV 口只回有播放的那几天，
+   平台热度口一回就是 30 天，右轴按 30 个点定标，画出来就是一条贴地的假直线。 */
+
+/* ============================================================
+   正片播放量 · 分时（灯塔全网口径，读自己攒的 vv-hourly.json）
+   ============================================================ */
+/* 为什么要有这份档案：灯塔那个分时口只回「今天到此刻」的格子，昨天的拿不到
+   （showDate / date / bizDate / queryDate / dateRange 五个参数 10-20 在嫁金钗那边实测全被忽略），
+   所以曲线是一小时一小时攒出来的 —— 少跑一天，那一天就永久只有日累计、没有分时。
+   ⚠ 本剧 11-20 首播，档案从 11-21 才开始攒 ⇒ 11-20 的分时格补不回来了，
+      那一天画出来就是空的，不拿日累计除 24 硬凑。
+   ⚠ 图上永远缺一格「当前这一小时」：23点-0点 要等次日由采集脚本用当天终值倒推、标 derived。
+      当天不能做这个减法 —— 逐日那行比逐时慢约 40 分钟，同一分钟里
+      Σ(0点-17点)=5,120.1 万 > 当日累计 5,030.3 万（嫁金钗 10-20 18:24 实测），减出来是负数。 */
+const VVH = { days: {}, asof: '', at: '', has: false };
+const vvHoursOf = key => ((((VVH.days || {})[key] || {}).hours) || []).slice().sort((a, b) => a.from - b.from);
+/* 卡片和曲线必须读同一天，所以「取哪天」只写在这一个地方：
+   今天有格就今天；刚过零点、0点-1点 那一格还没攒进来时退回昨天。 */
+function vvhDay() {
+  const kT = bjYmd(), kY = bjYmd(new Date(Date.now() - 864e5));
+  let key = kT, prevKey = kY, bars = vvHoursOf(key);
+  if (!bars.length) { key = kY; prevKey = bjYmd(new Date(Date.now() - 2 * 864e5)); bars = vvHoursOf(key); }
+  return { key, prevKey, bars, line: vvHoursOf(prevKey),
+           isToday: key === kT, yestShown: key === kT && prevKey === kY };
+}
+async function loadVvHourly() {
+  try {
+    const r = await fetch('./vv-hourly.json?cb=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!j.days || !Object.keys(j.days).length) throw new Error('empty');
+    VVH.days = j.days; VVH.asof = String(j.asof || ''); VVH.has = true;
+    VVH.at = j.lastRun || j.fetchedAt || '';
+  } catch (e) {
+    /* 文件还没有 ≠ 链路坏了：采集器第一次跑通之前必然缺。
+       所以这份不进链路表、不在页顶那条报错里点名，只在这格自己那行写「档案建立中」。 */
+    VVH.has = false;
+  }
+  renderVvHour();
+}
+function renderVvHour() {
+  const cv = document.getElementById('vvHourChart');
+  const em = document.getElementById('vvHourEmpty');
+  const noteEl = document.getElementById('vvHourNote');
+  const rowsEl = document.getElementById('vvHourRows');
+  if (!cv) return;
+  const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  const md = k => k.slice(4, 6) + '/' + k.slice(6, 8);
+  const D = vvhDay();
+  const key = D.key, prevKey = D.prevKey, bars = D.bars, line = D.line;
+  if (!bars.length) {
+    em.style.display = 'grid'; rowsEl.innerHTML = '';
+    noteEl.textContent = '灯塔全网口径 · 分时档案建立中';
+    if (CH.vvHourChart) { CH.vvHourChart.destroy(); delete CH.vvHourChart; }
+    return;
+  }
+  em.style.display = 'none';
+  const labels = []; for (let i = 0; i < 24; i++) labels.push(i + '点');
+  const w = h => +(h.vvCnt / 1e4).toFixed(1);        // 万次一位小数，和卡片同精度
+  const vb = new Array(24).fill(null), vl = new Array(24).fill(null),
+        vs = new Array(24).fill(null), kb = new Array(24).fill('');
+  bars.forEach(h => { vb[h.from] = w(h); vs[h.from] = h.share; kb[h.from] = h.derived ? 'd' : ''; });
+  line.forEach(h => { vl[h.from] = w(h); });
+  const bl = D.isToday ? '今日' : md(key);
+  const ll = D.yestShown ? '昨日' : md(prevKey);
+  /* 三组都靠 datasetIndex 排：Chart.js 按 index 先后绘制，柱子在下、两条线在上，
+     图例也跟着是 今日 / 昨日 / 市占率。给它们写 order 在这个版本里不生效，图例会倒排。 */
+  const ds = [{ type: 'bar', label: bl, data: vb,
+      backgroundColor: vb.map((v, i) => kb[i] === 'd' ? 'rgba(0,217,138,.30)' : 'rgba(0,217,138,.78)'),
+      borderColor: vb.map((v, i) => kb[i] === 'd' ? 'rgba(0,217,138,.55)' : '#00d98a'),
+      borderWidth: 1, borderRadius: 3, yAxisID: 'y' }];
+  if (vl.some(v => v != null))
+    ds.push({ type: 'line', label: ll, data: vl, borderColor: '#8e97b0', borderWidth: 1.4,
+      borderDash: [5, 4], pointRadius: 0, tension: .25, yAxisID: 'y', spanGaps: true });
+  if (vs.some(v => v != null))
+    ds.push({ type: 'line', label: '市占率', data: vs, borderColor: '#ffc861', backgroundColor: '#ffc861',
+      borderWidth: 1.6, pointRadius: 1.8, tension: .25, yAxisID: 'y1' });
+  mkChart('vvHourChart', {
+    data: { labels, datasets: ds },
+    options: { responsive: true, maintainAspectRatio: false, animation: { duration: 500 },
+      plugins: { legend: { labels: { color: '#adb6cd', boxWidth: 10 } },
+        tooltip: { callbacks: { label: c => {
+          const isShare = c.dataset.label === '市占率';
+          const k = c.dataset.label === bl ? kb[c.dataIndex] : '';
+          return c.dataset.label + ' ' + c.raw +
+            (isShare ? '%' : ' 万' + (k === 'd' ? '（次日倒推）' : ''));
+        } } } },
+      scales: {
+        x: { ticks: { color: '#8e97b0', callback: (v, i) => i % 2 === 0 ? labels[i] : '' },
+             grid: { display: false } },
+        /* 柱子必须有 0 起点：beginAtZero:false 是给折线图省空间的，柱状用它
+           等于把 41 万那一格画得和 184 万一样高。 */
+        y: { beginAtZero: true, ticks: { color: '#adb6cd' }, grid: { color: 'rgba(255,255,255,.06)' },
+             title: { display: true, text: '正片播放量（万次）', color: '#8e97b0', font: { size: 10 } } },
+        y1: { position: 'right', beginAtZero: true, ticks: { color: '#ffc861', callback: v => v + '%' },
+              grid: { drawOnChartArea: false },
+              title: { display: true, text: '市占率（%）', color: '#8e97b0', font: { size: 10 } } }
+      } } });
+
+  const cur = bjNow().h;
+  const has23 = bars.some(h => h.from === 23);
+  const sumRaw = bars.reduce((a, h) => a + (+h.vvCnt || 0), 0);
+  /* 同时段对比只算双方都已闭合的那些格：拿今日 18 格去比昨日 24 格是自欺欺人。
+     两边都用 from < 当前钟点，所以窗口一字不差。 */
+  const upto = arr => arr.filter(h => h.from < cur).reduce((a, h) => a + (+h.vvCnt || 0), 0);
+  const tU = upto(bars), yU = D.isToday ? upto(line) : 0;
+  const diff = yU > 0 && line.length ? tU - yU : null;
+  noteEl.innerHTML = '灯塔全网正片播放量 · 每半小时自动重采' +
+    (VVH.has && VVH.at ? ' · 最后一次采集 ' + bjClock(new Date(VVH.at)).slice(5, 16) : '') +
+    (D.isToday ? ' · 最后一格是上一个完整小时' : ' · 今日分时未出，现为 ' + md(key));
+  rowsEl.innerHTML =
+    row('分时合计', yi(sumRaw).t + yi(sumRaw).u + ' · 已闭合 ' + bars.length + ' / ' + (has23 ? 24 : 23) + ' 格 · 分时和当日累计各算各的') +
+    (diff == null ? '' : row('昨日同时段',
+      `<span class="delta ${diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat'}">${diff > 0 ? '▲' : diff < 0 ? '▼' : '—'} ${yi(Math.abs(diff)).t}${yi(Math.abs(diff)).u}</span>` +
+      `<span> · 两边都算到 ${pad2(cur)}:00 · 昨日 ${yi(yU).t}${yi(yU).u}</span>`));
+}
+
+/* ============================================================
+   德塔文 / 云合 / 爱奇艺 / 百指 / 微信指数 / 七麦 —— 全读档案
+   ============================================================ */
+function renderDetawen() {
+  const j = F('detawen');
+  const note = document.getElementById('dwNote'), empty = document.getElementById('dwEmpty');
+  if (!j) { empty.style.display = 'grid'; empty.textContent = '德塔文档案还没进仓库'; return; }
+  empty.style.display = 'none';
+  const series = j.series || [];
+  const mine = j.mine;
+  note.innerHTML = (mine ? `本剧 ${mine.board === 'onair' ? '已播榜' : '待播榜'}第 ${mine.rank} 名 · 指数 <b style="color:var(--gold)">${mine.idx}</b>`
+                        : '两张榜都没对上本剧那一行')
+    + ` · 最后一次回话 ${esc(j.stamp && j.stamp.real_time || '—')}`
+    + ` · 序列 ${series.length} 天`;
+  lineChart('dwChart', 'dw', series.map(x => x.d.slice(5)),
+    [{ label: '景气指数', data: series.map(x => x.idx), color: '#ffc861' }],
+    { yTitle: '景气指数', gaps: true });
+
+  /* 当日全榜 */
+  const board = (j.board || {})[S.tab.dw] || [];
+  document.getElementById('dwBoard').innerHTML = board.map(x => {
+    const me = clean(x.name) === CONFIG.title;
+    return `<div class="bd-row ${me ? 'me' : ''}"><span class="no">${x.rank}</span>
+      <span class="nm">${esc(x.name)}</span><span class="ix">${x.index_value == null ? '—' : x.index_value}</span></div>`;
+  }).join('') || '<div class="p-note">这一张榜是空的</div>';
+
+  /* 角色贡献度 */
+  const roles = (mine && mine.roles) || [];
+  document.getElementById('dwRoleNote').innerHTML = roles.length
+    ? `当日榜那一行的拆分 · ${esc(j.stamp.real_date || '')}` : '当日榜行里没有角色拆分';
+  const maxc = roles.length ? Math.max(...roles.map(r => r.contribute || 0)) : 1;
+  document.getElementById('dwRoles').innerHTML = roles.map(r => `<div class="hbar">
+    <span class="hb-nm" title="${esc(r.actor)}">${esc(r.role)}</span>
+    <span class="hb-tr"><i style="width:${((r.contribute || 0) / maxc * 100).toFixed(1)}%"></i></span>
+    <span class="hb-v">${((r.contribute || 0) * 100).toFixed(1)}%</span></div>`).join('')
+    + (roles.length ? `<div class="p-note" style="margin-top:8px">主演：${roles.map(r => esc(r.actor)).join(' · ')}</div>` : '');
+
+  /* 付费力榜 */
+  const pp = j.paid || {};
+  const pn = document.getElementById('ppNote'), pr = document.getElementById('ppRows');
+  pn.innerHTML = `德塔文侧最新一期 ${esc((pp.date || '—').replace(/-/g, '.'))} · 对方回话 ${esc(pp.update_time || '—')}`
+    + (pp.mine ? '' : ' · 本期那张 10 行的榜里没有本剧');
+  const rows = pp.rows || [];
+  pr.innerHTML = rows.map(r => {
+    const me = clean(r.name) === CONFIG.title;
+    const full = (pp.mine && me) ? pp.mine.parts : null;
+    const cell = i => {
+      if (!full) return '<span class="pp-lv" style="color:var(--dimmer)">—</span>';
+      const p = full[i];
+      const lv = String(p.level || '0').replace('w以下', '万以下').replace('w+', '万+');
+      return `<span class="pp-lv">${esc(lv)}</span><span class="pp-blocks">${blocksOf(p.blocks)}</span>`;
+    };
+    return `<tr class="${me ? 'me' : ''}"><td>${r.rank}</td><td class="nm">${esc(r.name)}</td>
+      <td>${esc(r.daily || '')}</td><td>${esc(r.cumulative || '')}</td>
+      <td>${full ? cell(0) : '—'}</td><td>${full ? cell(1) : '—'}</td>
+      <td>${full ? cell(2) : '—'}</td><td>${full ? cell(3) : '—'}</td></tr>`;
+  }).join('') || '<tr><td colspan="8">还没拿到那一期</td></tr>';
+}
+/* 德塔文那页把等级串映射成 0~6 格阶梯，这里照它的对应关系画 */
+function blocksOf(n) {
+  const k = Math.max(0, Math.min(6, Number(n) || 0));
+  return Array.from({ length: 6 }, (_, i) => `<i style="${i < k ? 'background:linear-gradient(180deg,#ffd48a,#c98a2a)' : ''}"></i>`).join('');
+}
+function renderYunhe() {
+  const j = F('yunhe');
+  const note = document.getElementById('yhNote'), box = document.getElementById('yhRows');
+  if (!j) { note.innerHTML = '云合评级未出'; box.innerHTML = ''; return; }
+  const days = j.days || [];
+  note.innerHTML = j.inBoard
+    ? `榜内最新一期 ${esc(j.board.date || '')} · 云合榜 T+1`
+    : `本期榜（${esc(j.board.date || '')}）30 行里没有本剧 · 最后一次检查 ${esc(j.at || '')}`;
+  const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  box.innerHTML = row('正片有效播放市占率', days.length ? (days[days.length - 1].share ?? '—') + '%' : '—') +
+    row('云合评级', days.length && days[days.length - 1].level ? days[days.length - 1].level : '未出') +
+    row('榜单名次', days.length && days[days.length - 1].rank ? '第 ' + days[days.length - 1].rank + ' 名' : '—') +
+    (days.length > 1 ? row('已攒天数', days.length + ' 天 · ' + esc(days[0].date) + ' → ' + esc(days[days.length - 1].date)) : '') +
+    (j.days && j.days.length ? '' : `<div class="p-note" style="margin-top:8px">开播首日还没有这一格，明天那一拍起才会出现。</div>`);
+}
+/* ============================================================
+   网播端
+   ============================================================ */
+function renderIqiyi() {
+  const j = F('iqiyi');
+  const cal = document.getElementById('iqyCal'), tail = document.getElementById('iqyCalTail');
+  const rule = document.getElementById('iqyRule'), note = document.getElementById('iqyCalNote');
+  const liveRows = document.getElementById('iqyLiveRows'), liveNote = document.getElementById('iqyLiveNote');
+  if (!j) {
+    note.innerHTML = '<span class="warn">爱奇艺档案还没进仓库</span>';
+    cal.innerHTML = ''; return;
+  }
+  note.textContent = '最后一次回话 ' + (j.captured_at ? bjClock(new Date(j.captured_at)) : '—');
+  const p = j.progress || {}, rows = (j.calendar || {}).rows || [], today = bjDay();
+  rule.innerHTML = [p.update_notification, p.display_update_notification].filter(Boolean).map(esc).join(' ｜ ')
+    + (p.extra_tip ? ` · ${esc(p.extra_tip)}` : '');
+  cal.innerHTML = rows.map(r => `<tr class="${r.date === today ? 'now' : ''}">
+    <td>${esc(r.label)}${r.date === today ? '<span class="sch-tag">今天</span>' : ''}</td>
+    <td class="dow">${esc(r.week)}</td>
+    <td class="vip">${r.vip ? '第 ' + esc(r.vip) + ' 集' : '—'}</td>
+    <td class="free">${r.nonVip ? '第 ' + esc(r.nonVip) + ' 集' : '—'}</td>
+    <td>${r.stopped ? `<span class="warn">${esc(r.stopReason || '停更')}</span>` : '更新'}</td></tr>`).join('')
+    || '<tr><td colspan="5">时间表是空的</td></tr>';
+  tail.textContent = ((j.calendar || {}).tail || '').replace(/[<>]/g, '').trim();
+  liveNote.innerHTML = `爱奇艺口径热度 <b>${p.heat == null ? '—' : p.heat}</b>（${esc(p.publish_date || '')}）`
+    + ` · 预约 <b style="color:var(--gold)">${j.reserve == null ? '—' : yi(j.reserve).t + yi(j.reserve).u}</b>`;
+  const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  liveRows.innerHTML =
+    row('更新进度', esc(p.update_status || '—')) +
+    row('会员规则', esc(p.update_notification || '—')) +
+    row('免费规则', esc(p.display_update_notification || '—')) +
+    row('预约人数', j.reserve == null ? '—' : num(j.reserve)) +
+    row('总集数', (p.ep_total || p.total_episode || CONFIG.episodes) + ' 集');
+}
+function renderBaidu() {
+  const j = F('baidu-index');
+  const note = document.getElementById('bdNote'), empty = document.getElementById('bdEmpty');
+  if (!j || !j.rows || !j.rows.length) {
+    empty.style.display = 'grid'; empty.textContent = j ? '档案里没有非零日' : '百度指数档案还没进仓库';
+    note.textContent = '—'; return;
+  }
+  empty.style.display = 'none';
+  const last = j.rows[j.rows.length - 1];
+  note.innerHTML = `最新 ${esc(j.asof)} · 搜索指数 <b style="color:var(--gold)">${num(last[1])}</b>`
+    + ` · 最后一次采到 ${j.lastRun ? esc(String(j.lastRun).replace('T', ' ').slice(0, 16)) : '—'}`;
+  lineChart('bdChart', 'bd', j.rows.map(r => r[0]), [{ label: '搜索指数', data: j.rows.map(r => r[1]), color: '#4f9dff' }]);
+}
+function renderWx() {
+  const j = F('wxindex');
+  const note = document.getElementById('wxNote'), empty = document.getElementById('wxEmpty');
+  const winEl = document.getElementById('wxWin');
+  if (!j || !j.daily || !j.daily.length) {
+    empty.style.display = 'grid'; empty.textContent = '档案未到';
+    note.textContent = '—'; winEl.textContent = '—';
+    document.getElementById('wxChans').innerHTML = '';
+    document.getElementById('wxChanNote').textContent = '—'; return;
+  }
+  empty.style.display = 'none';
+  const all = j.daily, last = all[all.length - 1];
+  const fmt = s => s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6, 8);
+  const isAll = S.tab.wx === 'all';
+  const days = isAll ? 365 : (+S.tab.wx || 30);
+  const wName = isAll ? '全部' : '近 ' + days + ' 天';
+  const win = isAll ? all : all.slice(Math.max(0, all.length - days));
+  const first = win[0];
+  const cross = String(first.d).slice(0, 4) !== String(last.d).slice(0, 4);
+  const df = s => cross ? fmt(s) : fmt(s).slice(5);
+  const peak = win.reduce((a, x) => x.s > a.s ? x : a, win[0]);
+  const avg = win.reduce((a, x) => a + x.s, 0) / win.length;
+  note.innerHTML = `最新 ${esc(fmt(last.d))} · <b style="color:var(--gold)">${yi(last.s).t}${yi(last.s).u}</b>`
+    + ` · ${esc(wName)}最高 ${esc(df(peak.d))} ${yi(peak.s).t}${yi(peak.s).u}`
+    + ` · 档案抓到于 ${esc(bjClock(new Date(j.captured_at)))}`;
+  const ma = win.map((x, i) => {
+    const s = win.slice(Math.max(0, i - 6), i + 1);
+    return Math.round(s.reduce((a, y) => a + y.s, 0) / s.length);
+  });
+  lineChart('wxChart', 'wx', win.map(x => cross ? fmt(x.d).slice(2) : fmt(x.d).slice(5)),
+    [{ label: '微信指数', data: win.map(x => x.s), color: '#3ddc97' },
+     { label: '7 日均值', data: ma, color: '#ffc861', fill: false }],
+    { ticks: cross ? 5 : 8 });
+  const ratio = first.s ? last.s / first.s : null;
+  const mag = ratio == null ? '' : ratio >= 1
+    ? `${ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)} 倍` : `${((1 - ratio) * 100).toFixed(0)}%`;
+  winEl.innerHTML = `${esc(wName)} ${esc(df(first.d))} → ${esc(df(last.d))}`
+    + ` · 日均 ${yi(avg).t}${yi(avg).u}`
+    + (ratio == null ? '' : ` · 窗口内 <span class="delta ${ratio >= 1 ? 'up' : 'down'}">${ratio >= 1 ? '涨' : '跌'} ${esc(mag)}</span>`);
+
+  const NAMES = { finder_score: '视频号', query_score: '搜一搜', mpdoc_score: '公众号',
+                  live_score: '直播', miniapp_score: '小程序', emoji_score: '表情',
+                  ad_score: '广告', extlink_score: '站外链接' };
+  const chRows = (j.channels || []).filter(x => String(x.d) >= String(first.d));
+  const use = chRows.length ? chRows : (j.channels || []).slice(-1);
+  const keys = Object.keys(use[0]).filter(k => NAMES[k]);
+  const mean = {};
+  keys.forEach(k => mean[k] = use.reduce((a, x) => a + (Number(x[k]) || 0), 0) / use.length);
+  const tot = (use.reduce((a, x) => a + (Number(x.total_score) || 0), 0) / use.length) || 1;
+  const show = keys.filter(k => mean[k] / tot * 100 >= 0.1);
+  const sum = keys.reduce((a, k) => a + mean[k], 0);
+  document.getElementById('wxChanNote').innerHTML = `各渠道占当日指数的比重 · ${use.length} 天`
+    + (Math.abs(tot - sum) <= tot * 0.02 ? '' : ' · 这一档的分项相加对不上总指数');
+  document.getElementById('wxChans').innerHTML = show
+    .sort((a, b) => mean[b] - mean[a])
+    .map(k => `<div class="hbar"><span class="hb-nm">${esc(NAMES[k] || k)}</span>
+      <span class="hb-tr"><i style="width:${(mean[k] / tot * 100).toFixed(1)}%"></i></span>
+      <span class="hb-v">${(mean[k] / tot * 100).toFixed(1)}%</span></div>`).join('')
+    || '<div class="p-note">渠道那一份是空的</div>';
+}
+/* 抖音指数：窗口尾按 T-1 请求（11-22 起，之前写死 T-2 所以档案总停在前天），
+   搜索指数稳在综合指数的 2.96–3.22 倍，同一条轴装得下两条线。 */
+function renderDouyin() {
+  const j = F('douyin');
+  const note = document.getElementById('dyNote'), box = document.getElementById('dyRows');
+  const winEl = document.getElementById('dyWin'), empty = document.getElementById('dyEmpty');
+  if (!j || !j.days || !j.days.length) {
+    note.textContent = '—'; winEl.textContent = '—';
+    empty.style.display = 'grid'; empty.textContent = j ? '档案里没有一天有数' : '档案未到';
+    box.innerHTML = '';
+    return;
+  }
+  empty.style.display = 'none';
+  const all = j.days, last = all[all.length - 1], prev = all[all.length - 2];
+  const dfmt = s => String(s).slice(0, 4) + '-' + String(s).slice(4, 6) + '-' + String(s).slice(6, 8);
+  note.textContent = `最新 ${dfmt(last.d)} · 档案抓到于 ${bjClock(new Date(j.fetchedAt))}`;
+  const row = (name, k, color) => {
+    const v = last[k] == null ? null : Number(last[k]);
+    const pv = prev && prev[k] != null ? Number(prev[k]) : null;
+    return `<div class="row"><span class="k">${name}</span><span class="v">`
+      + `<b style="color:${color}">${v == null ? '—' : yi(v).t + yi(v).u}</b>`
+      + deltaTag(v != null && pv != null ? v - pv : null, '', 0) + '</span></div>';
+  };
+  box.innerHTML = row('综合指数', 'comp', '#4f9dff') + row('搜索指数', 'search', '#3ddc97');
+  const win = all.slice(-30), first = win[0];
+  const ds = s => dfmt(s).slice(2);
+  lineChart('dyChart', 'dy', win.map(x => ds(x.d)),
+    [{ label: '综合指数', data: win.map(x => x.comp == null ? null : Number(x.comp)), color: '#4f9dff' },
+     { label: '搜索指数', data: win.map(x => x.search == null ? null : Number(x.search)), color: '#3ddc97' }],
+    { ticks: 8 });
+  const known = win.map(x => x.comp == null ? null : Number(x.comp)).filter(v => v != null);
+  const avg = known.length ? known.reduce((a, v) => a + v, 0) / known.length : null;
+  const r0 = first.comp == null ? null : Number(first.comp);
+  const r1 = last.comp == null ? null : Number(last.comp);
+  const ratio = r0 && r1 ? r1 / r0 : null;
+  const mag = ratio == null ? '' : ratio >= 1
+    ? `${ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)} 倍` : `${((1 - ratio) * 100).toFixed(0)}%`;
+  winEl.innerHTML = `${win.length} 天 ${esc(ds(first.d))} → ${esc(ds(last.d))}`
+    + (avg == null ? '' : ` · 综合指数平均 ${yi(avg).t}${yi(avg).u}`)
+    + (ratio == null ? '' : ` · 窗口内 <span class="delta ${ratio >= 1 ? 'up' : 'down'}">${ratio >= 1 ? '涨' : '跌'} ${esc(mag)}</span>`);
+}
+/* 平台剧集榜：榜名、时段字样、名次全部照抄回包 —— 抖音那三档给的是官方名次，
+   小红书给的是 rank。名次为空就写「不在榜」，不自己数下标、也不补官方没给的位次。 */
+function renderBoards() {
+  const j = F('doudou');
+  const dNote = document.getElementById('ddbNote'), dBox = document.getElementById('ddbRows');
+  const xNote = document.getElementById('xhsNote'), xBox = document.getElementById('xhsRows');
+  const heat = v => v == null ? '—' : yi(v).t + yi(v).u;
+  if (!j) {
+    dNote.textContent = '—'; xNote.textContent = '—';
+    dBox.innerHTML = xBox.innerHTML = '<div class="p-note">档案未到</div>';
+    return;
+  }
+  dNote.textContent = j.at ? `最后一次更新 ${j.at}` : '—';
+  const ws = (j.dy || []).map(b => b.wannaSee).find(v => v != null);
+  dBox.innerHTML = (j.dy || []).map(b => `<div class="row"><span class="k">${esc(b.name)}`
+    + `<span class="sm">${esc(b.label || '')}</span></span>`
+    + `<span class="v">${b.rank == null ? '不在榜'
+      : `第 ${b.rank} 名<span class="sm">热度 ${heat(b.score)}</span>`}</span></div>`).join('')
+    + (ws == null ? '' : `<div class="row"><span class="k">想看</span>`
+      + `<span class="v">${heat(ws)}</span></div>`)
+    || '<div class="p-note">档案里还没有榜格</div>';
+  const x = j.xhs;
+  if (!x) {
+    xNote.textContent = '—';
+    xBox.innerHTML = '<div class="p-note">档案里还没有这张榜</div>';
+    return;
+  }
+  xNote.textContent = x.statDate ? `统计日 ${x.statDate}` : '—';
+  const dir = x.trend === 'UP' ? 1 : x.trend === 'DOWN' ? -1 : 0;
+  const chg = dir && x.rankDelta
+    ? `<span class="delta ${dir > 0 ? 'up' : 'down'}">${dir > 0 ? '↑' : '↓'}${x.rankDelta}</span>` : '';
+  xBox.innerHTML = `<div class="row"><span class="k">名次</span>
+      <span class="v">${x.rank == null ? '不在榜' : '第 ' + x.rank + ' 名'}${chg}</span></div>`
+    + `<div class="row"><span class="k">当日浏览</span><span class="v">${heat(x.score)}</span></div>`
+    + `<div class="row"><span class="k">当日讨论</span><span class="v">${heat(x.discuss)}</span></div>`;
+}
+/* 猫眼这一格只抄回包：名次 = 榜单列表里本剧的下标 +1，热度 = 同一行的 barValue 原值。
+   页面上那串大字是 PUA 字形、读出来是空串，所以不对着页面 OCR、也不从别的字段反推。 */
+function renderMao() {
+  const j = F('maoyan');
+  const note = document.getElementById('myNote'), box = document.getElementById('myRows');
+  if (!j) { note.textContent = '—'; box.innerHTML = '<div class="p-note">档案未到</div>'; return; }
+  note.textContent = j.at ? `最后一次更新 ${j.at}` : '—';
+  const n = v => (v == null || !isFinite(v)) ? '—'
+    : Number(v).toLocaleString('zh-CN', { maximumFractionDigits: 2 });
+  box.innerHTML = `<div class="row"><span class="k">名次</span>`
+    + `<span class="v">${j.rank == null ? '不在榜' : '第 ' + j.rank + ' 名'}</span></div>`
+    + `<div class="row"><span class="k">热度</span><span class="v">${n(j.heat)}</span></div>`;
+}
+/* 里程碑与排名：每项只从本看板已有的档案抄当前那一格，名次与评级用接口自己给的字段。 */
+function renderHonor() {
+  const host = document.getElementById('honor');
+  const dd = F('doudou'), dq = F('detawen'), yh = F('yunhe');
+  const heat = v => v == null ? '—' : yi(v).t + yi(v).u;
+  const items = [];
+  ((dd && dd.dy) || []).forEach(b => {
+    if (b.rank == null) return;
+    items.push({ g: '🎬', t: `${b.name}第 ${b.rank} 名`,
+      d: [b.label, `热度 ${heat(b.score)}`].filter(Boolean).join(' · ') });
+  });
+  const x = dd && dd.xhs;
+  if (x && x.rank != null) items.push({ g: '📕', t: `${x.name || '小红书剧集榜'}第 ${x.rank} 名`,
+    d: ['当日浏览 ' + heat(x.score), '当日讨论 ' + heat(x.discuss), x.statDate].filter(Boolean).join(' · ') });
+  const my = F('maoyan');
+  if (my && my.rank != null) items.push({ g: '🎥', t: `猫眼剧集热度榜第 ${my.rank} 名`,
+    d: ['热度 ' + (my.heat == null ? '—'
+        : Number(my.heat).toLocaleString('zh-CN', { maximumFractionDigits: 2 })), my.at]
+      .filter(Boolean).join(' · ') });
+  const lastDay = S.dtDay[S.dtDay.length - 1];
+  if (lastDay && lastDay.rank) items.push({ g: '📊', t: `灯塔 · 网剧榜第 ${lastDay.rank} 名`,
+    d: `${lastDay.d} · 播放量 ${heat(lastDay.vv)}`
+      + ` · 市占 ${(parseFloat(String(lastDay.share)) || 0).toFixed(2)}%` });
+  if (dq && dq.mine && dq.mine.rank != null) items.push({ g: '🔥',
+    t: `德塔文 · ${dq.mine.board === 'onair' ? '已播榜' : '待播榜'}第 ${dq.mine.rank} 名`,
+    d: `景气指数 ${dq.mine.idx} · ${esc((dq.stamp && dq.stamp.real_date) || '')}` });
+  /* 爱奇艺热播榜：跟下面飙升榜是同一个口换 page_st，名次 = 本剧在这批行里的下标 +1；
+     榜只回前 20 行，掉出去时只说没有，不猜名次。 */
+  if (S.rank) items.push({ g: '🎞️',
+    t: S.rank.no ? `爱奇艺 · 电视剧热播榜第 ${S.rank.no} 名` : '爱奇艺 · 电视剧热播榜',
+    d: S.rank.no ? `按热度排 · 本页取数 ${bjHM(new Date(S.rank.at))}`
+      : `榜内 ${S.rank.total} 行没有本剧` });
+  /* 破万里程碑：已破到哪一档按历史峰值取整千（峰值才证明破过），差额按此刻热度算。
+     当前值优先用热度那一发（与顶部实时热度卡同源），没到就退回榜内热度。 */
+  const jyNow = S.jy.cur != null ? S.jy.cur : (S.rank && S.rank.heat != null ? S.rank.heat : null);
+  if (jyNow != null) {
+    const jyPeak = S.jy.max != null ? S.jy.max : jyNow;
+    const hit = jyPeak >= 1000 ? Math.floor(jyPeak / 1000) * 1000 : null;
+    items.push({ g: '🎯',
+      t: jyNow >= 10000 ? '爱奇艺热度已破 10,000'
+        : hit ? `爱奇艺热度破 ${num(hit)}` : '爱奇艺热度里程碑',
+      d: jyNow >= 10000
+        ? `当前 ${num(jyNow)}` + (S.jy.max != null ? ` · 历史最高 ${num(S.jy.max)}` : '')
+        : `当前 ${num(jyNow)} · 距 10,000 还差 ${num(10000 - jyNow)}` });
+  }
+  if (S.surge && S.surge.mine) items.push({ g: '📈', t: `爱奇艺 · 电视剧飙升榜第 ${S.surge.mine.no} 名`,
+    d: `升幅 ${(parseFloat(String(S.surge.mine.rise)) || 0)}%`
+      + ` · 爱奇艺侧更新 ${esc(S.surge.head || '—')}` });
+  const yhLast = yh && yh.days && yh.days.length ? yh.days[yh.days.length - 1] : null;
+  if (yhLast && yhLast.level) items.push({ g: '⭐', t: `云合 · 评级 ${yhLast.level}`,
+    d: [yhLast.share != null ? '有效播放市占 ' + esc(yhLast.share) + '%' : '', esc(yhLast.date || '')]
+      .filter(Boolean).join(' · ') });
+  host.innerHTML = items.length ? `<div class="honor">` + items.map(i =>
+    `<div class="honor-item"><div class="hg">${i.g}</div><div>`
+    + `<div class="tx">${esc(i.t)}</div><div class="dt">${esc(i.d)}</div></div></div>`).join('') + '</div>'
+    : '<div class="p-note">各榜还没给出这一剧的名次</div>';
+}
+function renderQimai() {
+  const j = F('qimai');
+  const note = document.getElementById('qmNote'), empty = document.getElementById('qmEmpty'), box = document.getElementById('qmRows');
+  if (!j || !j.list || !j.list.length) {
+    empty.style.display = 'grid';
+    empty.textContent = j ? '档案里还没有非零日' : '档案未到';
+    note.textContent = '—'; box.innerHTML = ''; return;
+  }
+  empty.style.display = 'none';
+  const anchor = CONFIG.anchorDate;
+  const win = j.list.filter(x => x.date >= anchor);
+  const sum = win.reduce((a, x) => a + x.v, 0);
+  const last = j.list[j.list.length - 1];
+  note.innerHTML = `${esc(j.app)} · 档案 ${esc(j.sdate)} → ${esc(j.edate)}`
+    + (j.pending && j.pending.length ? ` · <span class="warn">${esc(j.pending.join('、'))} 尚在统计</span>` : '');
+  lineChart('qmChart', 'qm', j.list.map(x => x.date.slice(5)),
+    [{ label: '预估下载量', data: j.list.map(x => x.v), color: '#ff5f43' }]);
+  const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  box.innerHTML =
+    row('定档日以来（' + esc(anchor) + '→' + esc(last.date) + '）', num(sum) + ' · ' + win.length + ' 天') +
+    row('日均', win.length ? num(Math.round(sum / win.length)) : '—') +
+    row('最新一天', esc(last.date) + ' ' + num(last.v)) +
+    row('窗口内最高', j.peak ? esc(j.peak.date) + ' ' + num(j.peak.v) : '—') +
+    row('档案更新于', esc(j.at ? (String(j.at).indexOf('T') > 0 ? bjClock(new Date(j.at)) : j.at) : '—'));
+}
+
+/* ============================================================
+   豆瓣 —— JSONP，星级分布在 /rating 那口的 stats 数组里（升序 1星→5星）
+   ============================================================ */
+async function loadDouban() {
+  const base = 'https://m.douban.com/rexxar/api/v2/tv/' + CONFIG.doubanId;
+  const [d, r] = await Promise.all([
+    jsonp(base + '?ck=jq_a&for_mobile=1').catch(() => null),
+    jsonp(base + '/rating?for_mobile=1').catch(() => null)
+  ]);
+  if (!d) throw new Error('豆瓣两个口都没回话');
+  S.douban = d; S.dbInterest = r;
+  S.dbStats = r && Array.isArray(r.stats) ? r.stats : null;
+  mark('豆瓣', true);
+  const hot = (d.realtime_hot_honor_infos || [])[0] || {};
+  const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  const at = src['豆瓣'] && src['豆瓣'].at;
+  const sb = starBars(S.dbStats);
+  document.getElementById('dbStars').innerHTML = sb
+    ? `<div class="p-note">${esc(starSummary(S.dbStats))}</div>` + sb : '';
+  document.getElementById('dbRows').innerHTML =
+    row('评分', (d.rating && d.rating.value) ? d.rating.value.toFixed(1) + ' / ' + (d.rating.max || 10)
+        : `<span class="warn">${esc(d.null_rating_reason || '暂无评分')}</span>`) +
+    row('评分人数', d.rating && d.rating.count ? num(d.rating.count) : '0') +
+    row('想看', r ? num(r.wish_count) : '—') +
+    row('正在看', r ? num(r.doing_count) : '—') +
+    row('已看完', r ? num(r.done_count) : '—') +
+    row('短评', num(d.comment_count)) +
+    row('剧评', num(d.review_count)) +
+    row('豆瓣热门电视榜', hot.rank ? '第 ' + hot.rank + ' 名 · ' + yi(hot.score).t + yi(hot.score).u : '—') +
+    row('更新时间', at ? bjHM(at) : '—');
+  // 单集时长读的是豆瓣那个字段，所以豆瓣回话后版头要重铺一次。
+  renderHero(); renderKPI();
+}
+
+/* ============================================================
+   hero / KPI / status
+   ============================================================ */
+function renderHero() {
+  const j = F('iqiyi'), p = (j && j.progress) || {};
+  const total = p.ep_total || p.total_episode || CONFIG.episodes;
+  const now = p.ep_now == null ? null : p.ep_now;
+  /* 收官后爱奇艺不再回「更新至X集/共Y集」，ep_now 会是空，所以完结认档案里的
+     album_finish；旧档案没这个键时退回「分子已经追上分母」那一判。 */
+  const shown = now != null ? now : (p.album_finish === true ? total : null);
+  S.epDone = p.album_finish === true || (shown != null && total != null && shown >= total);
+  const db = S.douban || {};
+  const epMin = String((db.durations || [])[0] || '').match(/\d+/);
+  document.getElementById('chips').innerHTML = [
+    `<span class="chip">${esc(CONFIG.exclusiveLabel)}</span>`,
+    `<span class="chip">${CONFIG.iqiyiTags.map(esc).join(' / ')}</span>`,
+    `<span class="chip">首播 <b>${esc(CONFIG.premiereDate)}</b> ${esc(CONFIG.vipTime)}</span>`,
+    S.epDone ? '' : `<span class="chip">会员 <b>${esc((p.update_notification || '每日' + CONFIG.vipTime + '更新2集')).replace('VIP会员', '')}</b></span>`,
+    `<span class="chip">领衔主演 <b>${CONFIG.cast.map(esc).join(' / ')}</b></span>`
+  ].filter(Boolean).join('');
+  document.getElementById('byline').innerHTML =
+    `作者 <a href="https://weibo.com/u/2136166244" target="_blank" rel="noopener">九处</a>`;
+  const pct = shown == null ? 0 : Math.min(100, shown / total * 100);
+  /* 总集数本来就写在这句的分母里，chip 那格「共 26 集」是重复，删了；
+     单集时长是同一件事的另一半，跟着排在这句后面。 */
+  document.getElementById('marchTxt').innerHTML = `已播 <b>${shown == null ? '—' : shown}</b> / ${total} 集`
+    + (epMin ? ` · 单集 <b>${epMin[0]}</b> 分钟` : '');
+  document.getElementById('marchFill').style.width = pct + '%';
+  document.getElementById('marchHead').style.left = pct + '%';
+  document.getElementById('marchCdown').textContent =
+    S.epDone ? '已收官' : '距下一次会员更新 ' + cdownText();
+  const sub = document.getElementById('marchSub');
+  /* 「今日排播 + 未来七天」两句都是追更语义，收官之后日历整段都是过去日期，
+     留着只会让人以为还要播，所以收官时整段不收进版面。 */
+  if (S.epDone) {
+    sub.style.display = 'none';
+    sub.innerHTML = '';
+  } else {
+    sub.style.display = '';
+    const cal = (j && j.calendar && j.calendar.rows) || [];
+    const calTail = ((j && j.calendar && j.calendar.tail) || '').replace(/[<>]/g, '').trim();
+    const seg = [];
+    seg.push(cal.length
+      ? `未来七天：${cal.map(r => `${esc(r.label)} ${esc(r.vip || '—')}`).join(' · ')}` +
+        (calTail ? ` · 「${esc(calTail)}」` : '')
+      : '更新时间表档案未到');
+    sub.innerHTML = seg.join(' ｜ ');
+  }
+  /* 「更新时间表」那张卡说的也是同一件追更的事，收官后表里每一行都是过去日期，
+     所以整张一起收。写在 renderHero 而不是 renderIqiyi 里，是因为有一批渲染是
+     先 renderIqiyi 后 renderHero，那时 S.epDone 还没算出来。 */
+  document.getElementById('iqyCalPanel').style.display = S.epDone ? 'none' : '';
+  document.getElementById('netSub').textContent =
+    S.epDone ? '· 爱奇艺飙升榜' : '· 爱奇艺飙升榜 / 更新时间表';
+}
+/* stats 是升序的 1星→5星占比，页面上从上往下画要翻过来 */
+const STAR_NAMES = ['1星', '2星', '3星', '4星', '5星'];
+const starPct = (stats, i) => (stats && stats[i] != null && isFinite(stats[i])) ? +stats[i] * 100 : null;
+function starBars(stats) {
+  if (!Array.isArray(stats) || stats.length < 5) return '';
+  if (!stats.some(x => (+x || 0) > 0)) return '';
+  return [4, 3, 2, 1, 0].map(i => {
+    const p = starPct(stats, i) || 0;
+    return `<div class="stbar"><span class="stbk">${STAR_NAMES[i]}</span>`
+      + `<span class="stbt"><i class="stbf" style="width:${p.toFixed(1)}%"></i></span>`
+      + `<span class="stbp">${p.toFixed(1)}%</span></div>`;
+  }).join('');
+}
+function starSummary(stats) {
+  if (!starBars(stats)) return '';
+  const four = (starPct(stats, 3) || 0) + (starPct(stats, 4) || 0);
+  const one = starPct(stats, 0) || 0;
+  return `四星以上 ${four.toFixed(1)}% · 一星 ${one.toFixed(1)}%`;
+}
+function kpiItem(icon, name, val, unit, sub, color, dHtml, foot) {
+  return { icon, name, val, unit, sub, color, dHtml, foot };
+}
+const kpiCards = items => items.map((x, i) => `
+    <div class="card in" style="--c:${x.color};transition-delay:${i * 45}ms">
+      <div class="c-head"><div class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round">${ICO[x.icon]}</svg></div><div class="c-name">${x.name}</div></div>
+      <div class="c-val">${x.val}<span class="u">${x.unit}</span>${x.dHtml}</div>
+      <div class="c-sub">${x.sub}</div>
+      ${x.foot || ''}
+    </div>`).join('');
+const ICO = {
+  flame: '<path d="M12 2c3 4 5 6 5 9a5 5 0 0 1-10 0c0-1 .4-2 1-3 .2 1.2 1 2 2 2 0-3-1-5 2-8z"/>',
+  tv: '<path d="M3 7h18v10H3zM8 21h8"/>',
+  film: '<path d="M4 4h16v16H4zm4 0v16M16 4v16"/>',
+  chart: '<path d="M4 20V9m5 11V4m5 16v-7m5 7V7"/>',
+  share: '<path d="M7 17 17 7M8 7h9v9"/>',
+  search: '<path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14m5 12 4 4"/>',
+  chat: '<path d="M4 5h16v11H8l-4 4z"/>',
+  dl: '<path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14"/>',
+  star: '<path d="m12 3 2.6 5.6 6 .7-4.4 4.1 1.2 5.9L12 16.9 6.6 19.3l1.2-5.9L3.4 9.3l6-.7z"/>'
+};
+function renderKPI() {
+  const dq = F('detawen'), yh = F('yunhe');
+  const items = [];
+  const yPeak = (S.heat.peak || []).filter(x => x.d === bjShiftDay(bjDay(), -1)).map(x => x.v)[0];
+  if (S.jy.cur != null) items.push(kpiItem('flame', '爱奇艺 · 实时热度', S.jy.cur, '',
+    (S.jy.curAt ? `采样于 ${esc(String(S.jy.curAt).slice(11, 16))}` : '热度读取中')
+      + (S.jy.max != null ? ` · 历史最高 ${num(S.jy.max)} · ${esc(S.jy.maxDay || '')}` : ''),
+    '#00d98a',
+    yPeak == null ? '' : deltaTag(S.jy.cur - yPeak, '', 0) + '<span class="u cap">对昨日峰值</span>'));
+
+  const lastDay = S.dtDay[S.dtDay.length - 1];
+  const prevDay = S.dtDay[S.dtDay.length - 2];
+  /* 灯塔给已完结那天回的 vv 就是那一天的全天数（11-20 那行 vv 与 total 逐字节相等），
+     不是峰值；且 昨日全天 + 今日实时 == 累计，三个数能对上账。 */
+  const prevTxt = prevDay
+    ? `${prevDay.d === bjShiftDay(bjDay(), -1) ? '昨日' : prevDay.d.slice(5)}全天 ` +
+      `${yi(prevDay.vv).t}${yi(prevDay.vv).u}` : '';
+  if (lastDay || S.dtLive) {
+    /* 零点后头半小时：实时那趟已经翻到新一行，10 分钟档的 S.dtDay 还停在昨天全天终值。
+       比日期取新的那行，否则卡片会先跳回 3,199.6 万再掉回七十万。 */
+    const live = S.dtLive && (!lastDay || S.dtLive.d >= lastDay.d) ? S.dtLive : null;
+    const dayKey = live ? live.d : lastDay.d;
+    const vvNow = live ? live.vv : lastDay.vv;
+    const shNow = (live ? live.share : lastDay.share) || '';
+    const rkNow = live ? live.rank : lastDay.rank;
+    const sh = (parseFloat(String(shNow)) || 0).toFixed(2);
+    items.push(kpiItem('film', '灯塔 · 今日实时播放量', dtTrunc(vvNow).t, dtTrunc(vvNow).u,
+      `实时市占 ${sh}%` + (rkNow ? ` · 网剧榜第 ${rkNow}` : ''),
+      '#ff5f43', deltaTag(pulse('dtd.' + dayKey, vvNow, 60e3), '', 0)));
+  }
+  if (lastDay && lastDay.total != null) {
+    items.push(kpiItem('dl', '灯塔 · 累计正片播放量', yi(lastDay.total).t, yi(lastDay.total).u,
+      `截至 ${esc(lastDay.d)}` + (prevTxt ? ` · ${esc(prevTxt)}` : ''), '#ffc861', ''));
+  }
+  const epRow = S.dtDay.slice().reverse().find(x => x.epAvg != null);
+  if (epRow) {
+    items.push(kpiItem('dl', '灯塔 · 集均播放量', dtTrunc(epRow.epAvg).t, dtTrunc(epRow.epAvg).u,
+      `截至 ${esc(epRow.d)}`, '#ffc861', ''));
+  }
+  if (dq && dq.mine) items.push(kpiItem('chart', '德塔文 · 景气指数', dq.mine.idx, '',
+    `${dq.mine.board === 'onair' ? '已播榜' : '待播榜'}第 ${dq.mine.rank} 名 · ${esc(dq.stamp.real_date || '')}`, '#ffc861', ''));
+
+  const dbr = S.douban && S.douban.rating;
+  const dbOpen = dbr && dbr.value > 0;
+  /* 豆瓣这两格只在开页时采一次，副行带上采样时刻，免得看的人当成死数据。 */
+  const dbTime = src['豆瓣'] && src['豆瓣'].at ? '采样于 ' + bjHM(new Date(src['豆瓣'].at)) : '';
+  const dbCnt = S.douban
+    ? ['短评 ' + num(S.douban.comment_count || 0), '剧评 ' + num(S.douban.review_count || 0), dbTime].filter(Boolean).join(' · ')
+    : '豆瓣没回话';
+  items.push(kpiItem('star', '豆瓣评分', !S.douban ? '—' : dbOpen ? dbr.value.toFixed(1) : '未出',
+    dbOpen ? '/ ' + (dbr.max || 10) : '',
+    dbOpen ? [num(dbr.count) + ' 人评价', starSummary(S.dbStats), dbTime].filter(Boolean).join(' · ')
+      : dbCnt,
+    '#ffc861', '', ''));
+  /* 豆瓣热门电视榜：同一发豆瓣回包的 realtime_hot_honor_infos[0]，名次与数值都照抄，
+     数值走同一套三位有效数字（2,883,860 → 288万，跟豆瓣面板那行逐字一致）。 */
+  const dHonor = (S.douban && (S.douban.realtime_hot_honor_infos || [])[0]) || null;
+  items.push(kpiItem('chart', '豆瓣热门电视榜',
+    !S.douban ? '—' : dHonor && dHonor.rank != null ? yi(dHonor.score).t : '不在榜',
+    !S.douban ? '' : dHonor && dHonor.rank != null ? yi(dHonor.score).u : '',
+    !S.douban ? '豆瓣没回话'
+      : [dHonor && dHonor.rank != null ? `第 ${dHonor.rank} 名` : '', dbTime].filter(Boolean).join(' · '),
+    '#ffc861', ''));
+
+  const yhLast = yh && yh.days && yh.days.length ? yh.days[yh.days.length - 1] : null;
+  const yhLevel = yhLast && yhLast.level ? yhLast.level : null;
+  const yhSub = [yhLast && yhLast.share != null ? `有效播放市占 ${esc(yhLast.share)}%` : '',
+    yhLast ? esc(yhLast.date || '') : ''].filter(Boolean).join(' · ');
+  items.push(kpiItem('share', '云合 · 评级', yhLevel || '未出', '',
+    yhSub, '#4f9dff', ''));
+  const bd = F('baidu-index');
+  const bdLast = bd && bd.rows && bd.rows.length ? bd.rows[bd.rows.length - 1] : null;
+  items.push(kpiItem('search', '百度指数', bdLast ? num(bdLast[1]) : '—', '',
+    bdLast ? esc(bd.asof) : '档案未到', '#4f9dff', ''));
+  const wx = F('wxindex');
+  if (wx && wx.daily && wx.daily.length) {
+    const l = wx.daily[wx.daily.length - 1];
+    items.push(kpiItem('chat', '微信指数', yi(l.s).t, yi(l.s).u,
+      esc(l.d.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3')), '#3ddc97', ''));
+  }
+  /* 抖音搜索指数：窗口尾自 11-22 起按 T-1 请求（之前写死 T-2，档案总停在前天），
+     所以这张卡副行那个日期一般是昨天；那天还没出数时会停在前天。综合指数只在下面那一格印数值。 */
+  const dy = F('douyin');
+  if (dy && dy.days && dy.days.length) {
+    const l = dy.days[dy.days.length - 1];
+    const sv = l.search == null ? null : Number(l.search);
+    items.push(kpiItem('search', '抖音 · 搜索指数', sv == null ? '—' : yi(sv).t,
+      sv == null ? '' : yi(sv).u,
+      esc(String(l.d).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3')), '#3ddc97', ''));
+  }
+  /* 两张剧集榜卡：榜名与时段字样照抄回包，名次是官方给的那一格。 */
+  const dd = F('doudou');
+  const dyRt = dd && dd.dy ? dd.dy.find(b => b.id === 'dyRealTime') : null;
+  if (dyRt) {
+    items.push(kpiItem('flame', dyRt.name, dyRt.score == null ? '—' : yi(dyRt.score).t,
+      dyRt.score == null ? '' : yi(dyRt.score).u,
+      `${esc(dyRt.label || '')} · ${dyRt.rank == null ? '不在榜' : '第 ' + dyRt.rank + ' 名'}`,
+      '#25f4ee', ''));
+  }
+  const xh = dd && dd.xhs;
+  if (xh) {
+    items.push(kpiItem('star', xh.name || '小红书剧集榜',
+      xh.score == null ? '—' : yi(xh.score).t, xh.score == null ? '' : yi(xh.score).u,
+      `${xh.rank == null ? '不在榜' : '第 ' + xh.rank + ' 名'}`
+        + ` · 当日讨论 ${xh.discuss == null ? '—' : yi(xh.discuss).t + yi(xh.discuss).u}`
+        + ` · ${esc(xh.statDate || '')}`,
+      '#ff5000', ''));
+  }
+  /* 猫眼这一张：与下面那张面板同源（名次 = 榜单下标 +1、热度 = 同一行的 barValue 原值），
+     副行只报名次与这份档案的时刻。 */
+  const my = F('maoyan');
+  if (my) {
+    const myAt = String(my.at || '').slice(11, 16);
+    items.push(kpiItem('flame', '猫眼剧集热度榜',
+      my.heat == null ? '—' : Number(my.heat).toLocaleString('zh-CN', { maximumFractionDigits: 2 }), '',
+      (my.rank == null ? '不在榜' : '第 ' + my.rank + ' 名') + (myAt ? ` · 采样于 ${myAt}` : ''),
+      '#ff5f43', ''));
+  }
+
+  document.getElementById('kpi').innerHTML =
+    kpiCards(items) || '<div class="p-note">第一拍还没回话</div>';
+  renderHonor();
+}
+function renderStatus() {
+  const names = Object.keys(src);
+  document.getElementById('status').innerHTML = names.map(n => {
+    const s = src[n];
+    const f = fileNote(n);
+    const stale = f && Date.now() - f.t > 36 * 36e5;
+    const cls = s.ok ? (stale ? 'wait' : 'ok') : 'bad';
+    return `<div class="st-row ${cls}"><div class="n">${esc(n)}</div>
+      <div class="m">${s.ok ? '最后一次回话 ' + new Date(s.at).toLocaleTimeString('zh-CN', { hour12: false })
+                             : esc(s.msg || '未回话')}</div>
+      ${f ? `<div class="x">${esc(f.txt)}</div>` : ''}</div>`;
+  }).join('');
+}
+/* 竞品那三样我们档案里一直有、界面从不印：连挂 8 拍也只写「最后一次回话」，
+   那是页面读到文件的时刻，不是上游出数的时刻。这里把档案自报的东西点名出来：
+   第几拍、上游改口几次、这一拍哪个接口没回、最后一次失败原因，以及它自己那一拍的时刻。
+   36 小时才转琥珀而不是 24：lj-fetch 一天两拍（09:30/21:30），漏一拍不该报警。 */
+const ARCHIVE_OF = { '爱奇艺档案': 'iqiyi', '德塔文档案': 'detawen', '云合档案': 'yunhe',
+  '百度指数档案': 'baidu-index', '微信指数档案': 'wxindex', '七麦档案': 'qimai',
+  '云包场档案': 'cloud-party', '抖音指数档案': 'douyin', '剧集榜档案': 'doudou', '猫眼档案': 'maoyan' };
+function fileBeat(j) {
+  if (!j) return null;
+  /* `at` 各家写的是北京墙上钟、没带时区，得显式补 +08:00，不然跟着访客机器时区跑；
+     captured_at / fetchedAt / lastRun 是带 Z 的 UTC，读出来加 8 小时换成北京显示。 */
+  const a = typeof j.at === 'string' ? /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/.exec(j.at) : null;
+  if (a) return { t: Date.parse(a[1] + 'T' + a[2] + ':00+08:00'), v: a[1].slice(5) + ' ' + a[2] };
+  for (const k of ['captured_at', 'fetchedAt', 'lastRun']) {
+    const v = j[k];
+    if (typeof v !== 'string' || !Date.parse(v)) continue;
+    const t = Date.parse(v);
+    return { t, v: new Date(t + 8 * 36e5).toISOString().slice(5, 16).replace('T', ' ') };
+  }
+  return null;
+}
+function fileNote(name) {
+  const k = ARCHIVE_OF[name];
+  if (!k) return null;
+  const j = F(k);
+  if (!j) return null;
+  const beat = fileBeat(j), seg = [];
+  if (Number(j.runs)) seg.push('第 ' + j.runs + ' 拍');
+  if (Array.isArray(j.fixes) && j.fixes.length) seg.push('上游改口 ' + j.fixes.length + ' 次');
+  if (Array.isArray(j.errors) && j.errors.length) {
+    seg.push('这一拍 ' + j.errors.length + ' 个接口没回：' + j.errors.map(e => String(e).split(':')[0]).join('/'));
+  }
+  if (j.lastError) seg.push('最后一次失败：' + String(j.lastError).slice(0, 30));
+  return beat ? { t: beat.t, txt: '档案那一拍 ' + beat.v + (seg.length ? ' · ' + seg.join(' · ') : '') } : null;
+}
+
+/* ============================================================
+   图表
+   ============================================================ */
+const CH = {};
+function mkChart(id, cfg) {
+  const el = document.getElementById(id);
+  if (!window.Chart || !el) return;
+  if (CH[id]) CH[id].destroy();
+  CH[id] = new Chart(el, cfg);
+}
+function lineChart(id, key, labels, sets, opt = {}) {
+  const ds = sets.filter(s => s.data && s.data.length).map(s => ({
+    label: s.label, data: s.data, borderColor: s.color,
+    backgroundColor: s.color + '22', borderWidth: 2, tension: .28,
+    pointRadius: 0, pointHoverRadius: 4, fill: s.fill !== false, spanGaps: !!opt.gaps,
+    yAxisID: s.axis || 'y'
+  }));
+  const scales = {
+    x: { ticks: { color: '#8e97b0', maxTicksLimit: opt.ticks || 10 }, grid: { color: 'rgba(255,255,255,.05)' } },
+    y: { ticks: { color: '#adb6cd' }, grid: { color: 'rgba(255,255,255,.06)' }, title: { display: !!opt.yTitle, text: opt.yTitle, color: '#8e97b0' } }
+  };
+  if (sets.some(s => s.axis === 'y1')) {
+    scales.y1 = { position: 'right', ticks: { color: '#00d98a' }, grid: { drawOnChartArea: false },
+                  title: { display: !!opt.y1Title, text: opt.y1Title, color: '#8e97b0' } };
+  }
+  /* 折线的点半径是 0，默认的 nearest + intersect 要求鼠标压到点上才弹提示，
+     细线上基本点不中。改成 index + 不要求相交：落在图里就按横轴就近那一格出数。
+     label 走整数的千分位，保留小数的照原样（景气指数 1.96 这种不能被四舍五入）。 */
+  const ft = v => typeof v !== 'number' ? v
+    : Number.isInteger(v) ? v.toLocaleString('zh-CN') : String(v);
+  mkChart(id, { type: 'line', data: { labels, datasets: ds },
+    options: { responsive: true, maintainAspectRatio: false, animation: { duration: 500 },
+               interaction: { mode: 'index', intersect: false },
+               plugins: { legend: { labels: { color: '#adb6cd', boxWidth: 10 } },
+                 tooltip: { mode: 'index', intersect: false,
+                   callbacks: { label: c => c.raw == null ? null
+                     : `${c.dataset.label || c.label} ${ft(c.raw)}` } } },
+               scales } });
+}
+function barChart(id, key, labels, vals, color) {
+  mkChart(id, { type: 'bar', data: { labels, datasets: [{ data: vals, backgroundColor: color + 'aa', borderRadius: 5 }] },
+    options: { responsive: true, maintainAspectRatio: false,
+               plugins: { legend: { display: false } },
+               scales: { x: { ticks: { color: '#8e97b0' }, grid: { display: false } },
+                         y: { ticks: { color: '#adb6cd' }, grid: { color: 'rgba(255,255,255,.06)' } } } } });
+}
+
+/* ============================================================
+   调度
+   ============================================================ */
+const timers = [];
+/* 睡 ms 毫秒，或者这页被切回前台就立刻醒。
+   后台标签页里 setTimeout 会被浏览器压到大约一分钟一次，光靠一秒一次的轮询，「切回来马上那一拍」
+   最长要等一分钟才动，所以补一条 visibilitychange 把睡着的循环叫醒。 */
+const wakeups = [];
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) wakeups.splice(0).forEach(w => w());
+});
+function nap(ms) {
+  return new Promise(res => {
+    const done = () => {
+      const i = wakeups.indexOf(done);
+      if (i >= 0) wakeups.splice(i, 1);
+      res();
+    };
+    wakeups.push(done);
+    setTimeout(done, ms);
+  });
+}
+/* 前台才敲的那把轮子：间隔到点、且这页在前台，才跑一次 fn；切走一发不敲，切回来 ≤1 秒补上第一拍。
+   boot 那一发已经敲过了，所以第一拍先等满一个间隔，不重复请求。 */
+async function everyVisible(name, gap, fn) {
+  const ms = () => (typeof gap === 'function' ? gap() : gap);
+  let t0 = Date.now();
+  for (;;) {
+    if (document.hidden || !S.live) { await nap(1e3); continue; }
+    if (Date.now() - t0 < ms()) { await nap(Math.min(1e3, ms())); continue; }
+    t0 = Date.now();
+    await safe(name, fn);
+  }
+}
+/* 每个任务一把自己的锁、一个自己的名字：名字同时是状态格的键和 busy 的键。
+   早先传匿名函数进去，safe 收到的名字全是 'task'，四个任务并成一把锁，撞车的那些直接跳过。 */
+function every(name, ms, fn) {
+  const step = async () => {
+    await safe(name, fn);
+    timers.push(setTimeout(step, typeof ms === 'function' ? ms() : ms));
+  };
+  timers.push(setTimeout(step, typeof ms === 'function' ? ms() : ms));
+}
+let busy = {};
+async function safe(name, fn) {
+  if (!S.live) return;
+  if (busy[name]) return;
+  busy[name] = true;
+  try { await fn(); }
+  catch (e) { mark(name, false, String(e.message || e).slice(0, 44)); }
+  finally { busy[name] = false; updateStamp(); }
+}
+function updateStamp() {
+  document.getElementById('stamp').textContent =
+    `本页 ${bjClock()} · 页面在前台时每 ${CONFIG.refresh.vvLive / 1000} 秒更新`
+    + ` · 打开已 ${Math.round((Date.now() - S.bootAt) / 1000)} 秒`;
+}
+
+/* ============================================================
+   交互
+   ============================================================ */
+function wireTabs(boxId, key, onPick) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    box.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+    S.tab[key] = b.dataset.d != null ? b.dataset.d : b.dataset.b;
+    onPick();
+  });
+}
+function stars() {
+  const box = document.getElementById('stars');
+  let html = '';
+  for (let i = 0; i < 46; i++) html += `<i style="left:${(Math.random() * 100).toFixed(2)}%;top:${(Math.random() * 100).toFixed(2)}%;animation-delay:${(Math.random() * 4).toFixed(1)}s"></i>`;
+  box.innerHTML = html;
+}
+
+const dm = document.getElementById('donateModal');
+function donateOpen(e) {
+  if (e) e.preventDefault();
+  const img = document.getElementById('donateImg');
+  if (!img.src) img.src = CONFIG.donate;
+  dm.classList.add('open');
+}
+document.getElementById('donateBtn').addEventListener('click', donateOpen);
+document.getElementById('donateLink').addEventListener('click', donateOpen);
+document.getElementById('donateClose').addEventListener('click', () => dm.classList.remove('open'));
+dm.addEventListener('click', e => { if (e.target === dm) dm.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') dm.classList.remove('open'); });
+
+/* ============================================================
+   启动
+   ============================================================ */
+(async function boot() {
+  stars();
+  wireTabs('heatTabs', 'heat', () => { renderHeat(); safe('爱奇艺热度', loadHeat); });
+  wireTabs('dwTabs', 'dw', () => renderDetawen());
+  wireTabs('wxTabs', 'wx', () => renderWx());
+  document.getElementById('refreshBtn').addEventListener('click', async () => {
+    const b = document.getElementById('refreshBtn');
+    b.disabled = true; b.innerHTML = '<span class="spin"></span> 重算中';
+    S.heat = {}; S.jy.max = null; jylRetryAt = 0;
+    const one = (n, f) => f().catch(e => mark(n, false, String(e.message || e).slice(0, 44)));
+    await Promise.all([loadAllFiles(), loadVvHourly(),
+      one('爱奇艺热度', loadHeat), one('灯塔', loadDengta),
+      one('豆瓣', loadDouban), one('爱奇艺飙升榜', loadSurge),
+      one('云包场', loadCloudParty), one('同期基线', loadBaseline)]);
+    renderAll();
+    b.disabled = false; b.textContent = '立即重算';
+  });
+  document.getElementById('liveBtn').addEventListener('click', e => {
+    S.live = !S.live;
+    e.target.textContent = S.live ? '暂停轮询' : '继续轮询';
+    if (S.live) startPolling();
+  });
+  await loadAllFiles();
+  renderAll();
+  await Promise.all([
+    safe('爱奇艺热度', loadHeat), safe('灯塔', loadDengta),
+    safe('豆瓣', loadDouban), safe('爱奇艺飙升榜', loadSurge),
+    safe('云包场', loadCloudParty), safe('爱奇艺热播榜', loadRank),
+    safe('同期基线', loadBaseline), loadVvHourly()
+  ]);
+  startPolling();
+  updateStamp();
+})();
+async function loadAllFiles() { await Promise.all(FILES.map(loadFile)); }
+function renderAll() {
+  renderHero(); renderDetawen(); renderYunhe(); renderIqiyi();
+  renderBaidu(); renderWx(); renderDouyin(); renderQimai(); renderSurge();
+  renderHeat(); renderKPI(); renderVvHour(); renderBoards(); renderMao();
+  renderCloudParty(); renderCompare();
+}
+let pollingStarted = false;
+function startPolling() {
+  if (pollingStarted) return;
+  pollingStarted = true;
+  everyVisible('爱奇艺热度', () => S.jy.src === 'jfx' ? CONFIG.refresh.heatJfx : CONFIG.refresh.heatJyl, loadHeat);
+  every('爱奇艺飙升榜', () => cadence(CONFIG.refresh.surge, CONFIG.refresh.idleSurge), loadSurge);
+  every('爱奇艺热播榜', CONFIG.refresh.rank, loadRank);
+  /* 豆瓣走浏览器直连 JSONP，不过 Worker，不占 Cloudflare 额度；
+     仍按页面可见性停：切走就一发不敲，跟热度那趟同一套。 */
+  everyVisible('豆瓣', CONFIG.refresh.douban, loadDouban);
+  /* 热度走剧风向那一拍会顺手摘同一发回包（heatFromJfx 里的 takeCloudParty）；
+     这条独立节拍管的是热度切回剧云录的时候别断供。 */
+  every('云包场', CONFIG.refresh.cloudParty, loadCloudParty);
+  /* 基线是另一个仓库的静态档案，跟自家档案同一个节拍就够（德塔文一天两拍）。 */
+  every('同期基线', CONFIG.refresh.file, loadBaseline);
+  dtLast = Date.now();
+  every('灯塔', CONFIG.refresh.tick, dengtaTick);
+  /* 倒计时自己一秒醒一次，只改那一行字：它算的是墙上时钟，跟档案多久刷新没关系，
+     所以不用请求，也不受上面那些节拍影响。 */
+  setInterval(() => {
+    if (S.epDone || document.hidden) return;
+    document.getElementById('marchCdown').textContent = '距下一次会员更新 ' + cdownText();
+  }, 1000);
+  liveLoop();
+  every('档案', CONFIG.refresh.file, async () => {
+    await loadAllFiles();
+    renderDetawen(); renderYunhe(); renderIqiyi(); renderBaidu(); renderWx(); renderDouyin(); renderQimai();
+    await loadVvHourly();
+    renderKPI(); renderHero(); renderBoards(); renderMao(); renderCloudParty(); renderCompare();
+  });
+}
+</script>
+</body>
+</html>
