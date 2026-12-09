@@ -152,6 +152,12 @@ h1{font-size:clamp(2.3rem,5.4vw,3.6rem);font-weight:800;letter-spacing:.06em;lin
 /* 国内习惯：红涨绿跌 */
 .delta.up{color:#ff9d9d;background:rgba(255,92,92,.13)}
 .delta.down{color:#79f2c0;background:rgba(61,220,151,.13)}
+/* 方向由三角表意，数字前不再挂 +/−（`+11` 那个加号会被读成数字的一位）。
+   三角是 border 画的、跟着 currentColor 走，所以红涨绿跌那一档改颜色时不用另管它。 */
+.delta.up::before,.delta.down::before{content:"";display:inline-block;width:0;height:0;
+  border:3.6px solid transparent;vertical-align:2px}
+.delta.up::before{border-top:0;border-bottom-color:currentColor}
+.delta.down::before{border-bottom:0;border-top-color:currentColor;vertical-align:-1px}
 .delta.flat{color:var(--dim);background:rgba(255,255,255,.06)}
 
 /* ---------- panels ---------- */
@@ -843,7 +849,10 @@ function deltaTag(d, unit, digits) {
   const cls = d > 0 ? 'up' : 'down';
   const t = Math.abs(d) >= 1e4 ? yi(Math.abs(d)).t + yi(Math.abs(d)).u
                                : Math.abs(d).toFixed(digits == null ? 0 : digits);
-  return `<span class="delta ${cls}">${d > 0 ? '+' : '−'}${t}${unit || ''}</span>`;
+  /* 方向交给三角，数字前不再挂 +/−：热度这种一分钟才涨十几的量，`+11` 那个加号会被读成
+     数字的一位（他自己就把这枚号看成「一直是 7.53万」不动的东西）。三角用 CSS 画的，
+     不用 ▲ 字符——那个字形在 tabular-nums 的数字旁边基线浮高，窄屏 .66rem 下更歪。 */
+  return `<span class="delta ${cls}">${t}${unit || ''}</span>`;
 }
 function inLiveWindow() { const f = bjNow().f; const [a, b] = CONFIG.liveWindow; return f >= a && f <= b; }
 /* 距下一次会员更新还剩多少：从墙上时钟算，不碰档案，所以一秒一跳不需要任何请求。
