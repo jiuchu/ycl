@@ -115,7 +115,12 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A iqiyi.json detawen.json yunhe.json douyin.json cloud-party.json heat-day.json
+          # 一份一份加、只加存在的：抖音那一步缺 DY_COOKIE 时会直接退出，仓库里压根没有
+          # douyin.json，而 `git add -A a.json b.json` 只要有一个路径对不上就整体 fatal 退出
+          # ——12-09 12:50 那一发六步全绿、另外五份新档案（含首日 163 个分时点）就是这么被丢掉一张都没推上。
+          for f in iqiyi.json detawen.json yunhe.json douyin.json cloud-party.json heat-day.json; do
+            if [ -f "$f" ]; then git add "$f"; else echo "::warning::$f 不存在（那一步没出数），跳过"; fi
+          done
           if git diff --cached --quiet; then
             echo "::notice::六份档案都没变化（多半是上游今天没出数），这一轮不提交"
             exit 0
