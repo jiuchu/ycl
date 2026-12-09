@@ -111,7 +111,11 @@ jobs:
           [ -f "$VVH_OUT" ] || { echo "::notice::没有产出文件，跳过提交（探测模式或抓取失败）"; exit 0; }
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$VVH_OUT" doudou.json
+          # 逐份加、只加存在的：剧集榜那一步是 continue-on-error，它红了 doudou.json 就不在，
+          # 而一条 git add 里只要有一个路径对不上就整体 fatal 退出，灯塔那格会跟着一起丢（lj-fetch 12-09 12:50 实测）。
+          for f in "$VVH_OUT" doudou.json; do
+            if [ -f "$f" ]; then git add "$f"; else echo "::warning::$f 不存在（那一步没出数），跳过"; fi
+          done
           git diff --cached --quiet && { echo "这一格和上一格完全相同，不提交"; exit 0; }
           git commit -m "灯塔正片播放分时 $(TZ=Asia/Shanghai date '+%F %H:%M')"
           # 同一个仓库三条工作流都在推 main（这条写的是 vv-hourly.json），实测两发落地只差 1~4 秒。
