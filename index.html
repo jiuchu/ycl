@@ -805,8 +805,12 @@ function mark(name, ok, msg) {
 }
 /* 上一次同键读数存本机，用来算「较上一拍」——只有本机看得见的差值，不冒充平台口径。
    实时那趟改成 3 秒一轮后，「较上一拍」只剩几千、每轮都闪；传 gap 就让基准至少攒够这么久再挪，
-   差值就变成「近 gap 涨了多少」，chip 一分钟才换一次。 */
-const PREV_KEY = 'lj_prev_v1';
+   差值就变成「近 gap 涨了多少」，chip 一分钟才换一次。
+   ⚠ 这个键名必须一块板一个：localStorage 认的是 origin，两块板同在 jiuchu.github.io 下
+   就是同一个桶，而下面那个键是 `dtd.<同一日期>`，两京和云初令逐字节撞在一起。12-09 实测：
+   先开两京（存进去 18,147,767 / 差 540,913），再开云初令，60 秒的 gap 让它不去覆盖、
+   直接把两京的差值读回来当自己的红号——卡片现值 2138.7 万，旁边印的却是 +54.1万。 */
+const PREV_KEY = 'ycl_prev_v1';
 function pulse(key, v, gap) {
   if (v == null || !isFinite(v)) return null;
   let o = {};
@@ -899,12 +903,16 @@ async function heatHistory(dateStr) {
 }
 
 async function heatFromJyl() {
-  /* 先问主值、判活；分时放到判活之后，站点半死时不会白拉一整天的点 */
+  /* 先问主值、判活；分时放到判活之后，站点半死时不会白拉一整天的点。
+     ⚠ 这里原先对「历史最高」和「逐日峰值」各写了一句「已经有值就不再问」，
+     赌的是峰值属于历史、不会动。开播首日恰好反过来：12-09 22:20 实测上游
+     get_max_heat 已经回 7978，页面上还印着首屏那拍的 7948——他只要不刷新就再也不发这一发。
+     所以 max 每拍都要问（1.5～4.5 秒那一发）；days=60 那发重一些，改成按 10 分钟缓存，
+     而不是问一次定终身。 */
   const [cur, mx, pk] = await Promise.all([
     jylJson(JYL('get_current_heat')).catch(() => null),
-    S.jy.maxSrc === 'jyl' && S.jy.max != null ? null
-      : jylJson(JYL('get_max_heat')).catch(() => null),
-    S.heat.peakSrc === 'jyl' && S.heat.peak && S.heat.peak.length ? null
+    jylJson(JYL('get_max_heat')).catch(() => null),
+    Date.now() - (S.heat.peakAt || 0) < 600e3 ? null
       : jylJson(JYL('get_daily_peaks') + '&days=60').catch(() => null)
   ]);
   if (!cur || !cur.success || cur.heat_value == null) return false;
@@ -912,11 +920,12 @@ async function heatFromJyl() {
   S.jy.src = 'jyl';
   if (mx && mx.success && mx.heat_value != null) {
     S.jy.max = +mx.heat_value; S.jy.maxDay = mx.record_date;
-    S.jy.maxTime = mx.record_time_only; S.jy.maxSrc = 'jyl';
+    S.jy.maxTime = mx.record_time_only;
   }
   if (pk && pk.success) {
+    S.heat.peakAt = Date.now();
     const rows = (pk.items || []).map(x => ({ d: x.date, v: +x.heat, t: x.time, diff: x.diff }));
-    if (rows.length) { S.heat.peak = rows; S.heat.peakSrc = 'jyl'; }
+    if (rows.length) S.heat.peak = rows;
   }
   /* 分时这一段坏掉不算判死：上面 current 已经回了话，页面该切回首选的
      只看那一发，这里再怎么出错也最多让曲线晚一拍。 */
@@ -963,7 +972,8 @@ async function heatFromJfx() {
     for (const r of byDay[d]) if (r.v > best.v) best = r;
     return { d, v: best.v, t: best.hhmm };
   });
-  S.heat.peakSrc = 'jfx';
+  /* 这一发刚把峰值序列重算过，顺手把上面那个 10 分钟的表也拨一下 */
+  S.heat.peakAt = Date.now();
 
   const lastDay = days[days.length - 1], lastRec = lastDay && byDay[lastDay];
   const last = lastRec && lastRec[lastRec.length - 1];
@@ -977,7 +987,6 @@ async function heatFromJfx() {
     S.jy.maxTime = '';
     const rec = S.jy.maxDay && byDay[S.jy.maxDay];
     if (rec) for (const r of rec) if (r.v === S.jy.max) { S.jy.maxTime = r.hhmm; break; }
-    S.jy.maxSrc = 'jfx';
   }
   S.jy.src = 'jfx';
   S.heat.src = 'jfx';
@@ -986,10 +995,19 @@ async function heatFromJfx() {
 
 async function loadHeat() {
   const blank = S.jy.cur == null;
+  /* 历史最高天生 ≥ 此刻，这是定义不是换算。但 max 那一发偶尔会单独失败（或从源那份还在
+     结算），cur 却回了话——不抬一下就会印出「现值 7978 · 历史最高 7,948」这种自己打脸的一行。 */
+  const syncPeak = () => {
+    if (S.jy.cur != null && (S.jy.max == null || S.jy.cur > S.jy.max)) {
+      S.jy.max = S.jy.cur;
+      S.jy.maxDay = S.jy.curAt ? String(S.jy.curAt).slice(0, 10) : bjDay();
+      S.jy.maxTime = S.jy.curAt ? String(S.jy.curAt).slice(11, 16) : '';
+    }
+  };
   /* 首屏先让备选垫底：剧云录半死时探测最坏要几十秒，不能让它把第一屏拖成「—」 */
   if (blank) {
     await heatFromJfx().catch(() => null);
-    if (S.jy.cur != null) { renderHeat(); renderKPI(); renderStatus(); mark('爱奇艺热度', true); }
+    if (S.jy.cur != null) { syncPeak(); renderHeat(); renderKPI(); renderStatus(); mark('爱奇艺热度', true); }
   }
   let ok = false;
   if (Date.now() >= jylRetryAt) {
@@ -998,6 +1016,7 @@ async function loadHeat() {
   }
   if (!ok && !blank) await heatFromJfx();
   if (S.jy.cur == null) throw new Error('两个热度源都没回话');
+  syncPeak();
   renderHeat(); renderKPI(); renderStatus();
   mark('爱奇艺热度', true);
 }
@@ -1964,11 +1983,24 @@ function renderKPI() {
   const dq = F('detawen'), yh = F('yunhe');
   const items = [];
   const yPeak = (S.heat.peak || []).filter(x => x.d === bjShiftDay(bjDay(), -1)).map(x => x.v)[0];
-  if (S.jy.cur != null) items.push(kpiItem('flame', '爱奇艺 · 实时热度', S.jy.cur, '',
-    (S.jy.curAt ? `采样于 ${esc(String(S.jy.curAt).slice(11, 16))}` : '热度读取中')
-      + (S.jy.max != null ? ` · 历史最高 ${num(S.jy.max)} · ${esc(S.jy.maxDay || '')}` : ''),
-    '#00d98a',
-    yPeak == null ? '' : deltaTag(S.jy.cur - yPeak, '', 0) + '<span class="u cap">对昨日峰值</span>'));
+  if (S.jy.cur != null) {
+    /* 红号和「今日实时播放量」那张同一口径：相邻两拍之差。gap 用**当前这个源**的节拍，
+       因为「上一拍」有多长天生由源定（剧云录一分钟一个点、剧风向约三分钟一个点），
+       写死 60 秒的话一旦降级到剧风向，基准永远挪不动、这枚号就长期不出现。 */
+    const jyTag = deltaTag(pulse('jy.' + bjDay(), S.jy.cur,
+      S.jy.src === 'jfx' ? CONFIG.refresh.heatJfx : CONFIG.refresh.heatJyl), '', 0);
+    const yTag = yPeak == null ? '' : deltaTag(S.jy.cur - yPeak, '', 0);
+    items.push(kpiItem('flame', '爱奇艺 · 实时热度', S.jy.cur, '',
+      (S.jy.curAt ? `采样于 ${esc(String(S.jy.curAt).slice(11, 16))}` : '热度读取中')
+        + (S.jy.max != null
+          ? ` · 历史最高 ${num(S.jy.max)} · ${esc(S.jy.maxDay || '')}${S.jy.maxTime ? ' ' + esc(S.jy.maxTime) : ''}`
+          : '')
+        /* 「对昨日峰值」从数字那一行挪到副行：c-val 是一条不换行的 flex，卡片最窄 232px，
+           两枚 chip 各带一句说明塞进去会顶出卡片；c-sub 本来就会折行。 */
+        + (yTag ? ` · 对昨日峰值 ${yTag}` : ''),
+      '#00d98a',
+      jyTag + (jyTag ? '<span class="u cap">较上一拍</span>' : '')));
+  }
 
   const lastDay = S.dtDay[S.dtDay.length - 1];
   const prevDay = S.dtDay[S.dtDay.length - 2];
