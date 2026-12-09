@@ -50,12 +50,21 @@ body{
 .hero{position:relative;display:flex;gap:30px;align-items:flex-end;flex-wrap:wrap;
   padding:34px 34px 30px;margin-bottom:26px;border-radius:24px;
   background:linear-gradient(135deg,rgba(0,217,138,.10),rgba(255,200,97,.07) 45%,rgba(255,255,255,.02));
-  border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.018) 22px 44px);pointer-events:none}
-.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;isolation:isolate;
+  --v1:.97;--v2:.86;--v3:.55;--v4:.70}
+/* 底图只能是个 <img>，不能写进 CSS background：iqiyipic 对 Referer=jiuchu.github.io 直接 403
+   （无 referer 和 iqiyi 自己 200），而 referrerpolicy="no-referrer" 这个属性 CSS 背景不吃。 */
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:85% 40%;z-index:0;pointer-events:none;filter:saturate(1.05)}
+/* 遮罩挂在 ::before（它排在底图之后、文字之前）。左 34% 压到 .97 是读字区，
+   顺手把官方横版左中那枚书法「云初令」抹掉，免得和 h1 撞成同一屏两个标题。 */
+.hero::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(100deg,rgba(5,6,11,var(--v1)) 0 34%,rgba(5,6,11,var(--v2)) 50%,
+    rgba(5,6,11,var(--v3)) 72%,rgba(5,6,11,var(--v4)) 100%),
+  repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.018) 22px 44px);pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:2;
   background:linear-gradient(90deg,transparent,var(--iqiyi),var(--gold),transparent)}
-.poster-box{position:relative;flex:0 0 auto}
+.poster-box{position:relative;flex:0 0 auto;z-index:2}
 .poster{width:172px;height:242px;object-fit:cover;border-radius:14px;display:block;
   border:1px solid rgba(255,200,97,.35);box-shadow:0 22px 45px -14px rgba(0,0,0,.9);
   background:#111;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -63,7 +72,7 @@ body{
 .poster-badge{position:absolute;top:-9px;right:-9px;padding:5px 11px;border-radius:999px;
   background:linear-gradient(135deg,var(--ember),#ff8a3c);font-size:.72rem;font-weight:700;
   letter-spacing:.5px;box-shadow:0 6px 18px -4px rgba(255,95,67,.7)}
-.hero-main{flex:1 1 420px;min-width:300px;position:relative;z-index:1}
+.hero-main{flex:1 1 420px;min-width:300px;position:relative;z-index:2}
 .hero-kicker{font-size:.78rem;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
 h1{font-size:clamp(2.3rem,5.4vw,3.6rem);font-weight:800;letter-spacing:.06em;line-height:1.12;
   background:linear-gradient(120deg,#fff 15%,var(--gold) 55%,var(--iqiyi) 95%);
@@ -319,7 +328,8 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(25
 .modal-x:hover{background:rgba(255,95,67,.28);color:#fff}
 @media(max-width:640px){
   .wrap{padding:16px 12px 40px}
-  .hero{padding:20px 16px;gap:16px;align-items:flex-start;border-radius:20px}
+  .hero{padding:20px 16px;gap:16px;align-items:flex-start;border-radius:20px;
+    --v1:.98;--v2:.93;--v3:.74;--v4:.84}
   .poster{width:104px;height:148px;border-radius:10px}
   .poster-badge{top:-7px;right:-7px;font-size:.64rem;padding:4px 8px}
   .hero-main{flex:1 1 180px;min-width:0}
@@ -360,6 +370,9 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(25
 <div class="wrap">
 
   <header class="hero">
+    <img class="hero-bg" referrerpolicy="no-referrer" alt="" aria-hidden="true"
+         src="https://pic9.iqiyipic.com/image/20261201/49/9a/a_100725716_m_601_m3_1920_1080.jpg"
+         onerror="this.remove()">
     <div class="poster-box">
       <img class="poster" referrerpolicy="no-referrer"
            src="https://pic9.iqiyipic.com/image/20261201/49/9a/a_100725716_m_601_m3_344_480.jpg"
