@@ -63,6 +63,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # 这一步是 if: always()，采猫眼整步崩了也会走到这里；档案不在工作区时 git add 直接
+          # fatal 退出，红叉就变成「提交失败」而不是真因「没采到数」。先挡一下。
+          [ -f maoyan.json ] || { echo "::error::没有 maoyan.json —— 采数那一步没写出档案"; exit 1; }
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add maoyan.json
