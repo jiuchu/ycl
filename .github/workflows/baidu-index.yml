@@ -32,6 +32,12 @@ on:
   schedule:
     - cron: '40 5,9 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 忽略七麦那扇 11:00~16:59 的窗，立刻真敲一次（只对手点有效，Worker 闹钟照旧走窗）
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -171,6 +177,9 @@ jobs:
         id: need
         env:
           QM_COOKIE: ${{ secrets.QM_COOKIE }}
+          # github.event.inputs 只有 workflow_dispatch 才有；schedule 和 Worker 那发
+          # 读到的是空串，所以下面判的是 "= true"，空串一律走原来的窗。
+          FORCE: ${{ github.event.inputs.force }}
         run: |
           want=$(TZ=Asia/Shanghai date -d "yesterday" +%F)
           have=$(node -p "try{JSON.parse(require('fs').readFileSync('$QIMAI_OUT','utf8')).edate}catch(e){''}")
@@ -182,14 +191,21 @@ jobs:
           if [ -z "$QM_COOKIE" ]; then
             echo "::warning::还没配 QM_COOKIE 这个 secret，下面注定起不来（先红了看一眼日志，别猜）"
           fi
-          echo "仓库里 edate=$have（期望 $want）· 现在北京 $hh 点"
+          echo "仓库里 edate=$have（期望 $want）· 现在北京 $hh 点 · force=$FORCE"
+          skip=false
           if [ "$have" = "$want" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "已经是昨天的数，这格不装浏览器"
+            skip=true; why="已经是昨天的数，这格不装浏览器"
           elif [ "$hh" -lt 11 ] || [ "$hh" -gt 16 ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "不在 11:00~16:59 的窗里，这格不去敲七麦"
+            if [ "$FORCE" = "true" ]; then
+              why="不在 11:00~16:59 的窗里，但手点带了 force —— 照敲"
+            else
+              skip=true; why="不在 11:00~16:59 的窗里，这格不去敲七麦"
+            fi
           else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+            why="在窗里，正常跑"
           fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+          echo "$why"
 
       - name: 装 Playwright + Chromium
         if: steps.need.outputs.skip != 'true'
