@@ -816,17 +816,27 @@ function mark(name, ok, msg) {
    就宁可不印。span 由源自己的节拍传进来：剧云录一分钟一个点、剧风向约三分钟一个点。 */
 const RATE_AGE = 0.6, RATE_KEEP = 3;
 const RATE = { day: {}, hist: {} };
-function perSpan(key, dayKey, v, span) {
+/* 「2026-12-09 22:59」这种北京时刻串换 epoch 要显式按 +08:00，本机时区不能参与，
+   否则同一台机器换个时区设置，涨速的分母就跟着错一小时。 */
+function stampMs(s) {
+  const m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/.exec(String(s || ''));
+  if (!m) return null;
+  const t = Date.parse(m[1] + 'T' + m[2] + ':00+08:00');
+  return isFinite(t) ? t : null;
+}
+function perSpan(key, dayKey, v, span, t) {
   if (v == null || !isFinite(v) || !span) return null;
   if (RATE.day[key] !== dayKey) { RATE.day[key] = dayKey; RATE.hist[key] = []; }
-  const h = RATE.hist[key], now = Date.now();
-  h.push({ t: now, v });
-  /* 超出窗口的一律先扔，包括整段断供留下的那个旧点：30 分钟才回一拍的基准除出来的
-     「每分钟」是假的，宁可这一拍不印（12-09 那发 +90.5万 就是没扔旧点造成的）。 */
+  const h = RATE.hist[key], now = Date.now(), at = t || now;
+  /* 采样时刻用**读数自己的**（灯塔的 at / 热度回包里的 record_time），不是渲染时刻：
+     后台标签页 90 秒不回新数时，拿渲染时刻量出来的分母是虚的，号会小到不像话。
+     同一个读数重复渲染（同一 at 同一值）不再入队。 */
+  const last = h[h.length - 1];
+  if (!last || last.t !== at || last.v !== v) h.push({ t: at, v });
   while (h.length > 1 && now - h[0].t > span * RATE_KEEP) h.shift();
   const ref = h[0];
   if (h.length < 2 || now - ref.t < span * RATE_AGE || ref.v === v) return null;
-  return (v - ref.v) / (now - ref.t) * span;
+  return (v - ref.v) / (at - ref.t) * span;
 }
 function deltaTag(d, unit, digits) {
   if (d == null || Math.abs(d) < 1e-9) return '';
@@ -1993,7 +2003,8 @@ function renderKPI() {
     /* 红号和「今日实时播放量」那张同一口径：本页自己攒的分时点折算的涨速，
        窗口长度按当前这个源的节拍取（降级到剧风向时是三分钟那一档）。 */
     const jyTag = deltaTag(perSpan('jy', bjDay(), S.jy.cur,
-      S.jy.src === 'jfx' ? CONFIG.refresh.heatJfx : CONFIG.refresh.heatJyl), '', 0);
+      S.jy.src === 'jfx' ? CONFIG.refresh.heatJfx : CONFIG.refresh.heatJyl,
+      stampMs(S.jy.curAt)), '', 0);
     const yTag = yPeak == null ? '' : deltaTag(S.jy.cur - yPeak, '', 0);
     items.push(kpiItem('flame', '爱奇艺 · 实时热度', S.jy.cur, '',
       (S.jy.curAt ? `采样于 ${esc(String(S.jy.curAt).slice(11, 16))}` : '热度读取中')
@@ -2025,7 +2036,7 @@ function renderKPI() {
        的点，这枚号自己就该消失，而不是印一个「半小时涨了多少」冒充一分钟。 */
     items.push(kpiItem('film', '灯塔 · 今日实时播放量', dtTrunc(vvNow).t, dtTrunc(vvNow).u,
       `实时市占 ${sh}%` + (rkNow ? ` · 网剧榜第 ${rkNow}` : ''),
-      '#ff5f43', deltaTag(perSpan('dtd', dayKey, vvNow, 60e3), '', 0)));
+      '#ff5f43', deltaTag(perSpan('dtd', dayKey, vvNow, 60e3, live ? live.at : null), '', 0)));
   }
   if (lastDay && lastDay.total != null) {
     items.push(kpiItem('dl', '灯塔 · 累计正片播放量', yi(lastDay.total).t, yi(lastDay.total).u,
