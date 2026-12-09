@@ -1998,6 +1998,13 @@ function renderKPI() {
   if (epRow) {
     items.push(kpiItem('dl', '灯塔 · 集均播放量', dtTrunc(epRow.epAvg).t, dtTrunc(epRow.epAvg).u,
       `截至 ${esc(epRow.d)}`, '#ffc861', ''));
+  } else if (S.dtDay.length) {
+    /* 集均这格在开播当天必然是空的：灯塔的 avgEpVv 只给**已收盘日**（两京首播日 11-20
+       那行现在也有值 3,860,647，就是当天 15,442,591 ÷ 已播 4 集），当天那一行只有
+       vvCnt/totalVv/marketShare。空着不画卡会让人以为漏配了一格，所以照豆瓣、云合那两格
+       的规矩画「未出」，把没出数的原因写在副行，明天收盘后自己变成数值。 */
+    items.push(kpiItem('dl', '灯塔 · 集均播放量', '未出', '',
+      `灯塔只给已收盘日出集均 · ${esc(S.dtDay[S.dtDay.length - 1].d)} 那行还没结算`, '#ffc861', ''));
   }
   if (dq && dq.mine) items.push(kpiItem('chart', '德塔文 · 景气指数', dq.mine.idx, '',
     `${dq.mine.board === 'onair' ? '已播榜' : '待播榜'}第 ${dq.mine.rank} 名 · ${esc(dq.stamp.real_date || '')}`, '#ffc861', ''));
