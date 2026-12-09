@@ -480,15 +480,6 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(25
         <tbody id="ppRows"></tbody>
       </table>
     </div>
-    <div class="panel wide">
-      <div class="p-head">
-        <div class="p-title"><i></i>同期对比 · 开播后第 N 天</div>
-        <span class="src-tag lag" id="vsTag"><i></i><span>—</span></span>
-      </div>
-      <div class="p-note" id="vsNote">—</div>
-      <div class="chart-box short"><canvas id="vsChart"></canvas>
-        <div class="empty" id="vsEmpty">正在读基线档案…</div></div>
-    </div>
   </section>
 
   <div class="sec-title">云包场 <span>· 爱奇艺</span></div>
@@ -1207,93 +1198,6 @@ function renderCloudParty() {
       <span class="cp-v">${num(p.seats)}</span>
       <span class="cp-x">${p.shows} 场${p.avail ? ' · 余 ' + num(p.avail) : ''}</span></div>`).join('')
     || '<div class="p-note">上游这一发没回包场人</div>';
-}
-
-/* ============================================================
-   同期对比 —— 拿他自己那部《两京十五日》当基线
-   ============================================================
-   竞品那条机制的关键是不按日历对齐、按「开播后第 N 天」对齐：两部剧首播差十九天，
-   画在同一根时间轴上只会互相错开。基线档案走同源相对路径（两块板都在
-   jiuchu.github.io 下），所以既不要 CORS、也不过 proxy.jiuchu.top，不占 Worker 额度。 */
-const BASE_REPO = '../ljswr/';
-let LJ = null;
-function onairSeries(j) {
-  return ((j && j.series) || []).filter(x => x && x.board === 'onair' && x.d && x.idx != null)
-    .map(x => ({ d: x.d, idx: Number(x.idx), rank: x.rank }))
-    .sort((a, b) => a.d < b.d ? -1 : 1);
-}
-/* 「第 1 天」认排播表第一行那个首播日，不认「档案里最早有数的那天」：
-   一部剧晚一天进已播榜，用后者就会把第 2 天当成第 1 天跟对面比，差值整个错位。 */
-function anchor(iq, pts) {
-  const row = ((iq || {}).calendar || {}).rows || [];
-  return { first: row[0] && row[0].date ? row[0].date : (pts[0] ? pts[0].d : null),
-           eps: ((iq || {}).progress || {}).ep_total || null };
-}
-async function loadBaseline() {
-  const get = async name => {
-    const ctl = new AbortController();
-    const tt = setTimeout(() => ctl.abort(), 12000);
-    try {
-      const r = await fetch(BASE_REPO + name + '?cb=' + bjYmd(), { signal: ctl.signal, cache: 'no-store' });
-      if (!r.ok) throw new Error(name + ' HTTP ' + r.status);
-      return JSON.parse(await r.text());
-    } finally { clearTimeout(tt); }
-  };
-  const [dw, iq] = await Promise.all([get('detawen.json'), get('iqiyi.json')]);
-  const pts = onairSeries(dw);
-  if (!pts.length) throw new Error('基线档案里没有已播榜序列');
-  const an = anchor(iq, pts);
-  LJ = { title: dw.title || '两京十五日', capturedAt: dw.captured_at, pts,
-         first: an.first, eps: an.eps };
-  mark('同期基线', true);
-  renderCompare();
-}
-function renderCompare() {
-  const tag = document.getElementById('vsTag'), note = document.getElementById('vsNote');
-  const empty = document.getElementById('vsEmpty');
-  if (!tag) return;
-  const mine = onairSeries(F('detawen'));
-  if (!LJ) {
-    const st = src['同期基线'];
-    tag.className = 'src-tag lag'; tag.querySelector('span').textContent = '未取到';
-    note.innerHTML = `<span class="warn">${esc((st && st.msg) || '基线档案还没读')}</span>`;
-    empty.style.display = 'grid'; empty.textContent = '基线未取到';
-    return;
-  }
-  if (!mine.length) {
-    tag.className = 'src-tag lag'; tag.querySelector('span').textContent = '本剧未进榜';
-    note.textContent = `基线已有 ${LJ.pts.length} 天，本剧的德塔文已播榜序列还是空的`;
-    empty.style.display = 'grid'; empty.textContent = '本剧序列未建立';
-    return;
-  }
-  const d0 = s => Date.parse(s + 'T00:00:00+08:00');
-  const dayNo = (first, d) => Math.round((d0(d) - d0(first)) / 864e5) + 1;
-  const my = anchor(F('iqiyi'), mine);
-  const myFirst = my.first;
-  /* 天数取两边各自的最大序号而不是数组长度：中间漏一天时长会短于序号，格子就不够画。 */
-  const n = Math.max(1, ...mine.map(x => dayNo(myFirst, x.d)), ...LJ.pts.map(x => dayNo(LJ.first, x.d)));
-  const at = (s, first, k) => { const p = s.find(x => dayNo(first, x.d) === k); return p ? p.idx : null; };
-  const a = [], b = [];
-  for (let k = 1; k <= n; k++) { a.push(at(mine, myFirst, k)); b.push(at(LJ.pts, LJ.first, k)); }
-  const common = [];
-  for (let k = 1; k <= n; k++) if (a[k - 1] != null && b[k - 1] != null) common.push(k);
-  const last = common[common.length - 1];
-  const pct = last ? (a[last - 1] - b[last - 1]) / b[last - 1] * 100 : null;
-  tag.className = 'src-tag live'; tag.querySelector('span').textContent = '同期';
-  /* 集数两边都从各自档案读：26 集和 24 集不同-length 的剧比到后段，本剧已经收官、
-     基线还在更长的那一截上，只报「第 N 天」不报集数就会误导人。 */
-  const lag = mine[0].d !== myFirst ? ` · 本剧序列自 ${esc(mine[0].d)} 起` : '';
-  note.innerHTML = `本剧 首播 ${esc(myFirst)} · 共 ${my.eps || CONFIG.episodes} 集${lag}`
-    + ` ｜ 基线《${esc(LJ.title)}》 首播 ${esc(LJ.first)} · 共 ${LJ.eps || '—'} 集`
-    + ` ｜ 两边都有数的最后一天：第 ${last || '—'} 天`
-    + (pct == null ? '' : ` · <b style="color:${pct >= 0 ? 'var(--ok)' : 'var(--bad)'}">${pct >= 0 ? '高' : '低'} ${Math.abs(pct).toFixed(1)}%</b>`
-       + `（${a[last - 1].toFixed(3)} vs ${b[last - 1].toFixed(3)}）`)
-    + ` · 基线采于 ${esc(LJ.capturedAt ? bjClock(new Date(LJ.capturedAt)) : '—')}`;
-  empty.style.display = 'none';
-  lineChart('vsChart', 'vs', Array.from({ length: n }, (_, i) => '第' + (i + 1) + '天'), [
-    { label: CONFIG.title, data: a, color: '#00d98a' },
-    { label: LJ.title, data: b, color: '#8e97b0' }
-  ], { yTitle: '景气指数' });
 }
 
 /* ============================================================
@@ -2242,7 +2146,7 @@ function mkChart(id, cfg) {
 function lineChart(id, key, labels, sets, opt = {}) {
   /* 折线的点半径本来是 0（点太密会糊成一片），但只有一个点的序列画不出线段——
      两点才成一条线，于是开播首日「本剧」在这两张图上等于根本没出现
-     （德塔文 1 个点、同期对比里云初令也只有 1 个点，图上只剩基线那条）。
+     开播首日德塔文那张只有 1 个点，不改就整张图是空的。
      非空点数不足 2 时把点本身画出来，攒够第二天就自动回到细线。 */
   const ds = sets.filter(s => s.data && s.data.length).map(s => {
     const solo = s.data.filter(v => v != null).length < 2;
@@ -2391,7 +2295,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') dm.classList
     await Promise.all([loadAllFiles(), loadVvHourly(),
       one('爱奇艺热度', loadHeat), one('灯塔', loadDengta),
       one('豆瓣', loadDouban), one('爱奇艺飙升榜', loadSurge),
-      one('云包场', loadCloudParty), one('同期基线', loadBaseline)]);
+      one('云包场', loadCloudParty)]);
     renderAll();
     b.disabled = false; b.textContent = '立即重算';
   });
@@ -2405,8 +2309,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') dm.classList
   await Promise.all([
     safe('爱奇艺热度', loadHeat), safe('灯塔', loadDengta),
     safe('豆瓣', loadDouban), safe('爱奇艺飙升榜', loadSurge),
-    safe('云包场', loadCloudParty), safe('爱奇艺热播榜', loadRank),
-    safe('同期基线', loadBaseline), loadVvHourly()
+    safe('云包场', loadCloudParty), safe('爱奇艺热播榜', loadRank), loadVvHourly()
   ]);
   startPolling();
   updateStamp();
@@ -2416,7 +2319,7 @@ function renderAll() {
   renderHero(); renderDetawen(); renderYunhe(); renderIqiyi();
   renderBaidu(); renderWx(); renderDouyin(); renderQimai(); renderSurge();
   renderHeat(); renderKPI(); renderVvHour(); renderBoards(); renderMao();
-  renderCloudParty(); renderCompare();
+  renderCloudParty();
 }
 let pollingStarted = false;
 function startPolling() {
@@ -2431,8 +2334,6 @@ function startPolling() {
   /* 热度走剧风向那一拍会顺手摘同一发回包（heatFromJfx 里的 takeCloudParty）；
      这条独立节拍管的是热度切回剧云录的时候别断供。 */
   every('云包场', CONFIG.refresh.cloudParty, loadCloudParty);
-  /* 基线是另一个仓库的静态档案，跟自家档案同一个节拍就够（德塔文一天两拍）。 */
-  every('同期基线', CONFIG.refresh.file, loadBaseline);
   dtLast = Date.now();
   every('灯塔', CONFIG.refresh.tick, dengtaTick);
   /* 倒计时自己一秒醒一次，只改那一行字：它算的是墙上时钟，跟档案多久刷新没关系，
@@ -2446,7 +2347,7 @@ function startPolling() {
     await loadAllFiles();
     renderDetawen(); renderYunhe(); renderIqiyi(); renderBaidu(); renderWx(); renderDouyin(); renderQimai();
     await loadVvHourly();
-    renderKPI(); renderHero(); renderBoards(); renderMao(); renderCloudParty(); renderCompare();
+    renderKPI(); renderHero(); renderBoards(); renderMao(); renderCloudParty();
   });
 }
 </script>
