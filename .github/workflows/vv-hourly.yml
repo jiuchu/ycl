@@ -28,7 +28,7 @@
 #    分钟故意取 11/41，和主闹钟的 :00/:30、百度那条的格子都错开，
 #    免得同一分钟撞进 concurrency 组被 cancel-in-progress 自己掐掉。
 
-name: dengta-vv-hourly
+name: 云初令 · 灯塔正片分时
 
 on:
   schedule:
@@ -40,7 +40,7 @@ permissions:
   # 这里没有读 run 历史的护栏（护栏看的是 json 里的 lastRun），所以不用显式给 actions: read。
 
 concurrency:
-  group: dengta-vv-hourly
+  group: ycl-dengta-vv-hourly
   cancel-in-progress: true
 
 jobs:
