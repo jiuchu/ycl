@@ -1,18 +1,18 @@
-# 爱奇艺 / 德塔文 / 云合 / 云包场 / 抖音指数 —— 云初令
+# 爱奇艺 / 德塔文 / 云合 / 云包场 / 抖音指数 / 分时留档 —— 云初令
 #
 # 前置（一次性，都在 GitHub 网页上设）：
 #   1. Settings → Actions → General → Workflow permissions → Read and write
 #   2. 本文件放 .github/workflows/ 下，fetch_iqiyi.mjs、fetch_detawen.mjs、fetch_yunhe.mjs、
-#      fetch_cloud_party.mjs、fetch_douyin.mjs 和 index.html 放同一个仓库根（脚本把 json 写在
-#      **自己旁边**，挪目录要一起挪）
-#   3. 前四家全匿名、不要 secret。抖音指数那一口要一个 secret：DY_COOKIE ——
+#      fetch_cloud_party.mjs、fetch_douyin.mjs、fetch_heat_day.mjs 和 index.html 放同一个仓库根
+#      （脚本把 json 写在**自己旁边**，挪目录要一起挪）
+#   3. 前五家全匿名、不要 secret。抖音指数那一口要一个 secret：DY_COOKIE ——
 #      抖音创作者中心（creator.douyin.com）登录状态下的 cookie，整串贴进去。
-#      没建这个 secret 时那一步会红，但不拖另外四家（continue-on-error）。
+#      没建这个 secret 时那一步会红，但不拖另外五家（continue-on-error）。
 #
-# 为什么五个源挤一条工作流、一个 job：它们都是「读一发、写一份档案」，没有谁需要
-# 无头浏览器；拆成五个 job 就是五次 checkout、五份档案各自往 main 推，同仓并发推送
+# 为什么六个源挤一条工作流、一个 job：它们都是「读一发、写一份档案」，没有谁需要
+# 无头浏览器；拆成六个 job 就是六次 checkout、六份档案各自往 main 推，同仓并发推送
 # 那个 1~4 秒的撞车窗口（嫁金钗 10-20 21:31 那次红叉）会被我自己造出来。一个 job
-# 里顺序跑五步、最后一次 commit 推五个文件，从根上不会撞自己。
+# 里顺序跑六步、最后一次 commit 推六个文件，从根上不会撞自己。
 #
 # 节拍不在这里，在 Worker 的 Settings → Triggers 页上（cron 是 UTC）。下面这两格
 # schedule 只当备份：GitHub 的定时事件从他这个账号整个停了，真正敲门的是 Worker
@@ -103,15 +103,21 @@ jobs:
           DY_COOKIE: ${{ secrets.DY_COOKIE }}
         run: node fetch_douyin.mjs
 
+      # 剧云录的分时是「按日期回捞」的：今天不问，明天这一格就只剩别人截图里的形状了。
+      # 一次拿当天 + 前一天，所以 09:30 那拍正好补上昨晚 21:30 之后缺的那一截。
+      - name: 首日分时 · 逐分钟热度
+        continue-on-error: true
+        run: node fetch_heat_day.mjs
+
       - name: 提交档案
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A iqiyi.json detawen.json yunhe.json douyin.json cloud-party.json
+          git add -A iqiyi.json detawen.json yunhe.json douyin.json cloud-party.json heat-day.json
           if git diff --cached --quiet; then
-            echo "::notice::四份档案都没变化（多半是上游今天没出数），这一轮不提交"
+            echo "::notice::六份档案都没变化（多半是上游今天没出数），这一轮不提交"
             exit 0
           fi
           git commit -m "云初令档案 $(TZ=Asia/Shanghai date '+%F %H:%M')"
