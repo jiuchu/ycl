@@ -1,0 +1,78 @@
+{
+ "title": "云初令",
+ "qipuId": "5585179985456401",
+ "captured_at": "2026-12-09T12:52:53.677Z",
+ "calendar": {
+  "rows": [
+   {
+    "date": "2026-12-09",
+    "label": "12月9日",
+    "week": "周三",
+    "vip": "1-5",
+    "nonVip": "1-2",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-10",
+    "label": "12月10日",
+    "week": "周四",
+    "vip": "6-7",
+    "nonVip": "3",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-11",
+    "label": "12月11日",
+    "week": "周五",
+    "vip": "8-9",
+    "nonVip": "4",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-12",
+    "label": "12月12日",
+    "week": "周六",
+    "vip": "10-11",
+    "nonVip": "5",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-13",
+    "label": "12月13日",
+    "week": "周日",
+    "vip": "12-13",
+    "nonVip": "6",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-14",
+    "label": "12月14日",
+    "week": "周一",
+    "vip": "14-15",
+    "nonVip": "",
+    "stopped": false,
+    "stopReason": ""
+   }
+  ],
+  "tail": "高能继续，敬请期待"
+ },
+ "progress": {
+  "update_status": "更新至5集/共24集",
+  "update_notification": "VIP会员每日18:00更新2集",
+  "display_update_notification": "非会员明日18:00更新",
+  "extra_tip": "6-24集待更新",
+  "ep_now": 5,
+  "ep_total": 24,
+  "total_episode": 24,
+  "album_finish": false,
+  "heat": 7471,
+  "publish_date": "2026-12-09 17:51"
+ },
+ "reserve": 2324464,
+ "errors": []
+}

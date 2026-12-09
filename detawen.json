@@ -1,0 +1,305 @@
+{
+ "title": "云初令",
+ "captured_at": "2026-12-09T12:53:01.299Z",
+ "stamp": {
+  "real_date": "2026-12-09",
+  "real_time": "2026-12-09 20:53",
+  "db_date": "2026-12-09",
+  "update_time": "2026-12-09 20:53"
+ },
+ "archive": {
+  "earliest": "2018-08-06",
+  "latest": "2026-12-09",
+  "days": 2413
+ },
+ "board": {
+  "onair": [
+   {
+    "rank": 1,
+    "name": "此刻的生活",
+    "idx": 1.886,
+    "trend": "down"
+   },
+   {
+    "rank": 2,
+    "name": "两京十五日",
+    "idx": 1.694,
+    "trend": "up"
+   },
+   {
+    "rank": 3,
+    "name": "疾风劲草",
+    "idx": 1.649,
+    "trend": "down"
+   },
+   {
+    "rank": 4,
+    "name": "云初令",
+    "idx": 1.496,
+    "trend": "flat"
+   },
+   {
+    "rank": 5,
+    "name": "古乐风华录",
+    "idx": 1.441,
+    "trend": "down"
+   },
+   {
+    "rank": 6,
+    "name": "玉簟秋",
+    "idx": 1.438,
+    "trend": "down"
+   },
+   {
+    "rank": 7,
+    "name": "兰香如故",
+    "idx": 1.41,
+    "trend": "up"
+   },
+   {
+    "rank": 8,
+    "name": "多喜一家人",
+    "idx": 1.39,
+    "trend": "down"
+   },
+   {
+    "rank": 9,
+    "name": "不为人知的故事",
+    "idx": 1.347,
+    "trend": "up"
+   },
+   {
+    "rank": 10,
+    "name": "嫁金钗",
+    "idx": 1.322,
+    "trend": "up"
+   }
+  ],
+  "upcoming": [
+   {
+    "rank": 1,
+    "name": "千里江山图",
+    "idx": 0.698,
+    "trend": "up"
+   },
+   {
+    "rank": 2,
+    "name": "百妖谱",
+    "idx": 0.692,
+    "trend": "down"
+   },
+   {
+    "rank": 3,
+    "name": "新聊斋",
+    "idx": 0.613,
+    "trend": "up"
+   },
+   {
+    "rank": 4,
+    "name": "轨迹",
+    "idx": 0.579,
+    "trend": "flat"
+   },
+   {
+    "rank": 5,
+    "name": "欢聚",
+    "idx": 0.555,
+    "trend": "up"
+   },
+   {
+    "rank": 6,
+    "name": "何不同舟渡",
+    "idx": 0.491,
+    "trend": "up"
+   },
+   {
+    "rank": 7,
+    "name": "火场追凶",
+    "idx": 0.472,
+    "trend": "up"
+   },
+   {
+    "rank": 8,
+    "name": "春日宴",
+    "idx": 0.425,
+    "trend": "up"
+   },
+   {
+    "rank": 9,
+    "name": "十日终焉",
+    "idx": 0.385,
+    "trend": "down"
+   },
+   {
+    "rank": 10,
+    "name": "信条",
+    "idx": 0.381,
+    "trend": "up"
+   }
+  ]
+ },
+ "mine": {
+  "d": null,
+  "board": "onair",
+  "rank": 4,
+  "idx": 1.496,
+  "trend": "flat",
+  "platform": "爱奇艺",
+  "tv": [],
+  "web": [
+   "爱奇艺"
+  ],
+  "roles": [
+   {
+    "actor": "虞书欣",
+    "role": "云初",
+    "contribute": 0.5,
+    "yiren": 0.5644
+   },
+   {
+    "actor": "张云龙",
+    "role": "楚翊",
+    "contribute": 0.1898,
+    "yiren": 0.5417
+   },
+   {
+    "actor": "黄海冰",
+    "role": "云思麟",
+    "contribute": 0.0676,
+    "yiren": 0.6258
+   },
+   {
+    "actor": "杨昆",
+    "role": "老太太",
+    "contribute": 0.0575,
+    "yiren": 0.2661
+   },
+   {
+    "actor": "张天阳",
+    "role": "谢景玉",
+    "contribute": 0.0488,
+    "yiren": 0.5245
+   }
+  ]
+ },
+ "paid": {
+  "date": "2026-12-08",
+  "update_time": "2026-12-09 18:34",
+  "labels": [
+   "观众包场",
+   "云周边",
+   "品牌广告",
+   "主创投入"
+  ],
+  "rows": [
+   {
+    "rank": 1,
+    "name": "此刻的生活",
+    "daily": "200万+",
+    "cumulative": "1千万+"
+   },
+   {
+    "rank": 2,
+    "name": "疾风劲草",
+    "daily": "100万+",
+    "cumulative": "300万+"
+   },
+   {
+    "rank": 3,
+    "name": "多喜一家人",
+    "daily": "10万+",
+    "cumulative": "500万+"
+   },
+   {
+    "rank": 4,
+    "name": "古乐风华录",
+    "daily": "1万+",
+    "cumulative": "500万+"
+   },
+   {
+    "rank": 5,
+    "name": "不为人知的故事",
+    "daily": "1万+",
+    "cumulative": "100万+"
+   },
+   {
+    "rank": 6,
+    "name": "十万狂花入梦来",
+    "daily": "5千以下",
+    "cumulative": "100万+"
+   },
+   {
+    "rank": 7,
+    "name": "风生水起",
+    "daily": "0",
+    "cumulative": "10万+"
+   },
+   {
+    "rank": 8,
+    "name": "第五名发家",
+    "daily": "0",
+    "cumulative": "10万+"
+   },
+   {
+    "rank": 9,
+    "name": "偶然回来的一天",
+    "daily": "0",
+    "cumulative": "1万+"
+   },
+   {
+    "rank": 10,
+    "name": "你好我是警察",
+    "daily": "0",
+    "cumulative": "1万+"
+   }
+  ],
+  "mine": null
+ },
+ "series": [
+  {
+   "d": "2026-12-09",
+   "board": "onair",
+   "rank": 4,
+   "idx": 1.496,
+   "trend": "flat",
+   "platform": "爱奇艺",
+   "tv": [],
+   "web": [
+    "爱奇艺"
+   ],
+   "roles": [
+    {
+     "actor": "虞书欣",
+     "role": "云初",
+     "contribute": 0.5,
+     "yiren": 0.5644
+    },
+    {
+     "actor": "张云龙",
+     "role": "楚翊",
+     "contribute": 0.1898,
+     "yiren": 0.5417
+    },
+    {
+     "actor": "黄海冰",
+     "role": "云思麟",
+     "contribute": 0.0676,
+     "yiren": 0.6258
+    },
+    {
+     "actor": "杨昆",
+     "role": "老太太",
+     "contribute": 0.0575,
+     "yiren": 0.2661
+    },
+    {
+     "actor": "张天阳",
+     "role": "谢景玉",
+     "contribute": 0.0488,
+     "yiren": 0.5245
+    }
+   ]
+  }
+ ],
+ "backfill": null
+}
