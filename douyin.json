@@ -1,13 +1,13 @@
 {
   "keyword": "云初令",
-  "at": "2026-12-10 12:30",
-  "fetchedAt": "2026-12-10T04:30:48.170Z",
+  "at": "2026-12-10 16:30",
+  "fetchedAt": "2026-12-10T08:30:47.169Z",
   "encrypted": "2",
   "window": {
     "start": "20261110",
     "end": "20261209"
   },
-  "runs": 4,
+  "runs": 5,
   "days": [
     {
       "d": "20261109",
@@ -161,13 +161,13 @@
     },
     {
       "d": "20261209",
-      "comp": 0,
+      "comp": 713991,
       "search": 2281150
     }
   ],
   "period": {
     "date": "20261209",
-    "compAvg": 59294,
+    "compAvg": 83094,
     "searchAvg": 256857,
     "compPrevAvg": 7021,
     "searchPrevAvg": 20669,
