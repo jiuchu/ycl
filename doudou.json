@@ -1,37 +1,37 @@
 {
   "title": "云初令",
-  "at": "2026-12-11 00:00",
-  "fetchedAt": "2026-12-10T16:00:35.568Z",
-  "runs": 56,
+  "at": "2026-12-11 00:30",
+  "fetchedAt": "2026-12-10T16:30:32.045Z",
+  "runs": 57,
   "dy": [
     {
       "id": "dyRealTime",
       "name": "抖音剧集实时榜",
-      "label": "小时榜 19:00 - 20:00",
+      "label": "小时榜 22:00 - 23:00",
       "range": "2026-12-10 周四 — 2026-12-10 周四",
-      "active": "2026-12-10 20:00",
-      "version": 25949,
+      "active": "2026-12-10 23:00",
+      "version": 25952,
       "size": 20,
-      "rank": 2,
-      "score": 146381038,
-      "wannaSee": 84968,
-      "comments": 5617,
+      "rank": 1,
+      "score": 142829675,
+      "wannaSee": 85099,
+      "comments": 5657,
       "episodes": 24,
       "actors": "虞书欣 / 张云龙 / 张天阳",
       "tags": "古装 复仇",
       "releaseDate": "2026-12-09",
       "top": [
         {
-          "title": "此刻的生活",
-          "score": 156389142
+          "title": "云初令",
+          "score": 142829675
         },
         {
-          "title": "云初令",
-          "score": 146381038
+          "title": "此刻的生活",
+          "score": 138524468
         },
         {
           "title": "疾风劲草",
-          "score": 41833729
+          "score": 35084816
         }
       ]
     },
@@ -43,22 +43,22 @@
       "active": "2026-12-10 14:00",
       "version": 1095,
       "size": 20,
-      "rank": 2,
+      "rank": 1,
       "score": 76447309,
-      "wannaSee": 84968,
-      "comments": 5617,
+      "wannaSee": 85100,
+      "comments": 5657,
       "episodes": 24,
       "actors": "虞书欣 / 张云龙 / 张天阳",
       "tags": "古装 复仇",
       "releaseDate": "2026-12-09",
       "top": [
         {
-          "title": "此刻的生活",
-          "score": 145569608
-        },
-        {
           "title": "云初令",
           "score": 76447309
+        },
+        {
+          "title": "此刻的生活",
+          "score": 145569608
         },
         {
           "title": "疾风劲草",
@@ -74,22 +74,22 @@
       "active": "2026-12-07 14:00",
       "version": 156,
       "size": 20,
-      "rank": 2,
+      "rank": 1,
       "score": 36509887,
-      "wannaSee": 84968,
-      "comments": 5617,
+      "wannaSee": 85100,
+      "comments": 5657,
       "episodes": 24,
       "actors": "虞书欣 / 张云龙 / 张天阳",
       "tags": "古装 复仇",
       "releaseDate": "2026-12-09",
       "top": [
         {
-          "title": "此刻的生活",
-          "score": 87398405
-        },
-        {
           "title": "云初令",
           "score": 36509887
+        },
+        {
+          "title": "此刻的生活",
+          "score": 87398405
         },
         {
           "title": "疾风劲草",
@@ -261,9 +261,9 @@
     },
     {
       "hour": "小时榜 22:00 - 23:00",
-      "at": "2026-12-09T17:00:31.121Z",
-      "rank": 2,
-      "score": 62911706
+      "at": "2026-12-10T16:30:32.045Z",
+      "rank": 1,
+      "score": 142829675
     },
     {
       "hour": "小时榜 23:00 - 00:00",
@@ -291,7 +291,7 @@
       "date": "2026-12-11",
       "xhsRank": 1,
       "xhsScore": 32776599,
-      "dyDailyRank": 2,
+      "dyDailyRank": 1,
       "dyDailyScore": 76447309
     }
   ],
