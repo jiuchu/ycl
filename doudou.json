@@ -1,8 +1,8 @@
 {
   "title": "云初令",
-  "at": "2026-12-10 23:00",
-  "fetchedAt": "2026-12-10T15:00:31.902Z",
-  "runs": 54,
+  "at": "2026-12-10 23:30",
+  "fetchedAt": "2026-12-10T15:30:33.513Z",
+  "runs": 55,
   "dy": [
     {
       "id": "dyRealTime",
@@ -14,8 +14,8 @@
       "size": 20,
       "rank": 2,
       "score": 146381038,
-      "wannaSee": 84532,
-      "comments": 5513,
+      "wannaSee": 84747,
+      "comments": 5556,
       "episodes": 24,
       "actors": "虞书欣 / 张云龙 / 张天阳",
       "tags": "古装 复仇",
@@ -45,8 +45,8 @@
       "size": 20,
       "rank": 2,
       "score": 76447309,
-      "wannaSee": 84532,
-      "comments": 5513,
+      "wannaSee": 84747,
+      "comments": 5556,
       "episodes": 24,
       "actors": "虞书欣 / 张云龙 / 张天阳",
       "tags": "古装 复仇",
@@ -76,8 +76,8 @@
       "size": 20,
       "rank": 2,
       "score": 36509887,
-      "wannaSee": 84532,
-      "comments": 5513,
+      "wannaSee": 84747,
+      "comments": 5556,
       "episodes": 24,
       "actors": "虞书欣 / 张云龙 / 张天阳",
       "tags": "古装 复仇",
@@ -243,7 +243,7 @@
     },
     {
       "hour": "小时榜 19:00 - 20:00",
-      "at": "2026-12-10T15:00:31.902Z",
+      "at": "2026-12-10T15:30:33.513Z",
       "rank": 2,
       "score": 146381038
     },
