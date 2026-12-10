@@ -1,6 +1,6 @@
 {
  "rc": 0,
- "at": "2026-12-09 21:35",
+ "at": "2026-12-10 08:30",
  "drama": "d_9556bc614246455d",
  "title": "云初令",
  "platform": "iqiyi",
@@ -8,32 +8,32 @@
  "activityCode": "a4f4ae57fcc0e088",
  "note": "爱奇艺云包场频道自动发现",
  "now": {
-  "totalSeats": 401232,
-  "availableSeats": 71566,
-  "bookerCount": 1399,
-  "addonSeats": 248441,
-  "estimatedAmount": 12036960,
+  "totalSeats": 401674,
+  "availableSeats": 11022,
+  "bookerCount": 1478,
+  "addonSeats": 248562,
+  "estimatedAmount": 12050220,
   "unitPrice": 30,
-  "delta1h": 295,
-  "delta24h": 20446,
+  "delta1h": 34,
+  "delta24h": 10276,
   "isPartial": false,
   "conditionSummary": "观看正片满 6~30 分钟可领 · 爱奇艺VIP月卡",
-  "capturedAt": "2026-12-09T13:25:00+00:00"
+  "capturedAt": "2026-12-10T00:00:00+00:00"
  },
  "areas": [
   {
    "name": "这一世夺回一切",
-   "seats": 10844,
+   "seats": 10910,
    "available": 0,
    "bookers": 1,
-   "addonSeats": 844
+   "addonSeats": 910
   },
   {
    "name": "两位大人又争又抢",
-   "seats": 7781,
+   "seats": 7784,
    "available": 0,
    "bookers": 2,
-   "addonSeats": 27
+   "addonSeats": 30
   },
   {
    "name": "OMG 吓到我们啦",
@@ -51,25 +51,25 @@
   },
   {
    "name": "亲友团",
-   "seats": 37781,
-   "available": 7500,
+   "seats": 37782,
+   "available": 4500,
    "bookers": 29,
-   "addonSeats": 3887
+   "addonSeats": 3888
   },
   {
    "name": "公开包场区",
-   "seats": 336965,
-   "available": 64066,
-   "bookers": 1347,
-   "addonSeats": 243622
+   "seats": 337337,
+   "available": 6522,
+   "bookers": 1426,
+   "addonSeats": 243673
   }
  ],
  "topBookers": [
   {
    "name": "虞书欣云家军1号",
    "area": "公开包场区",
-   "seats": 45086,
-   "addonSeats": 41086,
+   "seats": 45090,
+   "addonSeats": 41090,
    "available": 0
   },
   {
@@ -84,7 +84,7 @@
    "area": "公开包场区",
    "seats": 40000,
    "addonSeats": 35000,
-   "available": 40000
+   "available": 0
   },
   {
    "name": "初礼云家军",
@@ -105,7 +105,7 @@
    "area": "公开包场区",
    "seats": 24013,
    "addonSeats": 20013,
-   "available": 2240
+   "available": 0
   },
   {
    "name": "虞书欣云家军1号",
@@ -126,7 +126,7 @@
    "area": "公开包场区",
    "seats": 16000,
    "addonSeats": 10000,
-   "available": 2274
+   "available": 0
   },
   {
    "name": "虞书欣云家军1号",
@@ -138,8 +138,8 @@
   {
    "name": "虞书欣_Esther🎀",
    "area": "这一世夺回一切",
-   "seats": 10844,
-   "addonSeats": 844,
+   "seats": 10910,
+   "addonSeats": 910,
    "available": 0
   },
   {
@@ -152,6 +152,14 @@
  ],
  "todaySessions": [
   {
+   "key": "20261210003930506461008676",
+   "area": "公开包场区",
+   "booker": "ljxxlili_1030",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
    "key": "20261209211314377048008672",
    "area": "公开包场区",
    "booker": "Licht丨虞书欣✨",
@@ -160,9 +168,33 @@
    "reward": "爱奇艺VIP月卡"
   },
   {
+   "key": "20261209233723276406008677",
+   "area": "公开包场区",
+   "booker": "bubululu271",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261209235450419913008694",
+   "area": "公开包场区",
+   "booker": "石榴小布丁",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
    "key": "20261207214701202532008673",
    "area": "公开包场区",
    "booker": "嘿QAQ嘿",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261210073102613905008692",
+   "area": "公开包场区",
+   "booker": "用户8d027408",
    "start": "2026-12-10T12:00:00+08:00",
    "status": "upcoming",
    "reward": "爱奇艺VIP月卡"
@@ -192,122 +224,90 @@
    "reward": "爱奇艺VIP月卡"
   },
   {
+   "key": "20261209232728070919008676",
+   "area": "公开包场区",
+   "booker": "7Wal",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261209230537023678008690",
+   "area": "公开包场区",
+   "booker": "百头花猪我皮最厚.",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261209235457820007008694",
+   "area": "公开包场区",
+   "booker": "果阿0v0",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261209234811241216008690",
+   "area": "公开包场区",
+   "booker": "YexJT",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261210003227598233008673",
+   "area": "公开包场区",
+   "booker": "十亿少男杀手",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261210002115506283008670",
+   "area": "公开包场区",
+   "booker": "77777uirr",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261210001804904886008670",
+   "area": "公开包场区",
+   "booker": "i l youngb",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261210001255851203008690",
+   "area": "公开包场区",
+   "booker": "吃颗小虞吧",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261209233810885813008670",
+   "area": "公开包场区",
+   "booker": "用户@1b3e10da418cc0",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261210072021897248008690",
+   "area": "公开包场区",
+   "booker": "鱼鱼11111123456",
+   "start": "2026-12-10T12:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
    "key": "20261208113448734420008672",
    "area": "公开包场区",
    "booker": "天元孝女",
    "start": "2026-12-10T12:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261208234555498524008694",
-   "area": "公开包场区",
-   "booker": "BTS世团一支持主母",
-   "start": "2026-12-10T12:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261208105156022201008672",
-   "area": "公开包场区",
-   "booker": "蓝莓星星饼",
-   "start": "2026-12-10T12:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261207203243481983008676",
-   "area": "公开包场区",
-   "booker": "我的眼睛就是迟女士",
-   "start": "2026-12-10T12:30:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261209124951222925008673",
-   "area": "公开包场区",
-   "booker": "酥心四层午餐肉来燃冬",
-   "start": "2026-12-10T12:30:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261209195614908847008673",
-   "area": "公开包场区",
-   "booker": "lilyyyyyyu",
-   "start": "2026-12-10T13:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261208234740341201008692",
-   "area": "公开包场区",
-   "booker": "纯稚孝女支持951",
-   "start": "2026-12-10T13:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261207231502035952008677",
-   "area": "公开包场区",
-   "booker": "鱼果做彼此的摄影师吧",
-   "start": "2026-12-10T13:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261209110112202342008690",
-   "area": "公开包场区",
-   "booker": "3c请转地上恋",
-   "start": "2026-12-10T14:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261208202358965581008692",
-   "area": "公开包场区",
-   "booker": "汪苏泷牛逼汪苏泷好帅",
-   "start": "2026-12-10T14:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261209212433984658008672",
-   "area": "公开包场区",
-   "booker": "林晚星是我老婆",
-   "start": "2026-12-10T14:30:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261208121259629174008677",
-   "area": "公开包场区",
-   "booker": "随欣所与持令助云初",
-   "start": "2026-12-10T18:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261208210235344257008694",
-   "area": "公开包场区",
-   "booker": "Everlasting tears",
-   "start": "2026-12-10T18:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261209173424084646008677",
-   "area": "公开包场区",
-   "booker": "虞书欣周也请认识",
-   "start": "2026-12-10T18:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261207234008649022008672",
-   "area": "公开包场区",
-   "booker": "禹宙中欣散粉祝云初大爆",
-   "start": "2026-12-10T18:30:00+08:00",
    "status": "upcoming",
    "reward": "爱奇艺VIP月卡"
   }
@@ -760,6 +760,146 @@
    "available": 71566,
    "bookers": 1399,
    "amount": 12036960
+  },
+  {
+   "t": "2026-12-09T14:00:00+00:00",
+   "seats": 401262,
+   "available": 22089,
+   "bookers": 1412,
+   "amount": 12037860
+  },
+  {
+   "t": "2026-12-09T14:30:00+00:00",
+   "seats": 401303,
+   "available": 11655,
+   "bookers": 1425,
+   "amount": 12039090
+  },
+  {
+   "t": "2026-12-09T15:00:00+00:00",
+   "seats": 401341,
+   "available": 11635,
+   "bookers": 1434,
+   "amount": 12040230
+  },
+  {
+   "t": "2026-12-09T15:35:00+00:00",
+   "seats": 401361,
+   "available": 10813,
+   "bookers": 1441,
+   "amount": 12040830
+  },
+  {
+   "t": "2026-12-09T16:05:00+00:00",
+   "seats": 401443,
+   "available": 10882,
+   "bookers": 1451,
+   "amount": 12043290
+  },
+  {
+   "t": "2026-12-09T16:35:00+00:00",
+   "seats": 401470,
+   "available": 10899,
+   "bookers": 1459,
+   "amount": 12044100
+  },
+  {
+   "t": "2026-12-09T17:10:00+00:00",
+   "seats": 401578,
+   "available": 10998,
+   "bookers": 1463,
+   "amount": 12047340
+  },
+  {
+   "t": "2026-12-09T17:40:00+00:00",
+   "seats": 401582,
+   "available": 10998,
+   "bookers": 1465,
+   "amount": 12047460
+  },
+  {
+   "t": "2026-12-09T18:10:00+00:00",
+   "seats": 401586,
+   "available": 10994,
+   "bookers": 1468,
+   "amount": 12047580
+  },
+  {
+   "t": "2026-12-09T18:45:00+00:00",
+   "seats": 401612,
+   "available": 11000,
+   "bookers": 1473,
+   "amount": 12048360
+  },
+  {
+   "t": "2026-12-09T19:15:00+00:00",
+   "seats": 401617,
+   "available": 10991,
+   "bookers": 1474,
+   "amount": 12048510
+  },
+  {
+   "t": "2026-12-09T19:45:00+00:00",
+   "seats": 401637,
+   "available": 11013,
+   "bookers": 1475,
+   "amount": 12049110
+  },
+  {
+   "t": "2026-12-09T20:20:00+00:00",
+   "seats": 401640,
+   "available": 11013,
+   "bookers": 1475,
+   "amount": 12049200
+  },
+  {
+   "t": "2026-12-09T20:50:00+00:00",
+   "seats": 401640,
+   "available": 11013,
+   "bookers": 1475,
+   "amount": 12049200
+  },
+  {
+   "t": "2026-12-09T21:20:00+00:00",
+   "seats": 401640,
+   "available": 11013,
+   "bookers": 1475,
+   "amount": 12049200
+  },
+  {
+   "t": "2026-12-09T21:55:00+00:00",
+   "seats": 401640,
+   "available": 11013,
+   "bookers": 1475,
+   "amount": 12049200
+  },
+  {
+   "t": "2026-12-09T22:25:00+00:00",
+   "seats": 401640,
+   "available": 11013,
+   "bookers": 1475,
+   "amount": 12049200
+  },
+  {
+   "t": "2026-12-09T22:55:00+00:00",
+   "seats": 401640,
+   "available": 11013,
+   "bookers": 1475,
+   "amount": 12049200
+  },
+  {
+   "t": "2026-12-09T23:30:00+00:00",
+   "seats": 401652,
+   "available": 11015,
+   "bookers": 1476,
+   "amount": 12049560
+  },
+  {
+   "t": "2026-12-10T00:00:00+00:00",
+   "seats": 401674,
+   "available": 11022,
+   "bookers": 1478,
+   "amount": 12050220
   }
  ],
  "days": [
@@ -773,11 +913,19 @@
   },
   {
    "d": "2026-12-09",
-   "t": "2026-12-09T13:25:00+00:00",
-   "seats": 401232,
-   "available": 71566,
-   "bookers": 1399,
-   "amount": 12036960
+   "t": "2026-12-09T15:35:00+00:00",
+   "seats": 401361,
+   "available": 10813,
+   "bookers": 1441,
+   "amount": 12040830
+  },
+  {
+   "d": "2026-12-10",
+   "t": "2026-12-10T00:00:00+00:00",
+   "seats": 401674,
+   "available": 11022,
+   "bookers": 1478,
+   "amount": 12050220
   }
  ],
  "seriesKeepDays": 3
