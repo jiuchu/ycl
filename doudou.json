@@ -1,21 +1,21 @@
 {
   "title": "云初令",
-  "at": "2026-12-11 06:00",
-  "fetchedAt": "2026-12-10T22:00:40.703Z",
-  "runs": 68,
+  "at": "2026-12-11 06:30",
+  "fetchedAt": "2026-12-10T22:30:40.087Z",
+  "runs": 69,
   "dy": [
     {
       "id": "dyRealTime",
       "name": "抖音剧集实时榜",
-      "label": "小时榜 03:00 - 04:00",
+      "label": "小时榜 04:00 - 05:00",
       "range": "2026-12-11 周五 — 2026-12-11 周五",
-      "active": "2026-12-11 04:00",
-      "version": 25957,
+      "active": "2026-12-11 05:00",
+      "version": 25958,
       "size": 20,
       "rank": 1,
-      "score": 80891089,
-      "wannaSee": 85549,
-      "comments": 5804,
+      "score": 80164477,
+      "wannaSee": 85562,
+      "comments": 5808,
       "episodes": 24,
       "actors": "虞书欣 / 张云龙 / 张天阳",
       "tags": "古装 复仇",
@@ -23,15 +23,15 @@
       "top": [
         {
           "title": "云初令",
-          "score": 80891089
+          "score": 80164477
         },
         {
           "title": "此刻的生活",
-          "score": 61759803
+          "score": 61149806
         },
         {
           "title": "两京十五日",
-          "score": 21250070
+          "score": 20989209
         }
       ]
     },
@@ -45,8 +45,8 @@
       "size": 20,
       "rank": 1,
       "score": 76447309,
-      "wannaSee": 85549,
-      "comments": 5804,
+      "wannaSee": 85562,
+      "comments": 5808,
       "episodes": 24,
       "actors": "虞书欣 / 张云龙 / 张天阳",
       "tags": "古装 复仇",
@@ -76,8 +76,8 @@
       "size": 20,
       "rank": 1,
       "score": 36509887,
-      "wannaSee": 85549,
-      "comments": 5804,
+      "wannaSee": 85564,
+      "comments": 5808,
       "episodes": 24,
       "actors": "虞书欣 / 张云龙 / 张天阳",
       "tags": "古装 复仇",
@@ -100,18 +100,31 @@
   ],
   "xhs": {
     "name": "小红书剧集榜",
-    "statDate": "",
-    "size": 0,
-    "rank": null,
-    "score": null,
-    "discuss": null,
-    "totalView": null,
-    "totalDiscuss": null,
-    "trend": "",
-    "rankDelta": null,
-    "actors": "",
-    "tags": "",
-    "top": []
+    "statDate": "2026-12-11",
+    "size": 10,
+    "rank": 1,
+    "score": 32776599,
+    "discuss": 292953,
+    "totalView": 642272870,
+    "totalDiscuss": 4273680,
+    "trend": "FLAT",
+    "rankDelta": 0,
+    "actors": "虞书欣",
+    "tags": "古装",
+    "top": [
+      {
+        "title": "云初令",
+        "score": 32776599
+      },
+      {
+        "title": "甄嬛传",
+        "score": 7989374
+      },
+      {
+        "title": "两京十五日",
+        "score": 5447004
+      }
+    ]
   },
   "hourly": [
     {
@@ -140,9 +153,9 @@
     },
     {
       "hour": "小时榜 04:00 - 05:00",
-      "at": "2026-12-09T23:00:34.274Z",
-      "rank": 2,
-      "score": 101859221
+      "at": "2026-12-10T22:30:40.087Z",
+      "rank": 1,
+      "score": 80164477
     },
     {
       "hour": "小时榜 05:00 - 06:00",
@@ -276,8 +289,8 @@
     },
     {
       "date": "2026-12-11",
-      "xhsRank": null,
-      "xhsScore": null,
+      "xhsRank": 1,
+      "xhsScore": 32776599,
       "dyDailyRank": 1,
       "dyDailyScore": 76447309
     }
