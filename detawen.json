@@ -1,11 +1,11 @@
 {
  "title": "云初令",
- "captured_at": "2026-12-10T08:30:44.688Z",
+ "captured_at": "2026-12-10T12:30:42.427Z",
  "stamp": {
   "real_date": "2026-12-10",
-  "real_time": "2026-12-10 16:30",
+  "real_time": "2026-12-10 20:30",
   "db_date": "2026-12-10",
-  "update_time": "2026-12-10 16:30"
+  "update_time": "2026-12-10 20:30"
  },
  "archive": {
   "earliest": "2018-08-06",
@@ -183,8 +183,8 @@
   ]
  },
  "paid": {
-  "date": "2026-12-08",
-  "update_time": "2026-12-09 18:34",
+  "date": "2026-12-09",
+  "update_time": "2026-12-10 17:28",
   "labels": [
    "观众包场",
    "云周边",
@@ -194,66 +194,92 @@
   "rows": [
    {
     "rank": 1,
+    "name": "云初令",
+    "daily": "1千万+",
+    "cumulative": "1千万+"
+   },
+   {
+    "rank": 2,
     "name": "此刻的生活",
     "daily": "200万+",
     "cumulative": "1千万+"
    },
    {
-    "rank": 2,
+    "rank": 3,
     "name": "疾风劲草",
     "daily": "100万+",
-    "cumulative": "300万+"
+    "cumulative": "500万+"
    },
    {
-    "rank": 3,
+    "rank": 4,
     "name": "多喜一家人",
     "daily": "10万+",
     "cumulative": "500万+"
    },
    {
-    "rank": 4,
+    "rank": 5,
     "name": "古乐风华录",
     "daily": "1万+",
     "cumulative": "500万+"
    },
    {
-    "rank": 5,
+    "rank": 6,
     "name": "不为人知的故事",
     "daily": "1万+",
     "cumulative": "100万+"
    },
    {
-    "rank": 6,
+    "rank": 7,
     "name": "十万狂花入梦来",
     "daily": "5千以下",
     "cumulative": "100万+"
    },
    {
-    "rank": 7,
+    "rank": 8,
     "name": "风生水起",
     "daily": "0",
     "cumulative": "10万+"
    },
    {
-    "rank": 8,
+    "rank": 9,
     "name": "第五名发家",
     "daily": "0",
     "cumulative": "10万+"
    },
    {
-    "rank": 9,
-    "name": "偶然回来的一天",
-    "daily": "0",
-    "cumulative": "1万+"
-   },
-   {
     "rank": 10,
-    "name": "你好我是警察",
+    "name": "偶然回来的一天",
     "daily": "0",
     "cumulative": "1万+"
    }
   ],
-  "mine": null
+  "mine": {
+   "rank": 1,
+   "daily": "1千万+",
+   "cumulative": "1千万+",
+   "parts": [
+    {
+     "name": "观众包场",
+     "level": "1千万+",
+     "blocks": 6
+    },
+    {
+     "name": "云周边",
+     "level": "1万+",
+     "blocks": 2
+    },
+    {
+     "name": "品牌广告",
+     "level": "10万+",
+     "blocks": 2
+    },
+    {
+     "name": "主创投入",
+     "level": "0",
+     "blocks": 0
+    }
+   ]
+  }
  },
  "series": [
   {
