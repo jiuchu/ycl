@@ -1,11 +1,11 @@
 {
  "title": "云初令",
- "captured_at": "2026-12-11T08:30:40.421Z",
+ "captured_at": "2026-12-11T12:30:47.713Z",
  "stamp": {
   "real_date": "2026-12-11",
-  "real_time": "2026-12-11 16:30",
+  "real_time": "2026-12-11 20:30",
   "db_date": "2026-12-11",
-  "update_time": "2026-12-11 16:30"
+  "update_time": "2026-12-11 20:30"
  },
  "archive": {
   "earliest": "2018-08-06",
@@ -16,20 +16,20 @@
   "onair": [
    {
     "rank": 1,
+    "name": "云初令",
+    "idx": 2.109,
+    "trend": "up"
+   },
+   {
+    "rank": 2,
     "name": "此刻的生活",
     "idx": 2.097,
     "trend": "up"
    },
    {
-    "rank": 2,
-    "name": "云初令",
-    "idx": 1.925,
-    "trend": "down"
-   },
-   {
     "rank": 3,
     "name": "疾风劲草",
-    "idx": 1.553,
+    "idx": 1.55,
     "trend": "down"
    },
    {
@@ -126,24 +126,24 @@
    },
    {
     "rank": 9,
-    "name": "金枝",
-    "idx": 0.407,
-    "trend": "down"
-   },
-   {
-    "rank": 10,
     "name": "第二十八年春",
     "idx": 0.407,
     "trend": "up"
+   },
+   {
+    "rank": 10,
+    "name": "金枝",
+    "idx": 0.407,
+    "trend": "down"
    }
   ]
  },
  "mine": {
   "d": null,
   "board": "onair",
-  "rank": 2,
-  "idx": 1.925,
-  "trend": "down",
+  "rank": 1,
+  "idx": 2.109,
+  "trend": "up",
   "platform": "爱奇艺",
   "tv": [],
   "web": [
@@ -153,38 +153,38 @@
    {
     "actor": "虞书欣",
     "role": "云初",
-    "contribute": 0.4823,
-    "yiren": 0.528
+    "contribute": 0.4438,
+    "yiren": 0.5691
    },
    {
     "actor": "张云龙",
     "role": "楚翊",
-    "contribute": 0.188,
-    "yiren": 0.7424
+    "contribute": 0.2291,
+    "yiren": 0.6091
    },
    {
     "actor": "张天阳",
     "role": "谢景玉",
-    "contribute": 0.103,
-    "yiren": 0.0184
+    "contribute": 0.1125,
+    "yiren": 0.3828
    },
    {
-    "actor": "徐百慧",
-    "role": "云母林氏",
-    "contribute": 0.0513,
-    "yiren": 0.5
+    "actor": "邵芸",
+    "role": "谢禾樱",
+    "contribute": 0.0432,
+    "yiren": 0.4748
    },
    {
     "actor": "黄海冰",
     "role": "云思麟",
-    "contribute": 0.04,
-    "yiren": 1
+    "contribute": 0.0428,
+    "yiren": 0.5755
    }
   ]
  },
  "paid": {
-  "date": "2026-12-09",
-  "update_time": "2026-12-10 17:28",
+  "date": "2026-12-10",
+  "update_time": "2026-12-11 18:13",
   "labels": [
    "观众包场",
    "云周边",
@@ -195,7 +195,7 @@
    {
     "rank": 1,
     "name": "云初令",
-    "daily": "1千万+",
+    "daily": "300万+",
     "cumulative": "1千万+"
    },
    {
@@ -230,48 +230,42 @@
    },
    {
     "rank": 7,
-    "name": "十万狂花入梦来",
-    "daily": "5千以下",
-    "cumulative": "100万+"
-   },
-   {
-    "rank": 8,
     "name": "风生水起",
     "daily": "0",
     "cumulative": "10万+"
    },
    {
-    "rank": 9,
+    "rank": 8,
     "name": "第五名发家",
     "daily": "0",
     "cumulative": "10万+"
    },
    {
-    "rank": 10,
-    "name": "偶然回来的一天",
+    "rank": 9,
+    "name": "你好我是警察",
     "daily": "0",
     "cumulative": "1万+"
    }
   ],
   "mine": {
    "rank": 1,
-   "daily": "1千万+",
+   "daily": "300万+",
    "cumulative": "1千万+",
    "parts": [
     {
      "name": "观众包场",
-     "level": "1千万+",
-     "blocks": 6
+     "level": "300万+",
+     "blocks": 4
     },
     {
      "name": "云周边",
-     "level": "1万+",
+     "level": "10万+",
      "blocks": 2
     },
     {
      "name": "品牌广告",
-     "level": "10万+",
-     "blocks": 2
+     "level": "50万+",
+     "blocks": 3
     },
     {
      "name": "主创投入",
@@ -373,9 +367,9 @@
   {
    "d": "2026-12-11",
    "board": "onair",
-   "rank": 2,
-   "idx": 1.925,
-   "trend": "down",
+   "rank": 1,
+   "idx": 2.109,
+   "trend": "up",
    "platform": "爱奇艺",
    "tv": [],
    "web": [
@@ -385,32 +379,32 @@
     {
      "actor": "虞书欣",
      "role": "云初",
-     "contribute": 0.4823,
-     "yiren": 0.528
+     "contribute": 0.4438,
+     "yiren": 0.5691
     },
     {
      "actor": "张云龙",
      "role": "楚翊",
-     "contribute": 0.188,
-     "yiren": 0.7424
+     "contribute": 0.2291,
+     "yiren": 0.6091
     },
     {
      "actor": "张天阳",
      "role": "谢景玉",
-     "contribute": 0.103,
-     "yiren": 0.0184
+     "contribute": 0.1125,
+     "yiren": 0.3828
     },
     {
-     "actor": "徐百慧",
-     "role": "云母林氏",
-     "contribute": 0.0513,
-     "yiren": 0.5
+     "actor": "邵芸",
+     "role": "谢禾樱",
+     "contribute": 0.0432,
+     "yiren": 0.4748
     },
     {
      "actor": "黄海冰",
      "role": "云思麟",
-     "contribute": 0.04,
-     "yiren": 1
+     "contribute": 0.0428,
+     "yiren": 0.5755
     }
    ]
   }

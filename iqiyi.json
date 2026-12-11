@@ -1,7 +1,7 @@
 {
  "title": "云初令",
  "qipuId": "5585179985456401",
- "captured_at": "2026-12-11T08:30:32.176Z",
+ "captured_at": "2026-12-11T12:30:39.265Z",
  "calendar": {
   "rows": [
    {
@@ -62,17 +62,17 @@
   "tail": "高能继续，敬请期待"
  },
  "progress": {
-  "update_status": "更新至7集/共24集",
+  "update_status": "更新至9集/共24集",
   "update_notification": "VIP会员每日18:00更新2集",
-  "display_update_notification": "非会员每日18:00更新",
-  "extra_tip": "8-24集待更新",
-  "ep_now": 7,
+  "display_update_notification": "非会员明日18:00更新",
+  "extra_tip": "10-24集待更新",
+  "ep_now": 9,
   "ep_total": 24,
   "total_episode": 24,
   "album_finish": false,
-  "heat": 9350,
+  "heat": 9592,
   "publish_date": "2026-12-11 15:51"
  },
- "reserve": 2320376,
+ "reserve": 2319803,
  "errors": []
 }
