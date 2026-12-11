@@ -1,7 +1,7 @@
 {
  "title": "云初令",
  "qipuId": "5585179985456401",
- "captured_at": "2026-12-11T06:44:43.490Z",
+ "captured_at": "2026-12-11T08:30:32.176Z",
  "calendar": {
   "rows": [
    {
@@ -70,9 +70,9 @@
   "ep_total": 24,
   "total_episode": 24,
   "album_finish": false,
-  "heat": 9381,
-  "publish_date": "2026-12-10 20:15"
+  "heat": 9350,
+  "publish_date": "2026-12-11 15:51"
  },
- "reserve": 2320505,
+ "reserve": 2320376,
  "errors": []
 }
