@@ -1,11 +1,11 @@
 {
  "title": "云初令",
- "captured_at": "2026-12-11T12:30:47.713Z",
+ "captured_at": "2026-12-12T00:30:40.782Z",
  "stamp": {
-  "real_date": "2026-12-11",
-  "real_time": "2026-12-11 20:30",
+  "real_date": "2026-12-12",
+  "real_time": "2026-12-12 08:30",
   "db_date": "2026-12-11",
-  "update_time": "2026-12-11 20:30"
+  "update_time": "2026-12-12 08:30"
  },
  "archive": {
   "earliest": "2018-08-06",
@@ -126,15 +126,15 @@
    },
    {
     "rank": 9,
-    "name": "第二十八年春",
-    "idx": 0.407,
-    "trend": "up"
-   },
-   {
-    "rank": 10,
     "name": "金枝",
     "idx": 0.407,
     "trend": "down"
+   },
+   {
+    "rank": 10,
+    "name": "第二十八年春",
+    "idx": 0.407,
+    "trend": "up"
    }
   ]
  },
@@ -366,6 +366,50 @@
   },
   {
    "d": "2026-12-11",
+   "board": "onair",
+   "rank": 1,
+   "idx": 2.109,
+   "trend": "up",
+   "platform": "爱奇艺",
+   "tv": [],
+   "web": [
+    "爱奇艺"
+   ],
+   "roles": [
+    {
+     "actor": "虞书欣",
+     "role": "云初",
+     "contribute": 0.4438,
+     "yiren": 0.5691
+    },
+    {
+     "actor": "张云龙",
+     "role": "楚翊",
+     "contribute": 0.2291,
+     "yiren": 0.6091
+    },
+    {
+     "actor": "张天阳",
+     "role": "谢景玉",
+     "contribute": 0.1125,
+     "yiren": 0.3828
+    },
+    {
+     "actor": "邵芸",
+     "role": "谢禾樱",
+     "contribute": 0.0432,
+     "yiren": 0.4748
+    },
+    {
+     "actor": "黄海冰",
+     "role": "云思麟",
+     "contribute": 0.0428,
+     "yiren": 0.5755
+    }
+   ]
+  },
+  {
+   "d": "2026-12-12",
    "board": "onair",
    "rank": 1,
    "idx": 2.109,
