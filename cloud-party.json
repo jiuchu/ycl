@@ -1,6 +1,6 @@
 {
  "rc": 0,
- "at": "2026-12-13 12:30",
+ "at": "2026-12-13 13:20",
  "drama": "d_9556bc614246455d",
  "title": "云初令",
  "platform": "iqiyi",
@@ -8,17 +8,17 @@
  "activityCode": "a4f4ae57fcc0e088",
  "note": "爱奇艺云包场频道自动发现",
  "now": {
-  "totalSeats": 620172,
-  "availableSeats": 9357,
-  "bookerCount": 1799,
-  "addonSeats": 349042,
-  "estimatedAmount": 18605160,
+  "totalSeats": 620183,
+  "availableSeats": 9364,
+  "bookerCount": 1800,
+  "addonSeats": 349043,
+  "estimatedAmount": 18605490,
   "unitPrice": 30,
-  "delta1h": 8107,
-  "delta24h": 35126,
+  "delta1h": 8112,
+  "delta24h": 35134,
   "isPartial": false,
   "conditionSummary": "观看正片满 6~30 分钟可领 · 爱奇艺VIP月卡",
-  "capturedAt": "2026-12-13T04:25:00+00:00"
+  "capturedAt": "2026-12-13T05:00:00+00:00"
  },
  "areas": [
   {
@@ -58,10 +58,10 @@
   },
   {
    "name": "公开包场区",
-   "seats": 537156,
-   "available": 9357,
-   "bookers": 1736,
-   "addonSeats": 343751
+   "seats": 537167,
+   "available": 9364,
+   "bookers": 1737,
+   "addonSeats": 343752
   }
  ],
  "topBookers": [
@@ -152,38 +152,6 @@
  ],
  "todaySessions": [
   {
-   "key": "20261213000454820356008673",
-   "area": "公开包场区",
-   "booker": "hhhhhhl、",
-   "start": "2026-12-13T12:00:00+08:00",
-   "status": "open",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261213010130237772008673",
-   "area": "公开包场区",
-   "booker": "蔷薇战神🤞",
-   "start": "2026-12-13T12:00:00+08:00",
-   "status": "open",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261213033716962762008676",
-   "area": "公开包场区",
-   "booker": "巴拉小魔仙@",
-   "start": "2026-12-13T12:00:00+08:00",
-   "status": "open",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261213044817244436008672",
-   "area": "公开包场区",
-   "booker": "林叙儿大可爱",
-   "start": "2026-12-13T12:00:00+08:00",
-   "status": "open",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
    "key": "20261208213306416979008672",
    "area": "公开包场区",
    "booker": "社交恐惧郑先生",
@@ -195,6 +163,14 @@
    "key": "20261213094159189305008677",
    "area": "公开包场区",
    "booker": "Fansgogo泛光文创",
+   "start": "2026-12-13T18:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261213124636436707008672",
+   "area": "公开包场区",
+   "booker": "Summer. Gu",
    "start": "2026-12-13T18:00:00+08:00",
    "status": "upcoming",
    "reward": "爱奇艺VIP月卡"
@@ -304,29 +280,39 @@
    "reward": "爱奇艺VIP月卡"
   },
   {
-   "key": "20261213081656074720008677",
+   "key": "20261213000454820356008673",
    "area": "公开包场区",
-   "booker": "后伟楠🌻",
+   "booker": "hhhhhhl、",
+   "start": "2026-12-13T12:00:00+08:00",
+   "status": "sold_out",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261213010130237772008673",
+   "area": "公开包场区",
+   "booker": "蔷薇战神🤞",
+   "start": "2026-12-13T12:00:00+08:00",
+   "status": "sold_out",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261213033716962762008676",
+   "area": "公开包场区",
+   "booker": "巴拉小魔仙@",
+   "start": "2026-12-13T12:00:00+08:00",
+   "status": "sold_out",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261213044817244436008672",
+   "area": "公开包场区",
+   "booker": "林叙儿大可爱",
    "start": "2026-12-13T12:00:00+08:00",
    "status": "sold_out",
    "reward": "爱奇艺VIP月卡"
   }
  ],
  "series": [
-  {
-   "t": "2026-12-10T04:45:00+00:00",
-   "seats": 521786,
-   "available": 135025,
-   "bookers": 1528,
-   "amount": 15653580
-  },
-  {
-   "t": "2026-12-10T05:15:00+00:00",
-   "seats": 521811,
-   "available": 135023,
-   "bookers": 1534,
-   "amount": 15654330
-  },
   {
    "t": "2026-12-10T05:50:00+00:00",
    "seats": 521822,
@@ -1271,6 +1257,13 @@
    "available": 9357,
    "bookers": 1799,
    "amount": 18605160
+  },
+  {
+   "t": "2026-12-13T05:00:00+00:00",
+   "seats": 620183,
+   "available": 9364,
+   "bookers": 1800,
+   "amount": 18605490
   }
  ],
  "days": [
@@ -1316,11 +1309,11 @@
   },
   {
    "d": "2026-12-13",
-   "t": "2026-12-13T04:25:00+00:00",
-   "seats": 620172,
-   "available": 9357,
-   "bookers": 1799,
-   "amount": 18605160
+   "t": "2026-12-13T05:00:00+00:00",
+   "seats": 620183,
+   "available": 9364,
+   "bookers": 1800,
+   "amount": 18605490
   }
  ],
  "seriesKeepDays": 3
