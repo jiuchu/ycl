@@ -1,51 +1,51 @@
 {
   "name": "云初令",
   "nameId": 8759378,
-  "at": "2026-12-13 13:20",
+  "at": "2026-12-13 16:30",
   "atDay": "2026-12-13",
-  "fetchedAt": "2026-12-13T05:20:05.868Z",
-  "runs": 18,
+  "fetchedAt": "2026-12-13T08:30:42.015Z",
+  "runs": 19,
   "board": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "size": 30,
     "inBoard": true
   },
   "inBoard": true,
   "latest": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "rank": 2,
-    "share": 19.5,
+    "share": 21.1,
     "level": "",
-    "occurDays": 3,
+    "occurDays": 4,
     "dayPlatform": "iqiyi",
     "nameId": 8759378,
     "ep": {
       "max": 24,
-      "notvip": 9
+      "notvip": 11
     }
   },
   "stage": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "bands": {
       "A": {
         "min": 785856,
         "max": 3534301
       },
       "A+": {
-        "min": 3565167,
+        "min": 3560243,
         "max": 9708590
       },
       "B": {
-        "min": 46141,
-        "max": 261168
+        "min": 42371,
+        "max": 255302
       },
       "B+": {
-        "min": 268642,
+        "min": 261168,
         "max": 771992
       },
       "C": {
         "min": 10,
-        "max": 43600
+        "max": 42219
       },
       "S": {
         "min": 9802982,
@@ -99,6 +99,20 @@
         "notvip": 9
       },
       "at": "2026-12-12 16:30"
+    },
+    {
+      "date": "2026-12-12",
+      "rank": 2,
+      "share": 21.1,
+      "level": "",
+      "occurDays": 4,
+      "dayPlatform": "iqiyi",
+      "nameId": 8759378,
+      "ep": {
+        "max": 24,
+        "notvip": 11
+      },
+      "at": "2026-12-13 16:30"
     }
   ],
   "fixes": []
