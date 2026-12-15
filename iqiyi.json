@@ -1,7 +1,7 @@
 {
  "title": "云初令",
  "qipuId": "5585179985456401",
- "captured_at": "2026-12-15T00:30:41.797Z",
+ "captured_at": "2026-12-15T04:30:34.409Z",
  "calendar": {
   "rows": [
    {
@@ -57,22 +57,211 @@
     "nonVip": "",
     "stopped": false,
     "stopReason": ""
+   },
+   {
+    "date": "2026-12-15",
+    "label": "12月15日",
+    "week": "周二",
+    "vip": "16-17",
+    "nonVip": "",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-16",
+    "label": "12月16日",
+    "week": "周三",
+    "vip": "18-19",
+    "nonVip": "7",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-17",
+    "label": "12月17日",
+    "week": "周四",
+    "vip": "20-21",
+    "nonVip": "8",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-18",
+    "label": "12月18日",
+    "week": "周五",
+    "vip": "",
+    "nonVip": "9",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-19",
+    "label": "12月19日",
+    "week": "周六",
+    "vip": "",
+    "nonVip": "10",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-20",
+    "label": "12月20日",
+    "week": "周日",
+    "vip": "",
+    "nonVip": "11",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-21",
+    "label": "12月21日",
+    "week": "周一",
+    "vip": "22",
+    "nonVip": "",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-22",
+    "label": "12月22日",
+    "week": "周二",
+    "vip": "23",
+    "nonVip": "",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-23",
+    "label": "12月23日",
+    "week": "周三",
+    "vip": "24",
+    "nonVip": "12",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-24",
+    "label": "12月24日",
+    "week": "周四",
+    "vip": "",
+    "nonVip": "13",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-25",
+    "label": "12月25日",
+    "week": "周五",
+    "vip": "",
+    "nonVip": "14",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-26",
+    "label": "12月26日",
+    "week": "周六",
+    "vip": "",
+    "nonVip": "15",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-27",
+    "label": "12月27日",
+    "week": "周日",
+    "vip": "",
+    "nonVip": "16",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-30",
+    "label": "12月30日",
+    "week": "周三",
+    "vip": "",
+    "nonVip": "17",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2026-12-31",
+    "label": "12月31日",
+    "week": "周四",
+    "vip": "",
+    "nonVip": "18",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2027-01-01",
+    "label": "2027年1月1日",
+    "week": "周五",
+    "vip": "",
+    "nonVip": "19",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2027-01-02",
+    "label": "2027年1月2日",
+    "week": "周六",
+    "vip": "",
+    "nonVip": "20",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2027-01-03",
+    "label": "2027年1月3日",
+    "week": "周日",
+    "vip": "",
+    "nonVip": "21",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2027-01-06",
+    "label": "2027年1月6日",
+    "week": "周三",
+    "vip": "",
+    "nonVip": "22",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2027-01-07",
+    "label": "2027年1月7日",
+    "week": "周四",
+    "vip": "",
+    "nonVip": "23",
+    "stopped": false,
+    "stopReason": ""
+   },
+   {
+    "date": "2027-01-08",
+    "label": "2027年1月8日",
+    "week": "周五",
+    "vip": "",
+    "nonVip": "24",
+    "stopped": false,
+    "stopReason": ""
    }
   ],
-  "tail": "高能继续，敬请期待"
+  "tail": ""
  },
  "progress": {
   "update_status": "更新至15集/共24集",
-  "update_notification": "VIP会员每日18:00更新2集",
-  "display_update_notification": "VIP会员每日18:00更新2集",
+  "update_notification": "VIP会员每日18:00更新，12月18日-12月20日VIP会员停更",
+  "display_update_notification": "非会员明日18:00更新",
   "extra_tip": "16-24集待更新",
   "ep_now": 15,
   "ep_total": 24,
   "total_episode": 24,
   "album_finish": false,
-  "heat": 9220,
-  "publish_date": "2026-12-14 19:17"
+  "heat": 9438,
+  "publish_date": "2026-12-15 10:55"
  },
- "reserve": 2315674,
+ "reserve": 2315548,
  "errors": []
 }
