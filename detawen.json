@@ -1,11 +1,11 @@
 {
  "title": "云初令",
- "captured_at": "2026-12-16T12:30:40.204Z",
+ "captured_at": "2026-12-16T21:52:36.729Z",
  "stamp": {
-  "real_date": "2026-12-16",
-  "real_time": "2026-12-16 20:30",
+  "real_date": "2026-12-17",
+  "real_time": "2026-12-17 05:52",
   "db_date": "2026-12-16",
-  "update_time": "2026-12-16 20:30"
+  "update_time": "2026-12-17 05:52"
  },
  "archive": {
   "earliest": "2018-08-06",
@@ -96,21 +96,21 @@
    },
    {
     "rank": 4,
+    "name": "浮生",
+    "idx": 0.373,
+    "trend": "flat"
+   },
+   {
+    "rank": 5,
     "name": "告别信",
     "idx": 0.373,
     "trend": "down"
    },
    {
-    "rank": 5,
+    "rank": 6,
     "name": "铁证",
     "idx": 0.373,
     "trend": "up"
-   },
-   {
-    "rank": 6,
-    "name": "浮生",
-    "idx": 0.373,
-    "trend": "flat"
    },
    {
     "rank": 7,
@@ -586,6 +586,50 @@
   },
   {
    "d": "2026-12-16",
+   "board": "onair",
+   "rank": 1,
+   "idx": 2.253,
+   "trend": "up",
+   "platform": "爱奇艺",
+   "tv": [],
+   "web": [
+    "爱奇艺"
+   ],
+   "roles": [
+    {
+     "actor": "虞书欣",
+     "role": "云初",
+     "contribute": 0.4402,
+     "yiren": 0.5595
+    },
+    {
+     "actor": "张云龙",
+     "role": "楚翊",
+     "contribute": 0.2219,
+     "yiren": 0.6325
+    },
+    {
+     "actor": "张天阳",
+     "role": "谢景玉",
+     "contribute": 0.0942,
+     "yiren": 0.4707
+    },
+    {
+     "actor": "徐百慧",
+     "role": "云母林氏",
+     "contribute": 0.0528,
+     "yiren": 0.6778
+    },
+    {
+     "actor": "邵芸",
+     "role": "谢禾樱",
+     "contribute": 0.0481,
+     "yiren": 0.5079
+    }
+   ]
+  },
+  {
+   "d": "2026-12-17",
    "board": "onair",
    "rank": 1,
    "idx": 2.253,
