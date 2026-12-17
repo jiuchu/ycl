@@ -1,11 +1,11 @@
 {
  "title": "云初令",
- "captured_at": "2026-12-17T12:30:48.604Z",
+ "captured_at": "2026-12-17T18:34:28.570Z",
  "stamp": {
-  "real_date": "2026-12-17",
-  "real_time": "2026-12-17 20:30",
+  "real_date": "2026-12-18",
+  "real_time": "2026-12-18 02:34",
   "db_date": "2026-12-17",
-  "update_time": "2026-12-17 20:30"
+  "update_time": "2026-12-18 02:34"
  },
  "archive": {
   "earliest": "2018-08-06",
@@ -630,6 +630,50 @@
   },
   {
    "d": "2026-12-17",
+   "board": "onair",
+   "rank": 1,
+   "idx": 1.973,
+   "trend": "down",
+   "platform": "爱奇艺",
+   "tv": [],
+   "web": [
+    "爱奇艺"
+   ],
+   "roles": [
+    {
+     "actor": "虞书欣",
+     "role": "云初",
+     "contribute": 0.49,
+     "yiren": 0.566
+    },
+    {
+     "actor": "张云龙",
+     "role": "楚翊",
+     "contribute": 0.1981,
+     "yiren": 0.5804
+    },
+    {
+     "actor": "张天阳",
+     "role": "谢景玉",
+     "contribute": 0.0944,
+     "yiren": 0.548
+    },
+    {
+     "actor": "徐百慧",
+     "role": "云母林氏",
+     "contribute": 0.0459,
+     "yiren": 0.7133
+    },
+    {
+     "actor": "邵芸",
+     "role": "谢禾樱",
+     "contribute": 0.0454,
+     "yiren": 0.4688
+    }
+   ]
+  },
+  {
+   "d": "2026-12-18",
    "board": "onair",
    "rank": 1,
    "idx": 1.973,
