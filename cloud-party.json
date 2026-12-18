@@ -1,6 +1,6 @@
 {
  "rc": 0,
- "at": "2026-12-18 08:30",
+ "at": "2026-12-18 12:30",
  "drama": "d_9556bc614246455d",
  "title": "云初令",
  "platform": "iqiyi",
@@ -8,25 +8,25 @@
  "activityCode": "a4f4ae57fcc0e088",
  "note": "爱奇艺云包场频道自动发现",
  "now": {
-  "totalSeats": 775383,
-  "availableSeats": 132,
-  "bookerCount": 2334,
-  "addonSeats": 353997,
-  "estimatedAmount": 23261490,
+  "totalSeats": 775428,
+  "availableSeats": 143,
+  "bookerCount": 2337,
+  "addonSeats": 354035,
+  "estimatedAmount": 23262840,
   "unitPrice": 30,
-  "delta1h": 0,
-  "delta24h": 55728,
+  "delta1h": 8,
+  "delta24h": 19945,
   "isPartial": false,
   "conditionSummary": "观看正片满 6~30 分钟可领 · 爱奇艺VIP月卡",
-  "capturedAt": "2026-12-18T00:15:00+00:00"
+  "capturedAt": "2026-12-18T04:25:00+00:00"
  },
  "areas": [
   {
    "name": "这一世夺回一切",
-   "seats": 16348,
+   "seats": 16376,
    "available": 0,
    "bookers": 2,
-   "addonSeats": 1348
+   "addonSeats": 1376
   },
   {
    "name": "两位大人又争又抢",
@@ -51,16 +51,16 @@
   },
   {
    "name": "亲友团",
-   "seats": 89850,
-   "available": 100,
+   "seats": 89860,
+   "available": 110,
    "bookers": 62,
-   "addonSeats": 7948
+   "addonSeats": 7958
   },
   {
    "name": "公开包场区",
-   "seats": 640021,
-   "available": 32,
-   "bookers": 2227,
+   "seats": 640028,
+   "available": 33,
+   "bookers": 2230,
    "addonSeats": 344562
   }
  ],
@@ -156,15 +156,7 @@
    "area": "亲友团",
    "booker": "麦子YOUNGSTUDIO",
    "start": "2026-12-18T12:00:00+08:00",
-   "status": "upcoming",
-   "reward": "爱奇艺VIP月卡"
-  },
-  {
-   "key": "20261217023018965179008692",
-   "area": "公开包场区",
-   "booker": "丹哈哈哈哈哈",
-   "start": "2026-12-18T12:00:00+08:00",
-   "status": "upcoming",
+   "status": "open",
    "reward": "爱奇艺VIP月卡"
   },
   {
@@ -172,7 +164,7 @@
    "area": "公开包场区",
    "booker": "yunaaaaaa_418",
    "start": "2026-12-18T12:00:00+08:00",
-   "status": "upcoming",
+   "status": "open",
    "reward": "爱奇艺VIP月卡"
   },
   {
@@ -180,7 +172,7 @@
    "area": "公开包场区",
    "booker": "璐璐璐芳不是鹿花",
    "start": "2026-12-18T12:00:00+08:00",
-   "status": "upcoming",
+   "status": "open",
    "reward": "爱奇艺VIP月卡"
   },
   {
@@ -188,7 +180,7 @@
    "area": "公开包场区",
    "booker": "家里有只萌欣欣",
    "start": "2026-12-18T12:00:00+08:00",
-   "status": "upcoming",
+   "status": "open",
    "reward": "爱奇艺VIP月卡"
   },
   {
@@ -196,7 +188,7 @@
    "area": "公开包场区",
    "booker": "悖论罪上",
    "start": "2026-12-18T12:00:00+08:00",
-   "status": "upcoming",
+   "status": "open",
    "reward": "爱奇艺VIP月卡"
   },
   {
@@ -204,6 +196,22 @@
    "area": "公开包场区",
    "booker": "魔法美女郭德纲",
    "start": "2026-12-18T12:30:00+08:00",
+   "status": "open",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261218120647003536008690",
+   "area": "公开包场区",
+   "booker": "桂宝哇666",
+   "start": "2026-12-18T12:30:00+08:00",
+   "status": "open",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261218121325207050008690",
+   "area": "公开包场区",
+   "booker": "🐏支持云初令",
+   "start": "2026-12-18T13:00:00+08:00",
    "status": "upcoming",
    "reward": "爱奇艺VIP月卡"
   },
@@ -225,6 +233,14 @@
   },
   {
    "key": "20261218005344137893008676",
+   "area": "公开包场区",
+   "booker": "用户@17df72dc413e80",
+   "start": "2026-12-18T18:00:00+08:00",
+   "status": "upcoming",
+   "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261218083249541204008690",
    "area": "公开包场区",
    "booker": "用户@17df72dc413e80",
    "start": "2026-12-18T18:00:00+08:00",
@@ -254,58 +270,17 @@
    "start": "2026-12-18T20:00:00+08:00",
    "status": "upcoming",
    "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261217023018965179008692",
+   "area": "公开包场区",
+   "booker": "丹哈哈哈哈哈",
+   "start": "2026-12-18T12:00:00+08:00",
+   "status": "sold_out",
+   "reward": "爱奇艺VIP月卡"
   }
  ],
  "series": [
-  {
-   "t": "2026-12-15T01:05:00+00:00",
-   "seats": 633160,
-   "available": 2199,
-   "bookers": 1880,
-   "amount": 18994800
-  },
-  {
-   "t": "2026-12-15T01:35:00+00:00",
-   "seats": 633183,
-   "available": 2222,
-   "bookers": 1881,
-   "amount": 18995490
-  },
-  {
-   "t": "2026-12-15T02:05:00+00:00",
-   "seats": 634208,
-   "available": 3244,
-   "bookers": 1885,
-   "amount": 19026240
-  },
-  {
-   "t": "2026-12-15T02:35:00+00:00",
-   "seats": 634224,
-   "available": 3260,
-   "bookers": 1890,
-   "amount": 19026720
-  },
-  {
-   "t": "2026-12-15T03:10:00+00:00",
-   "seats": 634235,
-   "available": 3271,
-   "bookers": 1890,
-   "amount": 19027050
-  },
-  {
-   "t": "2026-12-15T03:40:00+00:00",
-   "seats": 634256,
-   "available": 3282,
-   "bookers": 1891,
-   "amount": 19027680
-  },
-  {
-   "t": "2026-12-15T04:10:00+00:00",
-   "seats": 634283,
-   "available": 3309,
-   "bookers": 1897,
-   "amount": 19028490
-  },
   {
    "t": "2026-12-15T04:40:00+00:00",
    "seats": 635766,
@@ -1215,6 +1190,62 @@
    "available": 132,
    "bookers": 2334,
    "amount": 23261490
+  },
+  {
+   "t": "2026-12-18T00:45:00+00:00",
+   "seats": 775385,
+   "available": 134,
+   "bookers": 2335,
+   "amount": 23261550
+  },
+  {
+   "t": "2026-12-18T01:15:00+00:00",
+   "seats": 775410,
+   "available": 140,
+   "bookers": 2335,
+   "amount": 23262300
+  },
+  {
+   "t": "2026-12-18T01:45:00+00:00",
+   "seats": 775410,
+   "available": 134,
+   "bookers": 2335,
+   "amount": 23262300
+  },
+  {
+   "t": "2026-12-18T02:20:00+00:00",
+   "seats": 775410,
+   "available": 134,
+   "bookers": 2335,
+   "amount": 23262300
+  },
+  {
+   "t": "2026-12-18T02:50:00+00:00",
+   "seats": 775410,
+   "available": 134,
+   "bookers": 2335,
+   "amount": 23262300
+  },
+  {
+   "t": "2026-12-18T03:20:00+00:00",
+   "seats": 775420,
+   "available": 144,
+   "bookers": 2335,
+   "amount": 23262600
+  },
+  {
+   "t": "2026-12-18T03:55:00+00:00",
+   "seats": 775423,
+   "available": 144,
+   "bookers": 2335,
+   "amount": 23262690
+  },
+  {
+   "t": "2026-12-18T04:25:00+00:00",
+   "seats": 775428,
+   "available": 143,
+   "bookers": 2337,
+   "amount": 23262840
   }
  ],
  "days": [
@@ -1300,11 +1331,11 @@
   },
   {
    "d": "2026-12-18",
-   "t": "2026-12-18T00:15:00+00:00",
-   "seats": 775383,
-   "available": 132,
-   "bookers": 2334,
-   "amount": 23261490
+   "t": "2026-12-18T04:25:00+00:00",
+   "seats": 775428,
+   "available": 143,
+   "bookers": 2337,
+   "amount": 23262840
   }
  ],
  "seriesKeepDays": 3
