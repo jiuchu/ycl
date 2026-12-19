@@ -1,6 +1,6 @@
 {
  "rc": 0,
- "at": "2026-12-19 16:30",
+ "at": "2026-12-19 20:30",
  "drama": "d_9556bc614246455d",
  "title": "云初令",
  "platform": "iqiyi",
@@ -8,25 +8,25 @@
  "activityCode": "a4f4ae57fcc0e088",
  "note": "爱奇艺云包场频道自动发现",
  "now": {
-  "totalSeats": 775465,
+  "totalSeats": 775471,
   "availableSeats": 0,
-  "bookerCount": 2341,
-  "addonSeats": 354061,
-  "estimatedAmount": 23263950,
+  "bookerCount": 2342,
+  "addonSeats": 354062,
+  "estimatedAmount": 23264130,
   "unitPrice": 30,
   "delta1h": 0,
-  "delta24h": 34,
+  "delta24h": 18,
   "isPartial": false,
   "conditionSummary": "观看正片满 6~30 分钟可领 · 爱奇艺VIP月卡",
-  "capturedAt": "2026-12-19T08:15:00+00:00"
+  "capturedAt": "2026-12-19T12:00:00+00:00"
  },
  "areas": [
   {
    "name": "这一世夺回一切",
-   "seats": 16401,
+   "seats": 16402,
    "available": 0,
    "bookers": 2,
-   "addonSeats": 1401
+   "addonSeats": 1402
   },
   {
    "name": "两位大人又争又抢",
@@ -58,9 +58,9 @@
   },
   {
    "name": "公开包场区",
-   "seats": 640040,
+   "seats": 640045,
    "available": 0,
-   "bookers": 2234,
+   "bookers": 2235,
    "addonSeats": 344563
   }
  ],
@@ -158,58 +158,17 @@
    "start": "2026-12-19T15:00:00+08:00",
    "status": "sold_out",
    "reward": "爱奇艺VIP月卡"
+  },
+  {
+   "key": "20261219173743592844008670",
+   "area": "公开包场区",
+   "booker": "蛋糕卷儿🎊",
+   "start": "2026-12-19T19:30:00+08:00",
+   "status": "sold_out",
+   "reward": "爱奇艺VIP月卡"
   }
  ],
  "series": [
-  {
-   "t": "2026-12-16T08:55:00+00:00",
-   "seats": 696382,
-   "available": 55569,
-   "bookers": 2105,
-   "amount": 20891460
-  },
-  {
-   "t": "2026-12-16T09:25:00+00:00",
-   "seats": 696502,
-   "available": 55585,
-   "bookers": 2110,
-   "amount": 20895060
-  },
-  {
-   "t": "2026-12-16T10:00:00+00:00",
-   "seats": 703966,
-   "available": 65896,
-   "bookers": 2123,
-   "amount": 21118980
-  },
-  {
-   "t": "2026-12-16T10:30:00+00:00",
-   "seats": 707226,
-   "available": 60918,
-   "bookers": 2128,
-   "amount": 21216780
-  },
-  {
-   "t": "2026-12-16T11:00:00+00:00",
-   "seats": 707445,
-   "available": 55994,
-   "bookers": 2133,
-   "amount": 21223350
-  },
-  {
-   "t": "2026-12-16T11:35:00+00:00",
-   "seats": 708934,
-   "available": 52589,
-   "bookers": 2147,
-   "amount": 21268020
-  },
-  {
-   "t": "2026-12-16T12:05:00+00:00",
-   "seats": 711456,
-   "available": 50219,
-   "bookers": 2166,
-   "amount": 21343680
-  },
   {
    "t": "2026-12-16T12:35:00+00:00",
    "seats": 711508,
@@ -1119,6 +1078,55 @@
    "available": 0,
    "bookers": 2341,
    "amount": 23263950
+  },
+  {
+   "t": "2026-12-19T08:50:00+00:00",
+   "seats": 775465,
+   "available": 0,
+   "bookers": 2341,
+   "amount": 23263950
+  },
+  {
+   "t": "2026-12-19T09:20:00+00:00",
+   "seats": 775466,
+   "available": 0,
+   "bookers": 2341,
+   "amount": 23263980
+  },
+  {
+   "t": "2026-12-19T09:50:00+00:00",
+   "seats": 775471,
+   "available": 5,
+   "bookers": 2342,
+   "amount": 23264130
+  },
+  {
+   "t": "2026-12-19T10:25:00+00:00",
+   "seats": 775471,
+   "available": 5,
+   "bookers": 2342,
+   "amount": 23264130
+  },
+  {
+   "t": "2026-12-19T10:55:00+00:00",
+   "seats": 775471,
+   "available": 5,
+   "bookers": 2342,
+   "amount": 23264130
+  },
+  {
+   "t": "2026-12-19T11:25:00+00:00",
+   "seats": 775471,
+   "available": 5,
+   "bookers": 2342,
+   "amount": 23264130
+  },
+  {
+   "t": "2026-12-19T12:00:00+00:00",
+   "seats": 775471,
+   "available": 0,
+   "bookers": 2342,
+   "amount": 23264130
   }
  ],
  "days": [
@@ -1212,11 +1220,11 @@
   },
   {
    "d": "2026-12-19",
-   "t": "2026-12-19T08:15:00+00:00",
-   "seats": 775465,
+   "t": "2026-12-19T12:00:00+00:00",
+   "seats": 775471,
    "available": 0,
-   "bookers": 2341,
-   "amount": 23263950
+   "bookers": 2342,
+   "amount": 23264130
   }
  ],
  "seriesKeepDays": 3
