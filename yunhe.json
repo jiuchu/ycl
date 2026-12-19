@@ -1,22 +1,22 @@
 {
   "name": "云初令",
   "nameId": 8759378,
-  "at": "2026-12-19 14:43",
+  "at": "2026-12-19 16:30",
   "atDay": "2026-12-19",
-  "fetchedAt": "2026-12-19T06:43:56.190Z",
-  "runs": 51,
+  "fetchedAt": "2026-12-19T08:30:46.051Z",
+  "runs": 52,
   "board": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "size": 30,
     "inBoard": true
   },
   "inBoard": true,
   "latest": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "rank": 1,
-    "share": 25.3,
+    "share": 20.4,
     "level": "S+",
-    "occurDays": 9,
+    "occurDays": 10,
     "dayPlatform": "iqiyi",
     "nameId": 8759378,
     "ep": {
@@ -25,14 +25,14 @@
     }
   },
   "stage": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "bands": {
       "A": {
         "min": 768735,
-        "max": 3235416
+        "max": 3361792
       },
       "A+": {
-        "min": 3361792,
+        "min": 3534301,
         "max": 9231431
       },
       "B": {
@@ -192,18 +192,34 @@
     },
     {
       "date": "2026-12-17",
-      "rank": 1,
-      "share": 25.3,
+      "rank": null,
+      "share": null,
       "level": "S+",
-      "occurDays": 9,
+      "nameId": 8759378,
+      "at": "2026-12-19 16:30",
+      "revisedAt": "2026-12-19 16:30"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": null,
+      "share": null,
+      "level": "S+",
+      "nameId": 8759378,
+      "at": "2026-12-19 16:30"
+    },
+    {
+      "date": "2026-12-18",
+      "rank": 1,
+      "share": 20.4,
+      "level": "S+",
+      "occurDays": 10,
       "dayPlatform": "iqiyi",
       "nameId": 8759378,
       "ep": {
         "max": 24,
         "notvip": 24
       },
-      "at": "2026-12-19 14:43",
-      "revisedAt": "2026-12-19 14:43"
+      "at": "2026-12-19 16:30"
     }
   ],
   "fixes": [
@@ -506,6 +522,12 @@
       "from": "null/S+",
       "to": "25.3/S+",
       "at": "2026-12-19 14:43"
+    },
+    {
+      "date": "2026-12-17",
+      "from": "25.3/S+",
+      "to": "null/S+",
+      "at": "2026-12-19 16:30"
     }
   ]
 }

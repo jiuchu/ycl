@@ -1,11 +1,11 @@
 {
  "title": "云初令",
- "captured_at": "2026-12-19T06:43:55.226Z",
+ "captured_at": "2026-12-19T08:30:44.608Z",
  "stamp": {
   "real_date": "2026-12-19",
-  "real_time": "2026-12-19 14:43",
+  "real_time": "2026-12-19 16:30",
   "db_date": "2026-12-19",
-  "update_time": "2026-12-19 14:43"
+  "update_time": "2026-12-19 16:30"
  },
  "archive": {
   "earliest": "2018-08-06",
@@ -17,7 +17,7 @@
    {
     "rank": 1,
     "name": "云初令",
-    "idx": 1.784,
+    "idx": 1.884,
     "trend": "down"
    },
    {
@@ -40,38 +40,38 @@
    },
    {
     "rank": 5,
+    "name": "古乐风华录",
+    "idx": 1.459,
+    "trend": "up"
+   },
+   {
+    "rank": 6,
     "name": "隐瞒之事",
     "idx": 1.437,
     "trend": "down"
    },
    {
-    "rank": 6,
+    "rank": 7,
     "name": "两京十五日",
     "idx": 1.432,
     "trend": "flat"
    },
    {
-    "rank": 7,
+    "rank": 8,
     "name": "广州风云",
     "idx": 1.329,
     "trend": "up"
    },
    {
-    "rank": 8,
+    "rank": 9,
     "name": "疾风劲草",
     "idx": 1.278,
     "trend": "flat"
    },
    {
-    "rank": 9,
+    "rank": 10,
     "name": "嫁金钗",
     "idx": 1.183,
-    "trend": "up"
-   },
-   {
-    "rank": 10,
-    "name": "古乐风华录",
-    "idx": 1.179,
     "trend": "up"
    }
   ],
@@ -84,57 +84,57 @@
    },
    {
     "rank": 2,
-    "name": "轨迹",
-    "idx": 0.572,
-    "trend": "up"
-   },
-   {
-    "rank": 3,
     "name": "春日宴",
     "idx": 0.566,
     "trend": "up"
    },
    {
-    "rank": 4,
+    "rank": 3,
     "name": "朝玉阶",
     "idx": 0.561,
     "trend": "up"
    },
    {
-    "rank": 5,
-    "name": "十日终焉",
-    "idx": 0.531,
-    "trend": "up"
-   },
-   {
-    "rank": 6,
+    "rank": 4,
     "name": "信条",
     "idx": 0.511,
     "trend": "up"
    },
    {
-    "rank": 7,
-    "name": "咸鱼飞升",
-    "idx": 0.502,
-    "trend": "flat"
+    "rank": 5,
+    "name": "十日终焉",
+    "idx": 0.501,
+    "trend": "up"
    },
    {
-    "rank": 8,
+    "rank": 6,
     "name": "铁证",
     "idx": 0.474,
     "trend": "up"
    },
    {
-    "rank": 9,
+    "rank": 7,
     "name": "来战",
     "idx": 0.461,
     "trend": "up"
    },
    {
-    "rank": 10,
-    "name": "凤舞九天",
-    "idx": 0.432,
+    "rank": 8,
+    "name": "念相思",
+    "idx": 0.431,
     "trend": "up"
+   },
+   {
+    "rank": 9,
+    "name": "等风热吻你",
+    "idx": 0.427,
+    "trend": "up"
+   },
+   {
+    "rank": 10,
+    "name": "金枝",
+    "idx": 0.406,
+    "trend": "down"
    }
   ]
  },
@@ -142,7 +142,7 @@
   "d": null,
   "board": "onair",
   "rank": 1,
-  "idx": 1.784,
+  "idx": 1.884,
   "trend": "down",
   "platform": "爱奇艺",
   "tv": [],
@@ -153,32 +153,32 @@
    {
     "actor": "虞书欣",
     "role": "云初",
-    "contribute": 0.2778,
-    "yiren": 0.5
+    "contribute": 0.5005,
+    "yiren": 0.583
    },
    {
     "actor": "张云龙",
     "role": "楚翊",
-    "contribute": 0.2222,
-    "yiren": 0.5
+    "contribute": 0.2274,
+    "yiren": 0.6227
    },
    {
     "actor": "张天阳",
     "role": "谢景玉",
-    "contribute": 0.1111,
-    "yiren": 0.5
+    "contribute": 0.0792,
+    "yiren": 0.4779
    },
    {
-    "actor": "徐百慧",
-    "role": "云母林氏",
-    "contribute": 0.0889,
-    "yiren": 0.5
+    "actor": "邵芸",
+    "role": "谢禾樱",
+    "contribute": 0.0427,
+    "yiren": 0.4339
    },
    {
     "actor": "黄海冰",
     "role": "云思麟",
-    "contribute": 0.0667,
-    "yiren": 0.5
+    "contribute": 0.0406,
+    "yiren": 0.5046
    }
   ]
  },
@@ -720,7 +720,7 @@
    "d": "2026-12-19",
    "board": "onair",
    "rank": 1,
-   "idx": 1.784,
+   "idx": 1.884,
    "trend": "down",
    "platform": "爱奇艺",
    "tv": [],
@@ -731,32 +731,32 @@
     {
      "actor": "虞书欣",
      "role": "云初",
-     "contribute": 0.2778,
-     "yiren": 0.5
+     "contribute": 0.5005,
+     "yiren": 0.583
     },
     {
      "actor": "张云龙",
      "role": "楚翊",
-     "contribute": 0.2222,
-     "yiren": 0.5
+     "contribute": 0.2274,
+     "yiren": 0.6227
     },
     {
      "actor": "张天阳",
      "role": "谢景玉",
-     "contribute": 0.1111,
-     "yiren": 0.5
+     "contribute": 0.0792,
+     "yiren": 0.4779
     },
     {
-     "actor": "徐百慧",
-     "role": "云母林氏",
-     "contribute": 0.0889,
-     "yiren": 0.5
+     "actor": "邵芸",
+     "role": "谢禾樱",
+     "contribute": 0.0427,
+     "yiren": 0.4339
     },
     {
      "actor": "黄海冰",
      "role": "云思麟",
-     "contribute": 0.0667,
-     "yiren": 0.5
+     "contribute": 0.0406,
+     "yiren": 0.5046
     }
    ]
   }
